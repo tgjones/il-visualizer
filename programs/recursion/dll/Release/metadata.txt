@@ -1,0 +1,105 @@
+module "recursion.dll"
+rows 00:1 01:22 02:4 04:1 06:12 08:19 0a:15 0c:13 0e:1 0f:1 11:3 1d:1 20:1 23:1 29:1
+assembly "recursion" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x01000012 scope=0x23000001 "System" "ValueType"
+typeref 0x01000013 scope=0x23000001 "System" "Int32"
+typeref 0x01000014 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeHelpers"
+typeref 0x01000015 scope=0x23000001 "System" "Array"
+typeref 0x01000016 scope=0x23000001 "System" "RuntimeFieldHandle"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100180 "" "Program" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "Fib" rva=8272 sig=[cc=0] Int32(Int32) import=-
+    param 0x08000001 seq=1 flags=0x0 "n"
+    body code=24 stack=8 init=false locals=[] hash=b3165a3b eh=[]
+  method 0x06000002 flags=0x91 impl=0x0 "Fact" rva=8297 sig=[cc=0] Int64(Int32) import=-
+    param 0x08000002 seq=1 flags=0x0 "n"
+    body code=19 stack=8 init=false locals=[] hash=91014107 eh=[]
+  method 0x06000003 flags=0x91 impl=0x0 "Ack" rva=8317 sig=[cc=0] Int32(Int32,Int32) import=-
+    param 0x08000003 seq=1 flags=0x0 "m"
+    param 0x08000004 seq=2 flags=0x0 "n"
+    body code=38 stack=8 init=false locals=[] hash=6c44d8e3 eh=[]
+  method 0x06000004 flags=0x91 impl=0x0 "Gcd" rva=8356 sig=[cc=0] Int32(Int32,Int32) import=-
+    param 0x08000005 seq=1 flags=0x0 "a"
+    param 0x08000006 seq=2 flags=0x0 "b"
+    body code=15 stack=8 init=false locals=[] hash=63f1fc1b eh=[]
+  method 0x06000005 flags=0x91 impl=0x0 "Hanoi" rva=8372 sig=[cc=0] Int32(Int32,Int32,Int32,Int32) import=-
+    param 0x08000007 seq=1 flags=0x0 "n"
+    param 0x08000008 seq=2 flags=0x0 "from"
+    param 0x08000009 seq=3 flags=0x0 "to"
+    param 0x0800000a seq=4 flags=0x0 "via"
+    body code=31 stack=8 init=false locals=[] hash=72df094c eh=[]
+  method 0x06000006 flags=0x91 impl=0x0 "IsEven" rva=8404 sig=[cc=0] Boolean(Int32) import=-
+    param 0x0800000b seq=1 flags=0x0 "n"
+    body code=14 stack=8 init=false locals=[] hash=a7893676 eh=[]
+  method 0x06000007 flags=0x91 impl=0x0 "IsOdd" rva=8419 sig=[cc=0] Boolean(Int32) import=-
+    param 0x0800000c seq=1 flags=0x0 "n"
+    body code=14 stack=8 init=false locals=[] hash=4d2f7c3c eh=[]
+  method 0x06000008 flags=0x91 impl=0x0 "Depth" rva=8434 sig=[cc=0] Int32(Int32) import=-
+    param 0x0800000d seq=1 flags=0x0 "n"
+    body code=16 stack=8 init=false locals=[] hash=f38517cd eh=[]
+  method 0x06000009 flags=0x91 impl=0x0 "Collatz" rva=8452 sig=[cc=0] Int32(Int64) import=-
+    param 0x0800000e seq=1 flags=0x0 "n"
+    body code=36 stack=2 init=true locals=[Int32] hash=1b94b31b eh=[]
+  method 0x0600000a flags=0x91 impl=0x0 "Power" rva=8500 sig=[cc=0] Int32(Int32,Int32) import=-
+    param 0x0800000f seq=1 flags=0x0 "b"
+    param 0x08000010 seq=2 flags=0x0 "e"
+    body code=30 stack=3 init=true locals=[Int32] hash=0e6c7377 eh=[]
+  method 0x0600000b flags=0x91 impl=0x0 "Permutations" rva=8544 sig=[cc=0] Int32(Int32[],Int32,Int32[]) import=-
+    param 0x08000011 seq=1 flags=0x0 "items"
+    param 0x08000012 seq=2 flags=0x0 "k"
+    param 0x08000013 seq=3 flags=0x0 "counter"
+    body code=123 stack=4 init=true locals=[Int32;Int32;Int32&;Int32;Int32] hash=ba37bd49 eh=[]
+  method 0x0600000c flags=0x91 impl=0x0 "Main" rva=8680 sig=[cc=0] Int32() import=-
+    body code=150 stack=5 init=true locals=[Int32[]] hash=60876b34 eh=[]
+typedef 0x02000003 flags=0x100 "" "<PrivateImplementationDetails>" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x133 "4F6ADDC9659D6FB90FE94B6688A79F2A1FA8D36EC43F8F3E1D9B6528C448A384" sig=valuetype:0x02000004 offset=-1 rva=11544
+typedef 0x02000004 flags=0x115 "" "__StaticArrayInitTypeSize=20" extends=0x01000012 outer=0x02000003 layout=1/20
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000011 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000f parent=0x01000014 "InitializeArray" method [cc=0] Void(class:0x01000015,valuetype:0x01000016)
+standalone 0x11000001 locals [Int32]
+standalone 0x11000002 locals [Int32;Int32;Int32&;Int32;Int32]
+standalone 0x11000003 locals [Int32[]]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[2] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["recursion"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Release"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+8ffa33eded20db1e80e5e2303f08451e6ad34f3b"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["recursion"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["recursion"] named=[]
+attr 0x0c00000d parent=0x02000003 ctor=0x0a00000e fixed=[] named=[]

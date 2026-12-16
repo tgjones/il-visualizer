@@ -62,6 +62,10 @@ export class LoadedType {
   staticSize = 0;
   staticGc: GcLayout = { refOffsets: [], interiorOffsets: [] };
   layoutDone = false;
+  /** How a value of this type is stored and loaded (`K` in exec/kinds.ts); -1 until the interpreter needs it. */
+  valueKind = -1;
+  /** Static constructor state: 0 not run, 1 started (or nothing to run). */
+  initState = 0;
 
   // ---- Method table -------------------------------------------------------------------------------------------
   /** Virtual methods by slot. */

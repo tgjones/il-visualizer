@@ -1,0 +1,286 @@
+module "objects.dll"
+rows 00:1 01:24 02:16 04:22 06:51 08:29 09:4 0a:38 0b:3 0c:12 0e:1 11:6 15:8 17:9 18:9 19:3 1b:10 20:1 23:1 2a:7 2b:7 2c:3
+assembly "objects" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System" "ValueType"
+typeref 0x01000012 scope=0x23000001 "System" "IComparable`1"
+typeref 0x01000013 scope=0x23000001 "System" "Enum"
+typeref 0x01000014 scope=0x23000001 "System" "Int32"
+typeref 0x01000015 scope=0x23000001 "System" "String"
+typeref 0x01000016 scope=0x23000001 "System" "Int64"
+typeref 0x01000017 scope=0x23000001 "System" "Type"
+typeref 0x01000018 scope=0x23000001 "System" "RuntimeTypeHandle"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x1000a0 "" "IShape" extends=0x00000000 outer=0x00000000 layout=-
+  method 0x06000001 flags=0xdc6 impl=0x0 "get_Sides" rva=0 sig=[cc=0 this] Int32() import=-
+  method 0x06000002 flags=0x5c6 impl=0x0 "Area" rva=0 sig=[cc=0 this] Int32() import=-
+  method 0x06000003 flags=0x1c6 impl=0x0 "Describe" rva=8272 sig=[cc=0 this] Int32() import=-
+    body code=17 stack=8 init=false locals=[] hash=0781abd8 eh=[]
+  property 0x17000001 flags=0x0 "Sides" sig=[cc=0 this] Int32() get=0x06000001 set=0x00000000 others=[]
+typedef 0x02000003 flags=0x1000a0 "" "IScale" extends=0x00000000 outer=0x00000000 layout=-
+  method 0x06000004 flags=0x5c6 impl=0x0 "Scale" rva=0 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000001 seq=1 flags=0x0 "by"
+typedef 0x02000004 flags=0x1000a0 "" "IFactory`1" extends=0x00000000 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  method 0x06000005 flags=0x4d6 impl=0x0 "Create" rva=0 sig=[cc=0] !0(Int32) import=-
+    param 0x08000002 seq=1 flags=0x0 "n"
+  method 0x06000006 flags=0xcd6 impl=0x0 "get_Magic" rva=0 sig=[cc=0] Int32() import=-
+  property 0x17000002 flags=0x0 "Magic" sig=[cc=0] Int32() get=0x06000006 set=0x00000000 others=[]
+typedef 0x02000005 flags=0x100080 "" "Shape" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000002
+  field 0x04000001 flags=0x16 "Count" sig=Int32 offset=-1 rva=0
+  method 0x06000007 flags=0xdc6 impl=0x0 "get_Sides" rva=0 sig=[cc=0 this] Int32() import=-
+  method 0x06000008 flags=0x5c6 impl=0x0 "Area" rva=0 sig=[cc=0 this] Int32() import=-
+  method 0x06000009 flags=0x9c6 impl=0x0 "get_Kind" rva=8290 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=f3b622c2 eh=[]
+  method 0x0600000a flags=0xc6 impl=0x0 "GetHashCode" rva=8297 sig=[cc=0 this] Int32() import=-
+    body code=17 stack=8 init=false locals=[] hash=b457cb95 eh=[]
+  method 0x0600000b flags=0x1884 impl=0x0 ".ctor" rva=8315 sig=[cc=0 this] Void() import=-
+    body code=19 stack=8 init=false locals=[] hash=01fd78bc eh=[]
+  property 0x17000003 flags=0x0 "Sides" sig=[cc=0 this] Int32() get=0x06000007 set=0x00000000 others=[]
+  property 0x17000004 flags=0x0 "Kind" sig=[cc=0 this] String() get=0x06000009 set=0x00000000 others=[]
+typedef 0x02000006 flags=0x100000 "" "Rect" extends=0x02000005 outer=0x00000000 layout=-
+  iface 0x02000003
+  impl body=0x0600000f decl=0x06000004
+  field 0x04000002 flags=0x6 "W" sig=Int32 offset=-1 rva=0
+  field 0x04000003 flags=0x6 "H" sig=Int32 offset=-1 rva=0
+  method 0x0600000c flags=0x1886 impl=0x0 ".ctor" rva=8335 sig=[cc=0 this] Void(Int32,Int32) import=-
+    param 0x08000003 seq=1 flags=0x0 "w"
+    param 0x08000004 seq=2 flags=0x0 "h"
+    body code=21 stack=8 init=false locals=[] hash=ee57bc61 eh=[]
+  method 0x0600000d flags=0x8c6 impl=0x0 "get_Sides" rva=8357 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=cce93837 eh=[]
+  method 0x0600000e flags=0xc6 impl=0x0 "Area" rva=8360 sig=[cc=0 this] Int32() import=-
+    body code=14 stack=8 init=false locals=[] hash=c4ef4bc6 eh=[]
+  method 0x0600000f flags=0x1e1 impl=0x0 "IScale.Scale" rva=8375 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000005 seq=1 flags=0x0 "by"
+    body code=18 stack=8 init=false locals=[] hash=dbcfcf95 eh=[]
+  property 0x17000005 flags=0x0 "Sides" sig=[cc=0 this] Int32() get=0x0600000d set=0x00000000 others=[]
+typedef 0x02000007 flags=0x100100 "" "Square" extends=0x02000006 outer=0x00000000 layout=-
+  method 0x06000010 flags=0x1886 impl=0x0 ".ctor" rva=8394 sig=[cc=0 this] Void(Int32) import=-
+    param 0x08000006 seq=1 flags=0x0 "s"
+    body code=9 stack=8 init=false locals=[] hash=359205a9 eh=[]
+  method 0x06000011 flags=0x8c6 impl=0x0 "get_Kind" rva=8404 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=01eb8a53 eh=[]
+  method 0x06000012 flags=0xc6 impl=0x0 "Area" rva=8411 sig=[cc=0 this] Int32() import=-
+    body code=9 stack=8 init=false locals=[] hash=207bf6e4 eh=[]
+  property 0x17000006 flags=0x0 "Kind" sig=[cc=0 this] String() get=0x06000011 set=0x00000000 others=[]
+typedef 0x02000008 flags=0x100000 "" "Triangle" extends=0x02000005 outer=0x00000000 layout=-
+  field 0x04000004 flags=0x21 "b" sig=Int32 offset=-1 rva=0
+  field 0x04000005 flags=0x21 "h" sig=Int32 offset=-1 rva=0
+  method 0x06000013 flags=0x1886 impl=0x0 ".ctor" rva=8421 sig=[cc=0 this] Void(Int32,Int32) import=-
+    param 0x08000007 seq=1 flags=0x0 "b"
+    param 0x08000008 seq=2 flags=0x0 "h"
+    body code=21 stack=8 init=false locals=[] hash=60ec973d eh=[]
+  method 0x06000014 flags=0x8c6 impl=0x0 "get_Sides" rva=8443 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=1eb8f995 eh=[]
+  method 0x06000015 flags=0xc6 impl=0x0 "Area" rva=8446 sig=[cc=0 this] Int32() import=-
+    body code=16 stack=8 init=false locals=[] hash=2667f9c8 eh=[]
+  property 0x17000007 flags=0x0 "Sides" sig=[cc=0 this] Int32() get=0x06000014 set=0x00000000 others=[]
+typedef 0x02000009 flags=0x100108 "" "Vec" extends=0x01000011 outer=0x00000000 layout=-
+  iface 0x1b000001
+  iface 0x1b000002
+  impl body=0x0600001a decl=0x0a00000e
+  impl body=0x0600001b decl=0x0a00000f
+  field 0x04000006 flags=0x6 "X" sig=Int32 offset=-1 rva=0
+  field 0x04000007 flags=0x6 "Y" sig=Int32 offset=-1 rva=0
+  method 0x06000016 flags=0x1886 impl=0x0 ".ctor" rva=8463 sig=[cc=0 this] Void(Int32,Int32) import=-
+    param 0x08000009 seq=1 flags=0x0 "x"
+    param 0x0800000a seq=2 flags=0x0 "y"
+    body code=15 stack=8 init=false locals=[] hash=a35c483d eh=[]
+  method 0x06000017 flags=0x896 impl=0x0 "op_Addition" rva=8479 sig=[cc=0] valuetype:0x02000009(valuetype:0x02000009,valuetype:0x02000009) import=-
+    param 0x0800000b seq=1 flags=0x0 "a"
+    param 0x0800000c seq=2 flags=0x0 "b"
+    body code=32 stack=8 init=false locals=[] hash=382f6cb3 eh=[]
+  method 0x06000018 flags=0x86 impl=0x0 "Dot" rva=8512 sig=[cc=0 this] Int32(valuetype:0x02000009) import=-
+    param 0x0800000d seq=1 flags=0x0 "o"
+    body code=28 stack=8 init=false locals=[] hash=eeb444b6 eh=[]
+  method 0x06000019 flags=0x86 impl=0x0 "Move" rva=8541 sig=[cc=0 this] Void(Int32) import=-
+    param 0x0800000e seq=1 flags=0x0 "dx"
+    body code=15 stack=8 init=false locals=[] hash=2953629c eh=[]
+  method 0x0600001a flags=0x96 impl=0x0 "Create" rva=8557 sig=[cc=0] valuetype:0x02000009(Int32) import=-
+    param 0x0800000f seq=1 flags=0x0 "n"
+    body code=10 stack=8 init=false locals=[] hash=dbe3ea42 eh=[]
+  method 0x0600001b flags=0x896 impl=0x0 "get_Magic" rva=8568 sig=[cc=0] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=609ea0be eh=[]
+  method 0x0600001c flags=0x1e6 impl=0x0 "CompareTo" rva=8572 sig=[cc=0 this] Int32(valuetype:0x02000009) import=-
+    param 0x08000010 seq=1 flags=0x0 "o"
+    body code=35 stack=3 init=true locals=[Int32] hash=f4f446e9 eh=[]
+  method 0x0600001d flags=0xc6 impl=0x0 "ToString" rva=8619 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=63c0a3a7 eh=[]
+  property 0x17000008 flags=0x0 "Magic" sig=[cc=0] Int32() get=0x0600001b set=0x00000000 others=[]
+typedef 0x0200000a flags=0x100108 "" "Big" extends=0x01000011 outer=0x00000000 layout=-
+  field 0x04000008 flags=0x6 "A" sig=Int64 offset=-1 rva=0
+  field 0x04000009 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  field 0x0400000a flags=0x6 "C" sig=Int64 offset=-1 rva=0
+  field 0x0400000b flags=0x6 "D" sig=Int64 offset=-1 rva=0
+  method 0x0600001e flags=0x1886 impl=0x0 ".ctor" rva=8626 sig=[cc=0 this] Void(Int64) import=-
+    param 0x08000011 seq=1 flags=0x0 "a"
+    body code=38 stack=8 init=false locals=[] hash=62b99903 eh=[]
+  method 0x0600001f flags=0x86 impl=0x0 "Sum" rva=8665 sig=[cc=0 this] Int64() import=-
+    body code=28 stack=8 init=false locals=[] hash=fb70ca50 eh=[]
+typedef 0x0200000b flags=0x100 "" "Color" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400000c flags=0x606 "value__" sig=Byte offset=-1 rva=0
+  field 0x0400000d flags=0x8056 "Red" sig=valuetype:0x0200000b offset=-1 rva=0
+  field 0x0400000e flags=0x8056 "Green" sig=valuetype:0x0200000b offset=-1 rva=0
+  field 0x0400000f flags=0x8056 "Blue" sig=valuetype:0x0200000b offset=-1 rva=0
+typedef 0x0200000c flags=0x100000 "" "Stack`1" extends=0x01000010 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x04000010 flags=0x1 "items" sig=!0[] offset=-1 rva=0
+  field 0x04000011 flags=0x1 "count" sig=Int32 offset=-1 rva=0
+  method 0x06000020 flags=0x86 impl=0x0 "Push" rva=8696 sig=[cc=0 this] Void(!0) import=-
+    param 0x08000012 seq=1 flags=0x0 "v"
+    body code=103 stack=4 init=true locals=[!0[];Int32;Int32] hash=58d94e4c eh=[]
+  method 0x06000021 flags=0x86 impl=0x0 "Pop" rva=8812 sig=[cc=0 this] !0() import=-
+    body code=29 stack=4 init=true locals=[Int32] hash=e447e23e eh=[]
+  method 0x06000022 flags=0x886 impl=0x0 "get_Count" rva=8853 sig=[cc=0 this] Int32() import=-
+    body code=7 stack=8 init=false locals=[] hash=13b83726 eh=[]
+  method 0x06000023 flags=0x1886 impl=0x0 ".ctor" rva=8861 sig=[cc=0 this] Void() import=-
+    body code=19 stack=8 init=false locals=[] hash=7312157f eh=[]
+  property 0x17000009 flags=0x0 "Count" sig=[cc=0 this] Int32() get=0x06000022 set=0x00000000 others=[]
+typedef 0x0200000d flags=0x100000 "" "Node`1" extends=0x01000010 outer=0x00000000 layout=-
+  gparam 0 flags=0x4 "T" constraints=[]
+  field 0x04000012 flags=0x6 "Value" sig=!0 offset=-1 rva=0
+  field 0x04000013 flags=0x6 "Next" sig=class:0x0200000d<!0> offset=-1 rva=0
+  method 0x06000024 flags=0x1886 impl=0x0 ".ctor" rva=8881 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=d1d595fd eh=[]
+typedef 0x0200000e flags=0x100180 "" "Statics" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000014 flags=0x16 "Log" sig=Int32 offset=-1 rva=0
+  field 0x04000015 flags=0x36 "Computed" sig=Int32 offset=-1 rva=0
+  method 0x06000025 flags=0x91 impl=0x0 "Init" rva=8889 sig=[cc=0] Int32() import=-
+    body code=23 stack=8 init=false locals=[] hash=4f739bfc eh=[]
+  method 0x06000026 flags=0x1891 impl=0x0 ".cctor" rva=8913 sig=[cc=0] Void() import=-
+    body code=17 stack=8 init=false locals=[] hash=a4fb978d eh=[]
+typedef 0x0200000f flags=0x100000 "" "Lazy" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000016 flags=0x16 "Value" sig=Int32 offset=-1 rva=0
+  method 0x06000027 flags=0x91 impl=0x0 "Compute" rva=8931 sig=[cc=0] Int32() import=-
+    body code=18 stack=8 init=false locals=[] hash=f2dc3228 eh=[]
+  method 0x06000028 flags=0x1886 impl=0x0 ".ctor" rva=8950 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=d1d595fd eh=[]
+  method 0x06000029 flags=0x1891 impl=0x0 ".cctor" rva=8958 sig=[cc=0] Void() import=-
+    body code=11 stack=8 init=false locals=[] hash=b4d9538d eh=[]
+typedef 0x02000010 flags=0x100180 "" "Program" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x0600002a flags=0x91 impl=0x0 "Max" rva=8970 sig=[cc=0 generic=1] !!0(!!0,!!0) import=-
+    gparam 0 flags=0x0 "T" constraints=[0x1b000003]
+    param 0x08000013 seq=1 flags=0x0 "a"
+    param 0x08000014 seq=2 flags=0x0 "b"
+    body code=21 stack=8 init=false locals=[] hash=b4c48696 eh=[]
+  method 0x0600002b flags=0x91 impl=0x0 "Make" rva=8992 sig=[cc=0 generic=1] Int32(Int32) import=-
+    gparam 0 flags=0x0 "T" constraints=[0x1b000004]
+    param 0x08000015 seq=1 flags=0x0 "n"
+    body code=14 stack=8 init=false locals=[] hash=2e328ca6 eh=[]
+  method 0x0600002c flags=0x91 impl=0x0 "Build" rva=9007 sig=[cc=0 generic=1] !!0(Int32) import=-
+    gparam 0 flags=0x0 "T" constraints=[0x1b000004]
+    param 0x08000016 seq=1 flags=0x0 "n"
+    body code=13 stack=8 init=false locals=[] hash=2c632997 eh=[]
+  method 0x0600002d flags=0x91 impl=0x0 "Swap" rva=9024 sig=[cc=0 generic=1] Int32(!!0&,!!0&) import=-
+    gparam 0 flags=0x0 "T" constraints=[]
+    param 0x08000017 seq=1 flags=0x0 "a"
+    param 0x08000018 seq=2 flags=0x0 "b"
+    body code=28 stack=2 init=true locals=[!!0] hash=dfd90be5 eh=[]
+  method 0x0600002e flags=0x91 impl=0x0 "Fill" rva=9064 sig=[cc=0] Void(Int32&,valuetype:0x02000009&) import=-
+    param 0x08000019 seq=1 flags=0x2 "a"
+    param 0x0800001a seq=2 flags=0x2 "v"
+    body code=18 stack=8 init=false locals=[] hash=a9aef42c eh=[]
+  method 0x0600002f flags=0x91 impl=0x0 "Switch" rva=9083 sig=[cc=0] Int32(Int32) import=-
+    param 0x0800001b seq=1 flags=0x0 "n"
+    body code=57 stack=8 init=false locals=[] hash=39bbbb63 eh=[]
+  method 0x06000030 flags=0x91 impl=0x0 "ColorValue" rva=9144 sig=[cc=0] Int32(valuetype:0x0200000b) import=-
+    param 0x0800001c seq=1 flags=0x0 "c"
+    body code=47 stack=2 init=true locals=[Int32] hash=4303617d eh=[]
+  method 0x06000031 flags=0x91 impl=0x0 "StackAlloc" rva=9204 sig=[cc=0] Int32() import=-
+    body code=54 stack=4 init=true locals=[Int32*;Int32;Int32;Int32] hash=e78d15c6 eh=[]
+  method 0x06000032 flags=0x91 impl=0x0 "Box" rva=9272 sig=[cc=0] Int32(Object) import=-
+    param 0x0800001d seq=1 flags=0x0 "o"
+    body code=69 stack=1 init=true locals=[Int32;valuetype:0x02000009;valuetype:0x0200000b] hash=69c81819 eh=[]
+  method 0x06000033 flags=0x91 impl=0x0 "Main" rva=9356 sig=[cc=0] Int32() import=-
+    body code=1021 stack=5 init=true locals=[Int32;class:0x02000002[];valuetype:0x02000009;valuetype:0x02000009;valuetype:0x0200000a;valuetype:0x0200000a;class:0x0200000c<Int32>;Int32;class:0x0200000c<valuetype:0x02000009>;class:0x0200000d<String>;Int32;Int32;String;String;Int32;valuetype:0x02000009;Object;Int64;class:0x02000002[];Int32;class:0x02000002;Int64;Int32;Int32] hash=32830ebc eh=[]
+typespec 0x1b000001 class:0x02000004<valuetype:0x02000009>
+typespec 0x1b000002 class:0x01000012<valuetype:0x02000009>
+typespec 0x1b000003 class:0x01000012<!!0>
+typespec 0x1b000004 class:0x02000004<!!0>
+typespec 0x1b000005 class:0x0200000c<!0>
+typespec 0x1b000006 !0
+typespec 0x1b000007 !!0
+typespec 0x1b000008 class:0x0200000c<Int32>
+typespec 0x1b000009 class:0x0200000c<valuetype:0x02000009>
+typespec 0x1b00000a class:0x0200000d<String>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x1b000001 "Create" method [cc=0] !0(Int32)
+memberref 0x0a00000f parent=0x1b000001 "get_Magic" method [cc=0] Int32()
+memberref 0x0a000010 parent=0x01000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000011 parent=0x01000014 "CompareTo" method [cc=0 this] Int32(Int32)
+memberref 0x0a000012 parent=0x1b000005 "count" field Int32
+memberref 0x0a000013 parent=0x1b000005 "items" field !0[]
+memberref 0x0a000014 parent=0x1b000003 "CompareTo" method [cc=0 this] Int32(!0)
+memberref 0x0a000015 parent=0x1b000004 "get_Magic" method [cc=0] Int32()
+memberref 0x0a000016 parent=0x1b000004 "Create" method [cc=0] !0(Int32)
+memberref 0x0a000017 parent=0x01000015 "get_Length" method [cc=0 this] Int32()
+memberref 0x0a000018 parent=0x01000010 "GetHashCode" method [cc=0 this] Int32()
+memberref 0x0a000019 parent=0x01000016 "CompareTo" method [cc=0 this] Int32(Int64)
+memberref 0x0a00001a parent=0x1b000008 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00001b parent=0x1b000008 "Push" method [cc=0 this] Void(!0)
+memberref 0x0a00001c parent=0x1b000008 "Pop" method [cc=0 this] !0()
+memberref 0x0a00001d parent=0x1b000008 "get_Count" method [cc=0 this] Int32()
+memberref 0x0a00001e parent=0x1b000009 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00001f parent=0x1b000009 "Push" method [cc=0 this] Void(!0)
+memberref 0x0a000020 parent=0x1b000009 "Pop" method [cc=0 this] !0()
+memberref 0x0a000021 parent=0x1b00000a ".ctor" method [cc=0 this] Void()
+memberref 0x0a000022 parent=0x1b00000a "Value" field !0
+memberref 0x0a000023 parent=0x1b00000a "Next" field class:0x0200000d<!0>
+memberref 0x0a000024 parent=0x01000017 "GetTypeFromHandle" method [cc=0] class:0x01000017(valuetype:0x01000018)
+memberref 0x0a000025 parent=0x01000017 "op_Equality" method [cc=0] Boolean(class:0x01000017,class:0x01000017)
+memberref 0x0a000026 parent=0x01000010 "GetType" method [cc=0 this] class:0x01000017()
+methodspec 0x2b000001 method=0x0600002a args=[valuetype:0x02000009]
+methodspec 0x2b000002 method=0x0600002a args=[Int32]
+methodspec 0x2b000003 method=0x0600002a args=[Int64]
+methodspec 0x2b000004 method=0x0600002b args=[valuetype:0x02000009]
+methodspec 0x2b000005 method=0x0600002c args=[valuetype:0x02000009]
+methodspec 0x2b000006 method=0x0600002d args=[Int32]
+methodspec 0x2b000007 method=0x0600002d args=[String]
+standalone 0x11000001 locals [Int32]
+standalone 0x11000002 locals [!0[];Int32;Int32]
+standalone 0x11000003 locals [!!0]
+standalone 0x11000004 locals [Int32*;Int32;Int32;Int32]
+standalone 0x11000005 locals [Int32;valuetype:0x02000009;valuetype:0x0200000b]
+standalone 0x11000006 locals [Int32;class:0x02000002[];valuetype:0x02000009;valuetype:0x02000009;valuetype:0x0200000a;valuetype:0x0200000a;class:0x0200000c<Int32>;Int32;class:0x0200000c<valuetype:0x02000009>;class:0x0200000d<String>;Int32;Int32;String;String;Int32;valuetype:0x02000009;Object;Int64;class:0x02000002[];Int32;class:0x02000002;Int64;Int32;Int32]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[2] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["objects"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Release"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+8ffa33eded20db1e80e5e2303f08451e6ad34f3b"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["objects"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["objects"] named=[]

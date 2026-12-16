@@ -622,6 +622,38 @@ export class TypeSystem implements TypeLoader {
     }
   }
 
+  /** A Field or MemberRef token of a field as a field of a loaded type. `env` gives the type arguments of the caller. */
+  resolveField(asm: Assembly, token: number, env: GenericEnv = NO_ENV): FieldInfo {
+    const md = asm.md;
+    const row = tokenRow(token);
+    const find = (owner: LoadedType, fieldRow: number): FieldInfo => {
+      const f =
+        owner.instanceFields.find((x) => x.row === fieldRow) ??
+        owner.staticFields.find((x) => x.row === fieldRow);
+      if (!f) throw new ClrError('TypeLoad', `Field row ${fieldRow} does not belong to ${owner.name}.`);
+      return f;
+    };
+    switch (tokenTable(token)) {
+      case Table.Field: {
+        const ownerRow = this.index(asm).ownerOfField(row);
+        const args = this.genericParamCount(asm, ownerRow) > 0 ? env.typeArgs : [];
+        return find(this.loadTypeDef(asm, ownerRow, args), row);
+      }
+      case Table.MemberRef: {
+        const owner = this.fromToken(asm, md.token(Table.MemberRef, row, 'Class'), env);
+        const name = md.string(Table.MemberRef, row, 'Name');
+        for (let c: LoadedType | null = owner; c; c = c.base) {
+          const f =
+            c.instanceFields.find((x) => x.name === name) ?? c.staticFields.find((x) => x.name === name);
+          if (f) return f;
+        }
+        throw new ClrError('MissingDependency', `Field ${owner.name}::${name} was not found.`);
+      }
+      default:
+        throw new ClrError('BadImage', `Token 0x${token.toString(16)} is not a field.`);
+    }
+  }
+
   /** Methods called `name` on a type and then on its bases (for a MemberRef the declaring type may be derived). */
   private *methodsWithBases(t: LoadedType, name: string): Generator<MethodInfo> {
     for (let c: LoadedType | null = t; c; c = c.base) {

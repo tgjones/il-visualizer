@@ -200,12 +200,42 @@ the next milestones:
 
 ### M3: run simple methods
 
-- [ ] Decoder; constants, arguments, locals, arithmetic, comparison, conversion, branches, `switch`
-- [ ] Calls, `newobj`, fields, arrays, static constructors, boxing, indirect loads and stores, `localloc`, block copies
-- [ ] `callvirt`, interface calls, `constrained.`, `ldftn`, `calli`, delegates including multicast
-- [ ] `castclass`, `isinst`, `ldtoken`, `typeof`
+- [x] Decoder; constants, arguments, locals, arithmetic, comparison, conversion, branches, `switch`
+- [x] Calls, `newobj`, fields, arrays, static constructors, boxing, indirect loads and stores, `localloc`, block copies
+- [x] `callvirt`, interface calls, `constrained.`, `ldftn`, `calli`, delegates including multicast
+- [x] `castclass`, `isinst`, `ldtoken`, `typeof`
 
 **Check:** opcode tests match. Programs that only return an exit code match, such as recursion, sorting and virtual calls.
+
+Done: `programs/ops` runs 42,730 results of arithmetic, conversions and comparisons over edge values and all match
+real .NET (Debug and Release); `recursion`, `sorting`, `objects`, `delegates` and `features` return the same exit code
+as `dotnet` in both configurations (`test/exec.programs.test.ts`, `test/exec.ops.test.ts`). Notes for the next
+milestones:
+
+- Frames, arguments, locals and the evaluation stack are 8-byte slots in the stack region, each with a tag
+  (`src/exec/kinds.ts`); a struct takes several slots, the first tagged `Struct` and the rest `Cont`, and
+  `tagType` names the struct type when it holds references. `Interpreter.visitStackRoots` is the frame part of
+  `forEachRoot`. Arguments are the top slots of the caller's stack, so a call copies nothing; the result is moved
+  into the place of the arguments. A `float` argument arrives as a double and is narrowed on entry.
+- Interpreted calls never recurse in JavaScript (a program recursing 60,000 deep runs). Code that TypeScript runs
+  between interpreted calls is a `Frame` with `native` set; the multicast delegate invoke is the only one so far.
+- A static constructor that must run first pushes its frame and the instruction runs again afterwards. A type with
+  `beforefieldinit` runs it only on access to a static field; others also on a static call or `newobj`.
+- Measured conversions: a float to `sbyte`, `byte`, `short` or `ushort` saturates to the range of the target type
+  (`(byte)1e10` is 255), a float to `int`, `uint`, `long` and `ulong` saturates, NaN is 0.
+- Native integers are JavaScript numbers up to 2^53 and BigInt beyond; `int64` is BigInt (`num.ts` has the
+  conversions). Speed is about 3.5 million instructions a second; the M4 gate decides whether to change that.
+- .NET 11 differs from what we assumed: every `Unsafe` method, `Object.GetType` and `RuntimeHelpers.InitializeArray`
+  have no usable IL, and delegates use `_helperObject` (a `Delegate+Wrapper[]`), `_extraData` (the count) and no
+  fields in `MulticastDelegate`. So far 34 native entries (one per method name, overloads included): 4 overrides
+  (`src/exec/overrides.md`, checked by a test) and 30 `Unsafe` and `Interlocked` intrinsics, besides the delegate
+  constructor and `Invoke`, which the interpreter does itself.
+- Exceptions: the runtime raises through `Interpreter.raise`, which ends the run with the type name until M5.
+  `throw`, `rethrow` and `endfilter` stop with a message. `leave` and `endfinally` already run `finally` blocks on
+  the normal path. `cpblk` and `initblk` exist but no C# construct emits them, so they have no test.
+- Not done on purpose: strings made with `newobj` and `string.Concat` (`FastAllocateString`), `GetInvocationList`
+  and the array methods of `IList<T>` (M4); `jmp`, `arglist` and the typed reference opcodes stop with a message.
+- Dev tools: `npm run disasm -- <Type> [method]` and `npm run run:dll -- app.dll`.
 
 ### M4: the real libraries (go or no-go gate)
 

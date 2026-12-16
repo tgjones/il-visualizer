@@ -24,6 +24,7 @@ describe('metadata dump matches System.Reflection.Metadata', () => {
       test(`${name} ${config}`, () => {
         const enums = new EnumIndex();
         enums.set('System.Diagnostics.DebuggableAttribute+DebuggingModes', 'Int32');
+        enums.set('System.Diagnostics.DebuggerBrowsableState', 'Int32');
         const expected = readFileSync(join(root, 'programs', name, 'dll', config, 'metadata.txt'), 'utf8')
           .trimEnd()
           .split('\n');

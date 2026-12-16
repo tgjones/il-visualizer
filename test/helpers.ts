@@ -21,3 +21,12 @@ export const packLibrary = (name: string): Uint8Array | undefined => {
   const f = join(packDir, `${name}.dll.br`);
   return existsSync(f) ? new Uint8Array(brotliDecompressSync(readFileSync(f))) : undefined;
 };
+
+export interface Expected {
+  stdout: string;
+  exitCode: number;
+  unhandledException: string | null;
+}
+
+export const readExpected = (name: string, config: 'Debug' | 'Release'): Expected =>
+  JSON.parse(readFileSync(join(root, 'programs', name, `expected.${config}.json`), 'utf8'));

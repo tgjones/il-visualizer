@@ -114,6 +114,19 @@ export class AsmIndex {
     return lo;
   }
 
+  /** The TypeDef that declares a field. */
+  ownerOfField(fieldRow: number): number {
+    const m = this.asm.md;
+    let lo = 1;
+    let hi = m.rows(Table.TypeDef);
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (m.get(Table.TypeDef, mid, 'FieldList') <= fieldRow) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  }
+
   /** The length of `[InlineArray(n)]` on a TypeDef, or 0. */
   inlineLength(typeDefRow: number): number {
     if (!this.inlineLengths) this.inlineLengths = this.scanInlineArrays();

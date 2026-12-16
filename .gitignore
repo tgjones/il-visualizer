@@ -8,3 +8,4 @@ tools/pack/.build
 tools/record/.build
 bin
 obj
+tools/metadata/.build

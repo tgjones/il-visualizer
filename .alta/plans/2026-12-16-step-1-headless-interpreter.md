@@ -165,10 +165,10 @@ One commit per milestone, when its checks pass.
 
 ### M1: PE file and metadata
 
-- [ ] PE headers, CLI header, metadata streams, all tables read in place by row
-- [ ] Signatures, custom attribute blobs, method bodies and their exception regions
-- [ ] Find the entry point and resolve assembly references, including type forwards
-- [ ] Clear errors for a native launcher `.exe`, a library with no entry point, .NET Framework, mixed-mode and missing
+- [x] PE headers, CLI header, metadata streams, all tables read in place by row
+- [x] Signatures, custom attribute blobs, method bodies and their exception regions
+- [x] Find the entry point and resolve assembly references, including type forwards
+- [x] Clear errors for a native launcher `.exe`, a library with no entry point, .NET Framework, mixed-mode and missing
       dependencies
 
 **Check:** dumps match `System.Reflection.Metadata` for CoreLib, Linq, Collections and all programs.

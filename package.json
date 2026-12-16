@@ -9,7 +9,8 @@
     "test": "vitest run",
     "pack": "node tools/pack/pack.ts",
     "record": "node tools/record/record.ts",
-    "check:metadata": "node tools/metadata/check.ts"
+    "check:metadata": "node tools/metadata/check.ts",
+    "record:layout": "node tools/layout/record.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

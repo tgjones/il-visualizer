@@ -1,0 +1,812 @@
+module "types.dll"
+rows 00:1 01:56 02:112 04:227 06:103 08:10 09:16 0a:27 0b:8 0c:82 0e:1 0f:10 10:22 11:2 15:2 17:2 18:2 19:5 1b:57 20:1 23:3 29:2 2a:12 2c:1
+assembly "types" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Collections" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System.Runtime.CompilerServices" "NullableAttribute"
+typeref 0x01000012 scope=0x23000001 "System.Runtime.CompilerServices" "NullableContextAttribute"
+typeref 0x01000013 scope=0x23000001 "System" "ValueType"
+typeref 0x01000014 scope=0x23000001 "System" "ValueTuple`3"
+typeref 0x01000015 scope=0x23000001 "System" "Nullable`1"
+typeref 0x01000016 scope=0x23000001 "System" "Enum"
+typeref 0x01000017 scope=0x23000001 "System.Runtime.CompilerServices" "InlineArrayAttribute"
+typeref 0x01000018 scope=0x23000001 "System.Runtime.CompilerServices" "IsByRefLikeAttribute"
+typeref 0x01000019 scope=0x23000001 "System" "ObsoleteAttribute"
+typeref 0x0100001a scope=0x23000001 "System.Runtime.CompilerServices" "CompilerFeatureRequiredAttribute"
+typeref 0x0100001b scope=0x23000001 "System" "Type"
+typeref 0x0100001c scope=0x23000001 "System" "RuntimeTypeHandle"
+typeref 0x0100001d scope=0x23000001 "System" "Int128"
+typeref 0x0100001e scope=0x23000001 "System" "Decimal"
+typeref 0x0100001f scope=0x23000001 "System" "Guid"
+typeref 0x01000020 scope=0x23000001 "System" "DateTime"
+typeref 0x01000021 scope=0x23000001 "System" "UInt128"
+typeref 0x01000022 scope=0x23000001 "System" "Half"
+typeref 0x01000023 scope=0x23000001 "System" "TimeSpan"
+typeref 0x01000024 scope=0x23000001 "System" "Char"
+typeref 0x01000025 scope=0x23000001 "System" "IntPtr"
+typeref 0x01000026 scope=0x23000001 "System" "Double"
+typeref 0x01000027 scope=0x23000001 "System" "Boolean"
+typeref 0x01000028 scope=0x23000001 "System.Collections.Generic" "KeyValuePair`2"
+typeref 0x01000029 scope=0x23000001 "System" "ValueTuple`2"
+typeref 0x0100002a scope=0x23000001 "System" "Span`1"
+typeref 0x0100002b scope=0x23000001 "System" "ReadOnlySpan`1"
+typeref 0x0100002c scope=0x23000001 "System" "Memory`1"
+typeref 0x0100002d scope=0x23000001 "System" "ArraySegment`1"
+typeref 0x0100002e scope=0x23000002 "System.Collections.Generic" "List`1"
+typeref 0x0100002f scope=0x23000002 "System.Collections.Generic" "Dictionary`2"
+typeref 0x01000030 scope=0x23000001 "System" "Exception"
+typeref 0x01000031 scope=0x23000001 "System" "Lazy`1"
+typeref 0x01000032 scope=0x23000002 "System.Collections.Generic" "Stack`1"
+typeref 0x01000033 scope=0x23000002 "System.Collections.Generic" "HashSet`1"
+typeref 0x01000034 scope=0x23000001 "System" "Version"
+typeref 0x01000035 scope=0x23000001 "System" "Random"
+typeref 0x01000036 scope=0x23000001 "System.Text" "StringBuilder"
+typeref 0x01000037 scope=0x23000001 "System" "DayOfWeek"
+typeref 0x01000038 scope=0x23000003 "System" "Console"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100001 "Layouts" "Empty" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x1886 impl=0x0 ".ctor" rva=8272 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000003 flags=0x100001 "Layouts" "OneInt" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  method 0x06000002 flags=0x1886 impl=0x0 ".ctor" rva=8280 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000004 flags=0x100001 "Layouts" "OneByte" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000002 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  method 0x06000003 flags=0x1886 impl=0x0 ".ctor" rva=8288 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000005 flags=0x100001 "Layouts" "Mixed" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000003 flags=0x6 "B1" sig=Byte offset=-1 rva=0
+  field 0x04000004 flags=0x6 "L" sig=Int64 offset=-1 rva=0
+  field 0x04000005 flags=0x6 "S" sig=String offset=-1 rva=0
+  field 0x04000006 flags=0x6 "Sh" sig=Int16 offset=-1 rva=0
+  field 0x04000007 flags=0x6 "I" sig=Int32 offset=-1 rva=0
+  field 0x04000008 flags=0x6 "O" sig=Object offset=-1 rva=0
+  field 0x04000009 flags=0x6 "Flag" sig=Boolean offset=-1 rva=0
+  field 0x0400000a flags=0x6 "C" sig=Char offset=-1 rva=0
+  field 0x0400000b flags=0x6 "D" sig=Double offset=-1 rva=0
+  field 0x0400000c flags=0x6 "F" sig=Single offset=-1 rva=0
+  method 0x06000004 flags=0x1886 impl=0x0 ".ctor" rva=8296 sig=[cc=0 this] Void() import=-
+    body code=18 stack=8 init=false locals=[] hash=64d61ada eh=[]
+typedef 0x02000006 flags=0x100001 "Layouts" "MixedDerived" extends=0x02000005 outer=0x00000000 layout=-
+  field 0x0400000d flags=0x6 "Extra" sig=Byte offset=-1 rva=0
+  field 0x0400000e flags=0x6 "More" sig=Int64 offset=-1 rva=0
+  field 0x0400000f flags=0x6 "T" sig=String offset=-1 rva=0
+  method 0x06000005 flags=0x1886 impl=0x0 ".ctor" rva=8315 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=b9701a68 eh=[]
+typedef 0x02000007 flags=0x100001 "Layouts" "ByteBase" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000010 flags=0x6 "X" sig=Byte offset=-1 rva=0
+  method 0x06000006 flags=0x1886 impl=0x0 ".ctor" rva=8323 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000008 flags=0x100001 "Layouts" "ByteDerived" extends=0x02000007 outer=0x00000000 layout=-
+  field 0x04000011 flags=0x6 "Y" sig=Byte offset=-1 rva=0
+  method 0x06000007 flags=0x1886 impl=0x0 ".ctor" rva=8331 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=e2624164 eh=[]
+typedef 0x02000009 flags=0x100001 "Layouts" "IntBase" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000012 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  method 0x06000008 flags=0x1886 impl=0x0 ".ctor" rva=8339 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200000a flags=0x100001 "Layouts" "LongDerived" extends=0x02000009 outer=0x00000000 layout=-
+  field 0x04000013 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  method 0x06000009 flags=0x1886 impl=0x0 ".ctor" rva=8347 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=a677ddc3 eh=[]
+typedef 0x0200000b flags=0x100001 "Layouts" "GapBase" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000014 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  field 0x04000015 flags=0x6 "B" sig=Byte offset=-1 rva=0
+  method 0x0600000a flags=0x1886 impl=0x0 ".ctor" rva=8355 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200000c flags=0x100001 "Layouts" "GapDerived" extends=0x0200000b outer=0x00000000 layout=-
+  field 0x04000016 flags=0x6 "C" sig=Byte offset=-1 rva=0
+  field 0x04000017 flags=0x6 "D" sig=Int16 offset=-1 rva=0
+  field 0x04000018 flags=0x6 "E" sig=Int32 offset=-1 rva=0
+  field 0x04000019 flags=0x6 "F" sig=Int64 offset=-1 rva=0
+  method 0x0600000b flags=0x1886 impl=0x0 ".ctor" rva=8363 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=57573af1 eh=[]
+typedef 0x0200000d flags=0x100001 "Layouts" "RefBase" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400001a flags=0x6 "S" sig=String offset=-1 rva=0
+  field 0x0400001b flags=0x6 "B" sig=Byte offset=-1 rva=0
+  method 0x0600000c flags=0x1886 impl=0x0 ".ctor" rva=8371 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200000e flags=0x100001 "Layouts" "RefDerived" extends=0x0200000d outer=0x00000000 layout=-
+  field 0x0400001c flags=0x6 "O" sig=Object offset=-1 rva=0
+  field 0x0400001d flags=0x6 "C" sig=Byte offset=-1 rva=0
+  method 0x0600000d flags=0x1886 impl=0x0 ".ctor" rva=8379 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=28b1cd89 eh=[]
+typedef 0x0200000f flags=0x100001 "Layouts" "WithStruct" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400001e flags=0x6 "B" sig=Byte offset=-1 rva=0
+  field 0x0400001f flags=0x6 "S" sig=valuetype:0x0200002c offset=-1 rva=0
+  field 0x04000020 flags=0x6 "I" sig=Int32 offset=-1 rva=0
+  field 0x04000021 flags=0x6 "Bg" sig=valuetype:0x0200002f offset=-1 rva=0
+  method 0x0600000e flags=0x1886 impl=0x0 ".ctor" rva=8387 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000010 flags=0x100001 "Layouts" "GapMulti" extends=0x02000007 outer=0x00000000 layout=-
+  field 0x04000022 flags=0x6 "B1" sig=Byte offset=-1 rva=0
+  field 0x04000023 flags=0x6 "B2" sig=Byte offset=-1 rva=0
+  field 0x04000024 flags=0x6 "B3" sig=Byte offset=-1 rva=0
+  field 0x04000025 flags=0x6 "S" sig=Int16 offset=-1 rva=0
+  field 0x04000026 flags=0x6 "I" sig=Int32 offset=-1 rva=0
+  field 0x04000027 flags=0x6 "L" sig=Int64 offset=-1 rva=0
+  method 0x0600000f flags=0x1886 impl=0x0 ".ctor" rva=8395 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=e2624164 eh=[]
+typedef 0x02000011 flags=0x100001 "Layouts" "VtOrder" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000028 flags=0x6 "S" sig=valuetype:0x0200002c offset=-1 rva=0
+  field 0x04000029 flags=0x6 "B" sig=Byte offset=-1 rva=0
+  field 0x0400002a flags=0x6 "I" sig=Int32 offset=-1 rva=0
+  field 0x0400002b flags=0x6 "Z" sig=valuetype:0x0200002d offset=-1 rva=0
+  field 0x0400002c flags=0x6 "G" sig=valuetype:0x0200002f offset=-1 rva=0
+  method 0x06000010 flags=0x1886 impl=0x0 ".ctor" rva=8403 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000012 flags=0x100001 "Layouts" "VtOrder2" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400002d flags=0x6 "G" sig=valuetype:0x0200002f offset=-1 rva=0
+  field 0x0400002e flags=0x6 "S" sig=valuetype:0x0200002c offset=-1 rva=0
+  field 0x0400002f flags=0x6 "Z" sig=valuetype:0x0200002d offset=-1 rva=0
+  field 0x04000030 flags=0x6 "L" sig=Int64 offset=-1 rva=0
+  method 0x06000011 flags=0x1886 impl=0x0 ".ctor" rva=8411 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000013 flags=0x100001 "Layouts" "VtRef" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000031 flags=0x6 "I" sig=Int32 offset=-1 rva=0
+  field 0x04000032 flags=0x6 "W" sig=valuetype:0x02000031 offset=-1 rva=0
+  field 0x04000033 flags=0x6 "B" sig=Byte offset=-1 rva=0
+  field 0x04000034 flags=0x6 "S" sig=valuetype:0x0200002c offset=-1 rva=0
+  field 0x04000035 flags=0x6 "Str" sig=String offset=-1 rva=0
+  method 0x06000012 flags=0x1886 impl=0x0 ".ctor" rva=8419 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000014 flags=0x100001 "Layouts" "EnumClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000036 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000037 flags=0x6 "B" sig=valuetype:0x02000038 offset=-1 rva=0
+  field 0x04000038 flags=0x6 "C" sig=valuetype:0x02000035 offset=-1 rva=0
+  field 0x04000039 flags=0x6 "D" sig=valuetype:0x02000037 offset=-1 rva=0
+  field 0x0400003a flags=0x6 "E" sig=Int16 offset=-1 rva=0
+  method 0x06000013 flags=0x1886 impl=0x0 ".ctor" rva=8427 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000015 flags=0x100001 "Layouts" "SeqBoolClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400003b flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400003c flags=0x6 "B" sig=Boolean offset=-1 rva=0
+  field 0x0400003d flags=0x6 "C" sig=Int64 offset=-1 rva=0
+  field 0x0400003e flags=0x6 "D" sig=Char offset=-1 rva=0
+  method 0x06000014 flags=0x1886 impl=0x0 ".ctor" rva=8435 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000016 flags=0x100009 "Layouts" "SeqBoolClass2" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400003f flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000040 flags=0x6 "B" sig=Boolean offset=-1 rva=0
+  field 0x04000041 flags=0x6 "C" sig=Int64 offset=-1 rva=0
+  field 0x04000042 flags=0x6 "D" sig=Char offset=-1 rva=0
+  method 0x06000015 flags=0x1886 impl=0x0 ".ctor" rva=8443 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000017 flags=0x100001 "Layouts" "PtrClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000043 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000044 flags=0x6 "B" sig=IntPtr offset=-1 rva=0
+  field 0x04000045 flags=0x6 "C" sig=Byte offset=-1 rva=0
+  field 0x04000046 flags=0x6 "D" sig=Void* offset=-1 rva=0
+  field 0x04000047 flags=0x6 "E" sig=Int32 offset=-1 rva=0
+  method 0x06000016 flags=0x1886 impl=0x0 ".ctor" rva=8451 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000018 flags=0x100001 "Layouts" "P4" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000048 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  method 0x06000017 flags=0x1886 impl=0x0 ".ctor" rva=8459 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000019 flags=0x100001 "Layouts" "D4" extends=0x02000018 outer=0x00000000 layout=-
+  field 0x04000049 flags=0x6 "X" sig=Int32 offset=-1 rva=0
+  field 0x0400004a flags=0x6 "Y" sig=Int64 offset=-1 rva=0
+  field 0x0400004b flags=0x6 "Z" sig=Byte offset=-1 rva=0
+  method 0x06000018 flags=0x1886 impl=0x0 ".ctor" rva=8467 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=a0e14f90 eh=[]
+typedef 0x0200001a flags=0x100001 "Layouts" "Arrays" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400004c flags=0x6 "A" sig=Int32[] offset=-1 rva=0
+  field 0x0400004d flags=0x6 "B" sig=Byte offset=-1 rva=0
+  field 0x0400004e flags=0x6 "M" sig=String[2;;0,0] offset=-1 rva=0
+  method 0x06000019 flags=0x1886 impl=0x0 ".ctor" rva=8475 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200001b flags=0x100001 "Layouts" "Chain1" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400004f flags=0x6 "A" sig=Byte offset=-1 rva=0
+  method 0x0600001a flags=0x1886 impl=0x0 ".ctor" rva=8483 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200001c flags=0x100001 "Layouts" "Chain2" extends=0x0200001b outer=0x00000000 layout=-
+  field 0x04000050 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+  method 0x0600001b flags=0x1886 impl=0x0 ".ctor" rva=8491 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=9f4ef1c6 eh=[]
+typedef 0x0200001d flags=0x100001 "Layouts" "Chain3" extends=0x0200001c outer=0x00000000 layout=-
+  field 0x04000051 flags=0x6 "C" sig=Byte offset=-1 rva=0
+  field 0x04000052 flags=0x6 "D" sig=Int16 offset=-1 rva=0
+  method 0x0600001c flags=0x1886 impl=0x0 ".ctor" rva=8499 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=ca1d88cc eh=[]
+typedef 0x0200001e flags=0x100009 "Layouts" "SeqClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000053 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000054 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  field 0x04000055 flags=0x6 "C" sig=Int32 offset=-1 rva=0
+  method 0x0600001d flags=0x1886 impl=0x0 ".ctor" rva=8507 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200001f flags=0x100009 "Layouts" "SeqClassRef" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000056 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000057 flags=0x6 "S" sig=String offset=-1 rva=0
+  field 0x04000058 flags=0x6 "C" sig=Int32 offset=-1 rva=0
+  method 0x0600001e flags=0x1886 impl=0x0 ".ctor" rva=8515 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000020 flags=0x100011 "Layouts" "ExplicitClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000059 flags=0x6 "A" sig=Int32 offset=0 rva=0
+  field 0x0400005a flags=0x6 "B" sig=Int64 offset=8 rva=0
+  field 0x0400005b flags=0x6 "C" sig=Byte offset=4 rva=0
+  method 0x0600001f flags=0x1886 impl=0x0 ".ctor" rva=8523 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000021 flags=0x100011 "Layouts" "ExplicitRefClass" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x0400005c flags=0x6 "O" sig=Object offset=0 rva=0
+  field 0x0400005d flags=0x6 "A" sig=Int32 offset=8 rva=0
+  field 0x0400005e flags=0x6 "S" sig=String offset=16 rva=0
+  method 0x06000020 flags=0x1886 impl=0x0 ".ctor" rva=8531 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000022 flags=0x100011 "Layouts" "ExplicitSizedClass" extends=0x01000010 outer=0x00000000 layout=0/64
+  field 0x0400005f flags=0x6 "A" sig=Int32 offset=8 rva=0
+  method 0x06000021 flags=0x1886 impl=0x0 ".ctor" rva=8539 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000023 flags=0x100109 "Layouts" "EmptyStruct" extends=0x01000013 outer=0x00000000 layout=0/1
+typedef 0x02000024 flags=0x100109 "Layouts" "SeqBool" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000060 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000061 flags=0x6 "B" sig=Boolean offset=-1 rva=0
+  field 0x04000062 flags=0x6 "C" sig=Int64 offset=-1 rva=0
+  field 0x04000063 flags=0x6 "D" sig=Char offset=-1 rva=0
+typedef 0x02000025 flags=0x100109 "Layouts" "SeqWithAuto" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000064 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000065 flags=0x6 "B" sig=valuetype:0x0200003e offset=-1 rva=0
+  field 0x04000066 flags=0x6 "C" sig=Byte offset=-1 rva=0
+typedef 0x02000026 flags=0x100109 "Layouts" "SeqWithTuple" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000067 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000068 flags=0x6 "B" sig=valuetype:0x01000014<Int32,Int64,Byte> offset=-1 rva=0
+  field 0x04000069 flags=0x6 "C" sig=Byte offset=-1 rva=0
+typedef 0x02000027 flags=0x100109 "Layouts" "SeqWithEnum" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400006a flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400006b flags=0x6 "B" sig=valuetype:0x02000037 offset=-1 rva=0
+  field 0x0400006c flags=0x6 "C" sig=Byte offset=-1 rva=0
+typedef 0x02000028 flags=0x100109 "Layouts" "SeqWithNullable" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400006d flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400006e flags=0x6 "B" sig=valuetype:0x01000015<Int32> offset=-1 rva=0
+  field 0x0400006f flags=0x6 "C" sig=Byte offset=-1 rva=0
+  field 0x04000070 flags=0x6 "D" sig=Int64 offset=-1 rva=0
+typedef 0x02000029 flags=0x100109 "Layouts" "Ptrs" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000071 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000072 flags=0x6 "B" sig=Void* offset=-1 rva=0
+  field 0x04000073 flags=0x6 "C" sig=IntPtr offset=-1 rva=0
+  field 0x04000074 flags=0x6 "D" sig=Byte offset=-1 rva=0
+typedef 0x0200002a flags=0x100111 "Layouts" "ExplicitNested" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000075 flags=0x6 "A" sig=valuetype:0x0200002d offset=0 rva=0
+  field 0x04000076 flags=0x6 "B" sig=Int64 offset=2 rva=0
+typedef 0x0200002b flags=0x100111 "Layouts" "ExplicitWithRefStruct" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000077 flags=0x6 "A" sig=valuetype:0x02000031 offset=0 rva=0
+  field 0x04000078 flags=0x6 "B" sig=Byte offset=16 rva=0
+typedef 0x0200002c flags=0x100109 "Layouts" "Small" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000079 flags=0x6 "A" sig=Byte offset=-1 rva=0
+typedef 0x0200002d flags=0x100109 "Layouts" "ByteInt" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400007a flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400007b flags=0x6 "B" sig=Int32 offset=-1 rva=0
+typedef 0x0200002e flags=0x100109 "Layouts" "ByteLongShort" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400007c flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400007d flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  field 0x0400007e flags=0x6 "C" sig=Int16 offset=-1 rva=0
+typedef 0x0200002f flags=0x100109 "Layouts" "Big" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400007f flags=0x6 "A" sig=Int64 offset=-1 rva=0
+  field 0x04000080 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  field 0x04000081 flags=0x6 "C" sig=Byte offset=-1 rva=0
+typedef 0x02000030 flags=0x100109 "Layouts" "Nested" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000082 flags=0x6 "S" sig=valuetype:0x0200002c offset=-1 rva=0
+  field 0x04000083 flags=0x6 "B" sig=valuetype:0x0200002d offset=-1 rva=0
+  field 0x04000084 flags=0x6 "Z" sig=Byte offset=-1 rva=0
+  field 0x04000085 flags=0x6 "Bg" sig=valuetype:0x0200002f offset=-1 rva=0
+typedef 0x02000031 flags=0x100109 "Layouts" "WithRef" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000086 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000087 flags=0x6 "S" sig=String offset=-1 rva=0
+  field 0x04000088 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+typedef 0x02000032 flags=0x100109 "Layouts" "WithRefs" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000089 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400008a flags=0x6 "O1" sig=Object offset=-1 rva=0
+  field 0x0400008b flags=0x6 "B" sig=Int16 offset=-1 rva=0
+  field 0x0400008c flags=0x6 "O2" sig=String offset=-1 rva=0
+  field 0x0400008d flags=0x6 "L" sig=Int64 offset=-1 rva=0
+typedef 0x02000033 flags=0x100109 "Layouts" "NestedRef" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x0400008e flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x0400008f flags=0x6 "R" sig=valuetype:0x02000031 offset=-1 rva=0
+  field 0x04000090 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+typedef 0x02000034 flags=0x100109 "Layouts" "Enums" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x04000091 flags=0x6 "A" sig=valuetype:0x02000035 offset=-1 rva=0
+  field 0x04000092 flags=0x6 "B" sig=valuetype:0x02000036 offset=-1 rva=0
+  field 0x04000093 flags=0x6 "C" sig=valuetype:0x02000038 offset=-1 rva=0
+  field 0x04000094 flags=0x6 "D" sig=Byte offset=-1 rva=0
+typedef 0x02000035 flags=0x101 "Layouts" "Color8" extends=0x01000016 outer=0x00000000 layout=-
+  field 0x04000095 flags=0x606 "value__" sig=Byte offset=-1 rva=0
+  field 0x04000096 flags=0x8056 "Red" sig=valuetype:0x02000035 offset=-1 rva=0
+  field 0x04000097 flags=0x8056 "Green" sig=valuetype:0x02000035 offset=-1 rva=0
+typedef 0x02000036 flags=0x101 "Layouts" "Color16" extends=0x01000016 outer=0x00000000 layout=-
+  field 0x04000098 flags=0x606 "value__" sig=Int16 offset=-1 rva=0
+  field 0x04000099 flags=0x8056 "Red" sig=valuetype:0x02000036 offset=-1 rva=0
+  field 0x0400009a flags=0x8056 "Green" sig=valuetype:0x02000036 offset=-1 rva=0
+typedef 0x02000037 flags=0x101 "Layouts" "Color32" extends=0x01000016 outer=0x00000000 layout=-
+  field 0x0400009b flags=0x606 "value__" sig=Int32 offset=-1 rva=0
+  field 0x0400009c flags=0x8056 "Red" sig=valuetype:0x02000037 offset=-1 rva=0
+  field 0x0400009d flags=0x8056 "Green" sig=valuetype:0x02000037 offset=-1 rva=0
+typedef 0x02000038 flags=0x101 "Layouts" "Color64" extends=0x01000016 outer=0x00000000 layout=-
+  field 0x0400009e flags=0x606 "value__" sig=Int64 offset=-1 rva=0
+  field 0x0400009f flags=0x8056 "Red" sig=valuetype:0x02000038 offset=-1 rva=0
+  field 0x040000a0 flags=0x8056 "Green" sig=valuetype:0x02000038 offset=-1 rva=0
+typedef 0x02000039 flags=0x100109 "Layouts" "Packed1" extends=0x01000013 outer=0x00000000 layout=1/0
+  field 0x040000a1 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000a2 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+  field 0x040000a3 flags=0x6 "C" sig=Int64 offset=-1 rva=0
+  field 0x040000a4 flags=0x6 "D" sig=Int16 offset=-1 rva=0
+typedef 0x0200003a flags=0x100109 "Layouts" "Packed2" extends=0x01000013 outer=0x00000000 layout=2/0
+  field 0x040000a5 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000a6 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+  field 0x040000a7 flags=0x6 "C" sig=Int64 offset=-1 rva=0
+typedef 0x0200003b flags=0x100109 "Layouts" "Packed4" extends=0x01000013 outer=0x00000000 layout=4/0
+  field 0x040000a8 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000a9 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+  field 0x040000aa flags=0x6 "C" sig=Int64 offset=-1 rva=0
+typedef 0x0200003c flags=0x100109 "Layouts" "Packed8" extends=0x01000013 outer=0x00000000 layout=8/0
+  field 0x040000ab flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000ac flags=0x6 "B" sig=Int32 offset=-1 rva=0
+  field 0x040000ad flags=0x6 "C" sig=Int64 offset=-1 rva=0
+typedef 0x0200003d flags=0x100109 "Layouts" "PackedRef" extends=0x01000013 outer=0x00000000 layout=1/0
+  field 0x040000ae flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000af flags=0x6 "S" sig=String offset=-1 rva=0
+typedef 0x0200003e flags=0x100101 "Layouts" "AutoStruct" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000b0 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000b1 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+  field 0x040000b2 flags=0x6 "C" sig=Int16 offset=-1 rva=0
+  field 0x040000b3 flags=0x6 "D" sig=Int32 offset=-1 rva=0
+typedef 0x0200003f flags=0x100109 "Layouts" "SizedStruct" extends=0x01000013 outer=0x00000000 layout=0/32
+  field 0x040000b4 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000b5 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+typedef 0x02000040 flags=0x100109 "Layouts" "SmallSizedStruct" extends=0x01000013 outer=0x00000000 layout=0/2
+  field 0x040000b6 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+typedef 0x02000041 flags=0x100111 "Layouts" "Union" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000b7 flags=0x6 "I" sig=Int32 offset=0 rva=0
+  field 0x040000b8 flags=0x6 "F" sig=Single offset=0 rva=0
+  field 0x040000b9 flags=0x6 "B" sig=Byte offset=0 rva=0
+  field 0x040000ba flags=0x6 "S" sig=Int16 offset=4 rva=0
+typedef 0x02000042 flags=0x100111 "Layouts" "UnionRef" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000bb flags=0x6 "O" sig=Object offset=0 rva=0
+  field 0x040000bc flags=0x6 "L" sig=Int64 offset=8 rva=0
+  field 0x040000bd flags=0x6 "D" sig=Double offset=8 rva=0
+typedef 0x02000043 flags=0x100111 "Layouts" "ExplicitSized" extends=0x01000013 outer=0x00000000 layout=0/24
+  field 0x040000be flags=0x6 "A" sig=Int32 offset=4 rva=0
+typedef 0x02000044 flags=0x100111 "Layouts" "ExplicitUnaligned" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000bf flags=0x6 "A" sig=Byte offset=1 rva=0
+  field 0x040000c0 flags=0x6 "B" sig=Int16 offset=2 rva=0
+  field 0x040000c1 flags=0x6 "C" sig=Int64 offset=8 rva=0
+typedef 0x02000045 flags=0x100109 "Layouts" "IntBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c2 flags=0x6 "E" sig=Int32 offset=-1 rva=0
+typedef 0x02000046 flags=0x100109 "Layouts" "ByteBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c3 flags=0x6 "E" sig=Byte offset=-1 rva=0
+typedef 0x02000047 flags=0x100109 "Layouts" "RefBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c4 flags=0x6 "E" sig=Object offset=-1 rva=0
+typedef 0x02000048 flags=0x100109 "Layouts" "ShortBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c5 flags=0x6 "E" sig=Int16 offset=-1 rva=0
+typedef 0x02000049 flags=0x100109 "Layouts" "StructBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c6 flags=0x6 "E" sig=valuetype:0x0200002d offset=-1 rva=0
+typedef 0x0200004a flags=0x100109 "Layouts" "WithBuf" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000c7 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000c8 flags=0x6 "B" sig=valuetype:0x02000045 offset=-1 rva=0
+  field 0x040000c9 flags=0x6 "C" sig=Byte offset=-1 rva=0
+typedef 0x0200004b flags=0x100109 "Layouts" "RefStruct" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000ca flags=0x6 "R" sig=Int32& offset=-1 rva=0
+  field 0x040000cb flags=0x6 "Len" sig=Int32 offset=-1 rva=0
+  field 0x040000cc flags=0x6 "R2" sig=Byte& offset=-1 rva=0
+typedef 0x0200004c flags=0x100109 "Layouts" "ByteRefOnly" extends=0x01000013 outer=0x00000000 layout=-
+  field 0x040000cd flags=0x6 "R" sig=Byte& offset=-1 rva=0
+typedef 0x0200004d flags=0x100109 "Layouts" "Pair`2" extends=0x01000013 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T1" constraints=[]
+  gparam 1 flags=0x0 "T2" constraints=[]
+  field 0x040000ce flags=0x6 "A" sig=!0 offset=-1 rva=0
+  field 0x040000cf flags=0x6 "B" sig=!1 offset=-1 rva=0
+typedef 0x0200004e flags=0x100109 "Layouts" "Single`1" extends=0x01000013 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000d0 flags=0x6 "A" sig=!0 offset=-1 rva=0
+  field 0x040000d1 flags=0x6 "Z" sig=Byte offset=-1 rva=0
+typedef 0x0200004f flags=0x100001 "Layouts" "Box`1" extends=0x01000010 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000d2 flags=0x6 "Value" sig=!0 offset=-1 rva=0
+  field 0x040000d3 flags=0x6 "Tag" sig=Byte offset=-1 rva=0
+  method 0x06000022 flags=0x1886 impl=0x0 ".ctor" rva=8547 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000050 flags=0x100001 "Layouts" "Node`1" extends=0x01000010 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000d4 flags=0x6 "Next" sig=class:0x02000050<!0> offset=-1 rva=0
+  field 0x040000d5 flags=0x6 "Item" sig=!0 offset=-1 rva=0
+  field 0x040000d6 flags=0x6 "Count" sig=Int32 offset=-1 rva=0
+  method 0x06000023 flags=0x1886 impl=0x0 ".ctor" rva=8555 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000051 flags=0x100001 "Layouts" "GenBase`1" extends=0x01000010 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000d7 flags=0x6 "A" sig=!0 offset=-1 rva=0
+  field 0x040000d8 flags=0x6 "N" sig=Int32 offset=-1 rva=0
+  method 0x06000024 flags=0x1886 impl=0x0 ".ctor" rva=8563 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000052 flags=0x100001 "Layouts" "GenDerived`1" extends=0x1b000001 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000d9 flags=0x6 "B" sig=!0 offset=-1 rva=0
+  field 0x040000da flags=0x6 "M" sig=Byte offset=-1 rva=0
+  method 0x06000025 flags=0x1886 impl=0x0 ".ctor" rva=8571 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=411fc82c eh=[]
+typedef 0x02000053 flags=0x100001 "Layouts" "Outer" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000026 flags=0x1886 impl=0x0 ".ctor" rva=8579 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000054 flags=0x100001 "Layouts" "SelfRef" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x040000db flags=0x6 "P" sig=valuetype:0x0200004d<class:0x02000054,Int32> offset=-1 rva=0
+  field 0x040000dc flags=0x6 "B" sig=Byte offset=-1 rva=0
+  method 0x06000027 flags=0x1886 impl=0x0 ".ctor" rva=8587 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000055 flags=0x100109 "Layouts" "Wrap`1" extends=0x01000013 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[]
+  field 0x040000dd flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000de flags=0x6 "B" sig=!0 offset=-1 rva=0
+typedef 0x02000056 flags=0x1000a1 "Layouts" "IA" extends=0x00000000 outer=0x00000000 layout=-
+  method 0x06000028 flags=0x5c6 impl=0x0 "F" rva=0 sig=[cc=0 this] Int32() import=-
+  method 0x06000029 flags=0x5c6 impl=0x0 "G" rva=0 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000001 seq=1 flags=0x0 "x"
+typedef 0x02000057 flags=0x1000a1 "Layouts" "IB" extends=0x00000000 outer=0x00000000 layout=-
+  iface 0x02000056
+  method 0x0600002a flags=0x5c6 impl=0x0 "H" rva=0 sig=[cc=0 this] Int32() import=-
+typedef 0x02000058 flags=0x1000a1 "Layouts" "IDefault" extends=0x00000000 outer=0x00000000 layout=-
+  method 0x0600002b flags=0x1c6 impl=0x0 "Name" rva=8595 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=953404bb eh=[]
+  method 0x0600002c flags=0x1c6 impl=0x0 "Other" rva=8598 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=497397d0 eh=[]
+typedef 0x02000059 flags=0x1000a1 "Layouts" "IDefaultOverride" extends=0x00000000 outer=0x00000000 layout=-
+  iface 0x02000058
+  impl body=0x0600002d decl=0x0600002b
+  method 0x0600002d flags=0xe1 impl=0x0 "Layouts.IDefault.Name" rva=8601 sig=[cc=0 this] Int32() import=-
+    body code=3 stack=8 init=false locals=[] hash=d8ee66e8 eh=[]
+typedef 0x0200005a flags=0x1000a1 "Layouts" "IStatic`1" extends=0x00000000 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[0x1b000002]
+  method 0x0600002e flags=0xcd6 impl=0x0 "get_Zero" rva=0 sig=[cc=0] !0() import=-
+  method 0x0600002f flags=0x4d6 impl=0x0 "Id" rva=0 sig=[cc=0] Int32() import=-
+  method 0x06000030 flags=0xd6 impl=0x0 "Twice" rva=8605 sig=[cc=0] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=497397d0 eh=[]
+  property 0x17000001 flags=0x0 "Zero" sig=[cc=0] !0() get=0x0600002e set=0x00000000 others=[]
+typedef 0x0200005b flags=0x1000a1 "Layouts" "ICov`1" extends=0x00000000 outer=0x00000000 layout=-
+  gparam 0 flags=0x1 "T" constraints=[]
+  method 0x06000031 flags=0x5c6 impl=0x0 "Get" rva=0 sig=[cc=0 this] !0() import=-
+typedef 0x0200005c flags=0x1000a1 "Layouts" "IContra`1" extends=0x00000000 outer=0x00000000 layout=-
+  gparam 0 flags=0x2 "T" constraints=[]
+  method 0x06000032 flags=0x5c6 impl=0x0 "Put" rva=0 sig=[cc=0 this] Void(!0) import=-
+    param 0x08000002 seq=1 flags=0x0 "t"
+typedef 0x0200005d flags=0x100001 "Layouts" "Animal" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000033 flags=0x1c6 impl=0x0 "Speak" rva=8608 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=849b6347 eh=[]
+  method 0x06000034 flags=0x1c6 impl=0x0 "Legs" rva=8615 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=cce93837 eh=[]
+  method 0x06000035 flags=0x86 impl=0x0 "Name" rva=8618 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=8b1f9f43 eh=[]
+  method 0x06000036 flags=0x1c6 impl=0x0 "Both" rva=8625 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=ef4ec48f eh=[]
+  method 0x06000037 flags=0x1886 impl=0x0 ".ctor" rva=8632 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200005e flags=0x100001 "Layouts" "Dog" extends=0x0200005d outer=0x00000000 layout=-
+  method 0x06000038 flags=0xc6 impl=0x0 "Speak" rva=8640 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=95e27b6a eh=[]
+  method 0x06000039 flags=0x1c6 impl=0x0 "Name" rva=8647 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=dece5de9 eh=[]
+  method 0x0600003a flags=0x1c6 impl=0x0 "Fetch" rva=8654 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=557da7ee eh=[]
+  method 0x0600003b flags=0x1886 impl=0x0 ".ctor" rva=8661 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=e80b6fe1 eh=[]
+typedef 0x0200005f flags=0x100001 "Layouts" "Puppy" extends=0x0200005e outer=0x00000000 layout=-
+  method 0x0600003c flags=0xc6 impl=0x0 "Speak" rva=8669 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=2a3470a2 eh=[]
+  method 0x0600003d flags=0xc6 impl=0x0 "Legs" rva=8676 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=cce93837 eh=[]
+  method 0x0600003e flags=0xe6 impl=0x0 "Both" rva=8679 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=bd54a8ba eh=[]
+  method 0x0600003f flags=0x1886 impl=0x0 ".ctor" rva=8686 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=8afa6cca eh=[]
+typedef 0x02000060 flags=0x100081 "Layouts" "Shape" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000040 flags=0x5c6 impl=0x0 "Area" rva=0 sig=[cc=0 this] Double() import=-
+  method 0x06000041 flags=0x1c6 impl=0x0 "Label" rva=8694 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=4cdb3cb4 eh=[]
+  method 0x06000042 flags=0x1884 impl=0x0 ".ctor" rva=8701 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000061 flags=0x100001 "Layouts" "Square" extends=0x02000060 outer=0x00000000 layout=-
+  iface 0x02000056
+  method 0x06000043 flags=0xc6 impl=0x0 "Area" rva=8709 sig=[cc=0 this] Double() import=-
+    body code=10 stack=8 init=false locals=[] hash=5cf6d10b eh=[]
+  method 0x06000044 flags=0x1e6 impl=0x0 "F" rva=8720 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=953404bb eh=[]
+  method 0x06000045 flags=0x1e6 impl=0x0 "G" rva=8723 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000003 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x06000046 flags=0x1886 impl=0x0 ".ctor" rva=8726 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=53b349af eh=[]
+typedef 0x02000062 flags=0x100001 "Layouts" "ImplB" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000057
+  iface 0x02000056
+  method 0x06000047 flags=0x1e6 impl=0x0 "F" rva=8734 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=953404bb eh=[]
+  method 0x06000048 flags=0x1e6 impl=0x0 "G" rva=8737 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000004 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x06000049 flags=0x1e6 impl=0x0 "H" rva=8740 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=1eb8f995 eh=[]
+  method 0x0600004a flags=0x1886 impl=0x0 ".ctor" rva=8743 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000063 flags=0x100001 "Layouts" "ExplicitImpl" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000056
+  impl body=0x0600004b decl=0x06000028
+  impl body=0x0600004c decl=0x06000029
+  method 0x0600004b flags=0x1e1 impl=0x0 "Layouts.IA.F" rva=8751 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=1de2ddde eh=[]
+  method 0x0600004c flags=0x1e1 impl=0x0 "Layouts.IA.G" rva=8754 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000005 seq=1 flags=0x0 "x"
+    body code=4 stack=8 init=false locals=[] hash=dcdfe067 eh=[]
+  method 0x0600004d flags=0x86 impl=0x0 "F" rva=8759 sig=[cc=0 this] Int32() import=-
+    body code=3 stack=8 init=false locals=[] hash=480ee4a2 eh=[]
+  method 0x0600004e flags=0x1886 impl=0x0 ".ctor" rva=8763 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000064 flags=0x100001 "Layouts" "BaseImpl" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x0600004f flags=0x1c6 impl=0x0 "F" rva=8771 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=953404bb eh=[]
+  method 0x06000050 flags=0x1e6 impl=0x0 "G" rva=8774 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000006 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x06000051 flags=0x1886 impl=0x0 ".ctor" rva=8777 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000065 flags=0x100001 "Layouts" "DerivedImpl" extends=0x02000064 outer=0x00000000 layout=-
+  iface 0x02000056
+  method 0x06000052 flags=0xc6 impl=0x0 "F" rva=8785 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=497397d0 eh=[]
+  method 0x06000053 flags=0x1886 impl=0x0 ".ctor" rva=8788 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=e16667f8 eh=[]
+typedef 0x02000066 flags=0x100001 "Layouts" "UsesDefault" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000058
+  method 0x06000054 flags=0x1e6 impl=0x0 "Other" rva=8796 sig=[cc=0 this] Int32() import=-
+    body code=3 stack=8 init=false locals=[] hash=85768091 eh=[]
+  method 0x06000055 flags=0x1886 impl=0x0 ".ctor" rva=8800 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000067 flags=0x100001 "Layouts" "UsesOverride" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000059
+  iface 0x02000058
+  method 0x06000056 flags=0x1886 impl=0x0 ".ctor" rva=8808 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000068 flags=0x100001 "Layouts" "DiamondImpl" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000058
+  iface 0x02000059
+  method 0x06000057 flags=0x1886 impl=0x0 ".ctor" rva=8816 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000069 flags=0x100109 "Layouts" "Meters" extends=0x01000013 outer=0x00000000 layout=-
+  iface 0x1b000003
+  impl body=0x06000058 decl=0x0a000015
+  impl body=0x06000059 decl=0x0a000016
+  field 0x040000df flags=0x6 "V" sig=Int32 offset=-1 rva=0
+  method 0x06000058 flags=0x896 impl=0x0 "get_Zero" rva=8824 sig=[cc=0] valuetype:0x02000069() import=-
+    body code=10 stack=1 init=true locals=[valuetype:0x02000069] hash=d6bb7296 eh=[]
+  method 0x06000059 flags=0x96 impl=0x0 "Id" rva=8846 sig=[cc=0] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=609ea0be eh=[]
+  property 0x17000002 flags=0x0 "Zero" sig=[cc=0] valuetype:0x02000069() get=0x06000058 set=0x00000000 others=[]
+typedef 0x0200006a flags=0x100001 "Layouts" "CovImpl" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x1b000004
+  iface 0x1b000005
+  method 0x0600005a flags=0x1e6 impl=0x0 "Get" rva=8849 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=f3b622c2 eh=[]
+  method 0x0600005b flags=0x1e6 impl=0x0 "Put" rva=8856 sig=[cc=0 this] Void(Object) import=-
+    param 0x08000007 seq=1 flags=0x0 "o"
+    body code=1 stack=8 init=false locals=[] hash=df58248c eh=[]
+  method 0x0600005c flags=0x1886 impl=0x0 ".ctor" rva=8858 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200006b flags=0x100001 "Layouts" "Generic`1" extends=0x01000010 outer=0x00000000 layout=-
+  iface 0x02000056
+  gparam 0 flags=0x0 "T" constraints=[]
+  method 0x0600005d flags=0x1c6 impl=0x0 "Get" rva=8868 sig=[cc=0 this] !0() import=-
+    body code=10 stack=1 init=true locals=[!0] hash=9d3e07e5 eh=[]
+  method 0x0600005e flags=0x1e6 impl=0x0 "F" rva=8890 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=953404bb eh=[]
+  method 0x0600005f flags=0x1e6 impl=0x0 "G" rva=8893 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000008 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x06000060 flags=0x1c6 impl=0x0 "Set" rva=8896 sig=[cc=0 this] Void(!0) import=-
+    param 0x08000009 seq=1 flags=0x0 "t"
+    body code=1 stack=8 init=false locals=[] hash=df58248c eh=[]
+  method 0x06000061 flags=0x1886 impl=0x0 ".ctor" rva=8898 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x0200006c flags=0x100001 "Layouts" "GenericStr" extends=0x1b000006 outer=0x00000000 layout=-
+  method 0x06000062 flags=0xc6 impl=0x0 "Get" rva=8906 sig=[cc=0 this] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=9cb223c3 eh=[]
+  method 0x06000063 flags=0xc6 impl=0x0 "Set" rva=8913 sig=[cc=0 this] Void(String) import=-
+    param 0x0800000a seq=1 flags=0x0 "t"
+    body code=1 stack=8 init=false locals=[] hash=df58248c eh=[]
+  method 0x06000064 flags=0x1886 impl=0x0 ".ctor" rva=8915 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=5765b5aa eh=[]
+typedef 0x0200006d flags=0x100181 "Layouts" "Cases" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000065 flags=0x96 impl=0x0 "All" rva=8924 sig=[cc=0] class:0x0100001b[]() import=-
+    body code=2032 stack=4 init=true locals=[] hash=24a4e4aa eh=[]
+typedef 0x0200006e flags=0x100181 "Layouts" "Program" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000066 flags=0x96 impl=0x0 "Main" rva=10968 sig=[cc=0] Int32() import=-
+    body code=14 stack=8 init=false locals=[] hash=c3166ba3 eh=[]
+typedef 0x0200006f flags=0x100002 "" "Inner" extends=0x01000010 outer=0x02000053 layout=-
+  field 0x040000e0 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  field 0x040000e1 flags=0x6 "B" sig=Byte offset=-1 rva=0
+  method 0x06000067 flags=0x1886 impl=0x0 ".ctor" rva=10983 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=cf4fdef5 eh=[]
+typedef 0x02000070 flags=0x10010a "" "InnerS" extends=0x01000013 outer=0x02000053 layout=-
+  field 0x040000e2 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x040000e3 flags=0x6 "B" sig=Int64 offset=-1 rva=0
+typespec 0x1b000001 class:0x02000051<!0>
+typespec 0x1b000002 class:0x0200005a<!0>
+typespec 0x1b000003 class:0x0200005a<valuetype:0x02000069>
+typespec 0x1b000004 class:0x0200005b<String>
+typespec 0x1b000005 class:0x0200005c<Object>
+typespec 0x1b000006 class:0x0200006b<String>
+typespec 0x1b000007 !0
+typespec 0x1b000008 valuetype:0x0200004d<Byte,Int64>
+typespec 0x1b000009 valuetype:0x0200004d<String,Int32>
+typespec 0x1b00000a valuetype:0x0200004d<valuetype:0x0200004d<Byte,Int32>,Byte>
+typespec 0x1b00000b valuetype:0x0200004d<Int64,Byte>
+typespec 0x1b00000c valuetype:0x0200004e<Byte>
+typespec 0x1b00000d valuetype:0x0200004e<Int64>
+typespec 0x1b00000e valuetype:0x0200004e<String>
+typespec 0x1b00000f valuetype:0x0200004e<valuetype:0x0200002c>
+typespec 0x1b000010 class:0x0200004f<Int32>
+typespec 0x1b000011 class:0x0200004f<String>
+typespec 0x1b000012 class:0x0200004f<valuetype:0x0200004d<Byte,Int64>>
+typespec 0x1b000013 class:0x02000050<Int32>
+typespec 0x1b000014 class:0x02000050<String>
+typespec 0x1b000015 class:0x02000051<Byte>
+typespec 0x1b000016 class:0x02000052<Byte>
+typespec 0x1b000017 class:0x02000052<Int64>
+typespec 0x1b000018 class:0x02000052<String>
+typespec 0x1b000019 valuetype:0x02000055<valuetype:0x0100001d>
+typespec 0x1b00001a valuetype:0x02000055<valuetype:0x0100001e>
+typespec 0x1b00001b valuetype:0x02000055<valuetype:0x0100001f>
+typespec 0x1b00001c valuetype:0x02000055<valuetype:0x01000020>
+typespec 0x1b00001d valuetype:0x02000055<valuetype:0x02000041>
+typespec 0x1b00001e valuetype:0x02000055<valuetype:0x02000045>
+typespec 0x1b00001f valuetype:0x02000055<valuetype:0x02000039>
+typespec 0x1b000020 valuetype:0x02000055<valuetype:0x02000031>
+typespec 0x1b000021 valuetype:0x02000055<valuetype:0x02000023>
+typespec 0x1b000022 valuetype:0x02000055<valuetype:0x01000021>
+typespec 0x1b000023 valuetype:0x02000055<valuetype:0x01000022>
+typespec 0x1b000024 valuetype:0x02000055<valuetype:0x0200002f>
+typespec 0x1b000025 valuetype:0x02000055<valuetype:0x0200003b>
+typespec 0x1b000026 valuetype:0x02000055<valuetype:0x02000047>
+typespec 0x1b000027 valuetype:0x02000055<valuetype:0x02000044>
+typespec 0x1b000028 valuetype:0x02000055<valuetype:0x0200003e>
+typespec 0x1b000029 valuetype:0x01000028<Int32,String>
+typespec 0x1b00002a valuetype:0x01000028<Int64,Byte>
+typespec 0x1b00002b valuetype:0x01000015<Int32>
+typespec 0x1b00002c valuetype:0x01000015<Int64>
+typespec 0x1b00002d valuetype:0x01000015<Byte>
+typespec 0x1b00002e valuetype:0x01000014<Int32,Int64,Byte>
+typespec 0x1b00002f valuetype:0x01000029<String,Int32>
+typespec 0x1b000030 valuetype:0x0100002a<Int32>
+typespec 0x1b000031 valuetype:0x0100002b<Char>
+typespec 0x1b000032 valuetype:0x0100002c<Byte>
+typespec 0x1b000033 valuetype:0x0100002d<Int32>
+typespec 0x1b000034 class:0x0100002e<Int32>
+typespec 0x1b000035 class:0x0100002e<String>
+typespec 0x1b000036 class:0x0100002f<String,Int32>
+typespec 0x1b000037 class:0x01000031<Int32>
+typespec 0x1b000038 class:0x01000032<Int32>
+typespec 0x1b000039 class:0x01000033<Int64>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000011 ".ctor" method [cc=0 this] Void(Byte)
+memberref 0x0a00000f parent=0x01000011 ".ctor" method [cc=0 this] Void(Byte[])
+memberref 0x0a000010 parent=0x01000012 ".ctor" method [cc=0 this] Void(Byte)
+memberref 0x0a000011 parent=0x01000017 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000012 parent=0x01000018 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000013 parent=0x01000019 ".ctor" method [cc=0 this] Void(String,Boolean)
+memberref 0x0a000014 parent=0x0100001a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000015 parent=0x1b000003 "get_Zero" method [cc=0] !0()
+memberref 0x0a000016 parent=0x1b000003 "Id" method [cc=0] Int32()
+memberref 0x0a000017 parent=0x01000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000018 parent=0x1b000001 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000019 parent=0x1b000006 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00001a parent=0x0100001b "GetTypeFromHandle" method [cc=0] class:0x0100001b(valuetype:0x0100001c)
+memberref 0x0a00001b parent=0x01000038 "WriteLine" method [cc=0] Void(Int32)
+standalone 0x11000001 locals [valuetype:0x02000069]
+standalone 0x11000002 locals [!0]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[2] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["types"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Release"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+3b31cb8642e1b75282d96cac34bec3eaa63ca544"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["types"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["types"] named=[]
+attr 0x0c00000d parent=0x2a000001 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00000e parent=0x2a000002 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00000f parent=0x2a000003 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000010 parent=0x04000005 ctor=0x0a00000e fixed=[1] named=[]
+attr 0x0c000011 parent=0x04000008 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000012 parent=0x2a000008 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000013 parent=0x2a000009 ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000014 parent=0x2a00000a ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000015 parent=0x2a00000b ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000016 parent=0x2a00000c ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000017 parent=0x0900000e ctor=0x0a00000f fixed=[[0,1]] named=[]
+attr 0x0c000018 parent=0x0400000f ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000019 parent=0x0900000f ctor=0x0a00000f fixed=[[0,1]] named=[]
+attr 0x0c00001a parent=0x0400001a ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00001b parent=0x0400001c ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00001c parent=0x02000021 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c00001d parent=0x02000021 ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c00001e parent=0x02000032 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c00001f parent=0x02000032 ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000020 parent=0x04000035 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c000021 parent=0x06000041 ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000022 parent=0x02000045 ctor=0x0a000011 fixed=[4] named=[]
+attr 0x0c000023 parent=0x02000046 ctor=0x0a000011 fixed=[3] named=[]
+attr 0x0c000024 parent=0x02000047 ctor=0x0a000011 fixed=[2] named=[]
+attr 0x0c000025 parent=0x02000048 ctor=0x0a000011 fixed=[5] named=[]
+attr 0x0c000026 parent=0x02000049 ctor=0x0a000011 fixed=[3] named=[]
+attr 0x0c000027 parent=0x0200004b ctor=0x0a000012 fixed=[] named=[]
+attr 0x0c000028 parent=0x0200004b ctor=0x0a000013 fixed=["Types with embedded references are not supported in this version of your compiler.",true] named=[]
+attr 0x0c000029 parent=0x0200004b ctor=0x0a000014 fixed=["RefStructs"] named=[]
+attr 0x0c00002a parent=0x0400004c ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00002b parent=0x0200004c ctor=0x0a000012 fixed=[] named=[]
+attr 0x0c00002c parent=0x0200004c ctor=0x0a000013 fixed=["Types with embedded references are not supported in this version of your compiler.",true] named=[]
+attr 0x0c00002d parent=0x0200004c ctor=0x0a000014 fixed=["RefStructs"] named=[]
+attr 0x0c00002e parent=0x0200004d ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00002f parent=0x0200004d ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000030 parent=0x0400004e ctor=0x0a00000f fixed=[[2,1]] named=[]
+attr 0x0c000031 parent=0x0200004f ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c000032 parent=0x0200004f ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000033 parent=0x02000050 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c000034 parent=0x02000050 ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000035 parent=0x02000051 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c000036 parent=0x02000051 ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000037 parent=0x02000052 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c000038 parent=0x02000052 ctor=0x0a00000f fixed=[[0,1]] named=[]
+attr 0x0c000039 parent=0x04000057 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00003a parent=0x0200005a ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00003b parent=0x0200005b ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00003c parent=0x0200005c ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00003d parent=0x0600005d ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c00003e parent=0x0200005d ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00003f parent=0x0200005d ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000040 parent=0x0200005e ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000041 parent=0x0200005e ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000042 parent=0x0200005f ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000043 parent=0x0200005f ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000044 parent=0x06000060 ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000045 parent=0x06000062 ctor=0x0a000010 fixed=[2] named=[]
+attr 0x0c000046 parent=0x06000065 ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000047 parent=0x0200006a ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c000048 parent=0x0200006a ctor=0x0a00000e fixed=[0] named=[]
+attr 0x0c000049 parent=0x0200006c ctor=0x0a000010 fixed=[1] named=[]
+attr 0x0c00004a parent=0x0200006c ctor=0x0a00000f fixed=[[0,1]] named=[]
+attr 0x0c00004b parent=0x04000087 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00004c parent=0x040000af ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00004d parent=0x040000bb ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00004e parent=0x040000c4 ctor=0x0a00000e fixed=[2] named=[]
+attr 0x0c00004f parent=0x040000d0 ctor=0x0a00000e fixed=[1] named=[]
+attr 0x0c000050 parent=0x040000d4 ctor=0x0a00000f fixed=[[2,1]] named=[]
+attr 0x0c000051 parent=0x040000db ctor=0x0a00000f fixed=[[0,2]] named=[]
+attr 0x0c000052 parent=0x040000de ctor=0x0a00000e fixed=[1] named=[]

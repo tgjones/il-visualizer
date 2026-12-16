@@ -1,0 +1,2490 @@
+[
+  {
+    "name": "Layouts.Empty",
+    "kind": "class",
+    "size": 24,
+    "fields": []
+  },
+  {
+    "name": "Layouts.OneInt",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.OneByte",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Mixed",
+    "kind": "class",
+    "size": 64,
+    "fields": [
+      {
+        "name": "B1",
+        "offset": 52
+      },
+      {
+        "name": "L",
+        "offset": 24
+      },
+      {
+        "name": "S",
+        "offset": 8
+      },
+      {
+        "name": "Sh",
+        "offset": 48
+      },
+      {
+        "name": "I",
+        "offset": 40
+      },
+      {
+        "name": "O",
+        "offset": 16
+      },
+      {
+        "name": "Flag",
+        "offset": 53
+      },
+      {
+        "name": "C",
+        "offset": 50
+      },
+      {
+        "name": "D",
+        "offset": 32
+      },
+      {
+        "name": "F",
+        "offset": 44
+      }
+    ]
+  },
+  {
+    "name": "Layouts.MixedDerived",
+    "kind": "class",
+    "size": 80,
+    "fields": [
+      {
+        "name": "Extra",
+        "offset": 54
+      },
+      {
+        "name": "More",
+        "offset": 64
+      },
+      {
+        "name": "T",
+        "offset": 56
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteBase",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "X",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteDerived",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "Y",
+        "offset": 9
+      }
+    ]
+  },
+  {
+    "name": "Layouts.IntBase",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.LongDerived",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GapBase",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GapDerived",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "C",
+        "offset": 13
+      },
+      {
+        "name": "D",
+        "offset": 14
+      },
+      {
+        "name": "E",
+        "offset": 24
+      },
+      {
+        "name": "F",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.RefBase",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "S",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.RefDerived",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "O",
+        "offset": 24
+      },
+      {
+        "name": "C",
+        "offset": 17
+      }
+    ]
+  },
+  {
+    "name": "Layouts.WithStruct",
+    "kind": "class",
+    "size": 48,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 12
+      },
+      {
+        "name": "S",
+        "offset": 13
+      },
+      {
+        "name": "I",
+        "offset": 8
+      },
+      {
+        "name": "Bg",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Arrays",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 24
+      },
+      {
+        "name": "M",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Chain1",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Chain2",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Chain3",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "C",
+        "offset": 18
+      },
+      {
+        "name": "D",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqClass",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 16
+      },
+      {
+        "name": "C",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqClassRef",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 20
+      },
+      {
+        "name": "S",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitClass",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 16
+      },
+      {
+        "name": "C",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitRefClass",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "O",
+        "offset": 8
+      },
+      {
+        "name": "A",
+        "offset": 16
+      },
+      {
+        "name": "S",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitSizedClass",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.EmptyStruct",
+    "kind": "struct",
+    "size": 1,
+    "fields": []
+  },
+  {
+    "name": "Layouts.Small",
+    "kind": "struct",
+    "size": 1,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteInt",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteLongShort",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Big",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Nested",
+    "kind": "struct",
+    "size": 40,
+    "fields": [
+      {
+        "name": "S",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "Z",
+        "offset": 12
+      },
+      {
+        "name": "Bg",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.WithRef",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 12
+      },
+      {
+        "name": "S",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.WithRefs",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 26
+      },
+      {
+        "name": "O1",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 24
+      },
+      {
+        "name": "O2",
+        "offset": 8
+      },
+      {
+        "name": "L",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.NestedRef",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 4
+      },
+      {
+        "name": "R",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Enums",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 2
+      },
+      {
+        "name": "C",
+        "offset": 8
+      },
+      {
+        "name": "D",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Packed1",
+    "kind": "struct",
+    "size": 15,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 1
+      },
+      {
+        "name": "C",
+        "offset": 5
+      },
+      {
+        "name": "D",
+        "offset": 13
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Packed2",
+    "kind": "struct",
+    "size": 14,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 2
+      },
+      {
+        "name": "C",
+        "offset": 6
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Packed4",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "C",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Packed8",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "C",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.PackedRef",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "S",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.AutoStruct",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 14
+      },
+      {
+        "name": "B",
+        "offset": 0
+      },
+      {
+        "name": "C",
+        "offset": 12
+      },
+      {
+        "name": "D",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SizedStruct",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SmallSizedStruct",
+    "kind": "struct",
+    "size": 4,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Union",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "I",
+        "offset": 0
+      },
+      {
+        "name": "F",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 0
+      },
+      {
+        "name": "S",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.UnionRef",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "O",
+        "offset": 0
+      },
+      {
+        "name": "L",
+        "offset": 8
+      },
+      {
+        "name": "D",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitSized",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitUnaligned",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 1
+      },
+      {
+        "name": "B",
+        "offset": 2
+      },
+      {
+        "name": "C",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.IntBuf",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "E",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteBuf",
+    "kind": "struct",
+    "size": 3,
+    "fields": [
+      {
+        "name": "E",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.RefBuf",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "E",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ShortBuf",
+    "kind": "struct",
+    "size": 10,
+    "fields": [
+      {
+        "name": "E",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.StructBuf",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "E",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.WithBuf",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "C",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "Layouts.RefStruct",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "R",
+        "offset": 0
+      },
+      {
+        "name": "Len",
+        "offset": 8
+      },
+      {
+        "name": "R2",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ByteRefOnly",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "R",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Pair\u00602\u003CSystem.Byte,System.Int64\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Pair\u00602\u003CSystem.String,System.Int32\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Pair\u00602\u003CLayouts.Pair\u00602\u003CSystem.Byte,System.Int32\u003E,System.Byte\u003E",
+    "kind": "struct",
+    "size": 12,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Pair\u00602\u003CSystem.Int64,System.Byte\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Single\u00601\u003CSystem.Byte\u003E",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "Z",
+        "offset": 1
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Single\u00601\u003CSystem.Int64\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "Z",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Single\u00601\u003CSystem.String\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "Z",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Single\u00601\u003CLayouts.Small\u003E",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "Z",
+        "offset": 1
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Box\u00601\u003CSystem.Int32\u003E",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "Value",
+        "offset": 8
+      },
+      {
+        "name": "Tag",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Box\u00601\u003CSystem.String\u003E",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "Value",
+        "offset": 8
+      },
+      {
+        "name": "Tag",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Box\u00601\u003CLayouts.Pair\u00602\u003CSystem.Byte,System.Int64\u003E\u003E",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "Value",
+        "offset": 16
+      },
+      {
+        "name": "Tag",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Node\u00601\u003CSystem.Int32\u003E",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "Next",
+        "offset": 8
+      },
+      {
+        "name": "Item",
+        "offset": 16
+      },
+      {
+        "name": "Count",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Node\u00601\u003CSystem.String\u003E",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "Next",
+        "offset": 8
+      },
+      {
+        "name": "Item",
+        "offset": 16
+      },
+      {
+        "name": "Count",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GenBase\u00601\u003CSystem.Byte\u003E",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 12
+      },
+      {
+        "name": "N",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GenDerived\u00601\u003CSystem.Byte\u003E",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 13
+      },
+      {
+        "name": "M",
+        "offset": 14
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GenDerived\u00601\u003CSystem.Int64\u003E",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 24
+      },
+      {
+        "name": "M",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GenDerived\u00601\u003CSystem.String\u003E",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "B",
+        "offset": 24
+      },
+      {
+        "name": "M",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Outer\u002BInner",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Outer\u002BInnerS",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SelfRef",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "P",
+        "offset": 16
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.EnumClass",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 22
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 23
+      },
+      {
+        "name": "D",
+        "offset": 16
+      },
+      {
+        "name": "E",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqBoolClass",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 18
+      },
+      {
+        "name": "B",
+        "offset": 19
+      },
+      {
+        "name": "C",
+        "offset": 8
+      },
+      {
+        "name": "D",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqBoolClass2",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 8
+      },
+      {
+        "name": "B",
+        "offset": 9
+      },
+      {
+        "name": "C",
+        "offset": 16
+      },
+      {
+        "name": "D",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.PtrClass",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 28
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 29
+      },
+      {
+        "name": "D",
+        "offset": 16
+      },
+      {
+        "name": "E",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqBool",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 1
+      },
+      {
+        "name": "C",
+        "offset": 8
+      },
+      {
+        "name": "D",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqWithAuto",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqWithTuple",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqWithEnum",
+    "kind": "struct",
+    "size": 12,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "C",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.SeqWithNullable",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      },
+      {
+        "name": "C",
+        "offset": 12
+      },
+      {
+        "name": "D",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Ptrs",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      },
+      {
+        "name": "C",
+        "offset": 16
+      },
+      {
+        "name": "D",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitNested",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 2
+      }
+    ]
+  },
+  {
+    "name": "Layouts.ExplicitWithRefStruct",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.GapMulti",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "B1",
+        "offset": 9
+      },
+      {
+        "name": "B2",
+        "offset": 24
+      },
+      {
+        "name": "B3",
+        "offset": 25
+      },
+      {
+        "name": "S",
+        "offset": 10
+      },
+      {
+        "name": "I",
+        "offset": 12
+      },
+      {
+        "name": "L",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.VtOrder",
+    "kind": "class",
+    "size": 56,
+    "fields": [
+      {
+        "name": "S",
+        "offset": 13
+      },
+      {
+        "name": "B",
+        "offset": 12
+      },
+      {
+        "name": "I",
+        "offset": 8
+      },
+      {
+        "name": "Z",
+        "offset": 16
+      },
+      {
+        "name": "G",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.VtOrder2",
+    "kind": "class",
+    "size": 64,
+    "fields": [
+      {
+        "name": "G",
+        "offset": 16
+      },
+      {
+        "name": "S",
+        "offset": 40
+      },
+      {
+        "name": "Z",
+        "offset": 44
+      },
+      {
+        "name": "L",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.VtRef",
+    "kind": "class",
+    "size": 56,
+    "fields": [
+      {
+        "name": "I",
+        "offset": 16
+      },
+      {
+        "name": "W",
+        "offset": 24
+      },
+      {
+        "name": "B",
+        "offset": 20
+      },
+      {
+        "name": "S",
+        "offset": 40
+      },
+      {
+        "name": "Str",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.D4",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "X",
+        "offset": 12
+      },
+      {
+        "name": "Y",
+        "offset": 16
+      },
+      {
+        "name": "Z",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.Int128\u003E",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.Decimal\u003E",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.Guid\u003E",
+    "kind": "struct",
+    "size": 20,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.DateTime\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.Union\u003E",
+    "kind": "struct",
+    "size": 12,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.IntBuf\u003E",
+    "kind": "struct",
+    "size": 20,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.Packed1\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 1
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.WithRef\u003E",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.EmptyStruct\u003E",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 1
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.UInt128\u003E",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 16
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CSystem.Half\u003E",
+    "kind": "struct",
+    "size": 4,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 2
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.Big\u003E",
+    "kind": "struct",
+    "size": 32,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.Packed4\u003E",
+    "kind": "struct",
+    "size": 20,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.RefBuf\u003E",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.ExplicitUnaligned\u003E",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Wrap\u00601\u003CLayouts.AutoStruct\u003E",
+    "kind": "struct",
+    "size": 24,
+    "fields": [
+      {
+        "name": "A",
+        "offset": 0
+      },
+      {
+        "name": "B",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Guid",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_a",
+        "offset": 0
+      },
+      {
+        "name": "_b",
+        "offset": 4
+      },
+      {
+        "name": "_c",
+        "offset": 6
+      },
+      {
+        "name": "_d",
+        "offset": 8
+      },
+      {
+        "name": "_e",
+        "offset": 9
+      },
+      {
+        "name": "_f",
+        "offset": 10
+      },
+      {
+        "name": "_g",
+        "offset": 11
+      },
+      {
+        "name": "_h",
+        "offset": 12
+      },
+      {
+        "name": "_i",
+        "offset": 13
+      },
+      {
+        "name": "_j",
+        "offset": 14
+      },
+      {
+        "name": "_k",
+        "offset": 15
+      }
+    ]
+  },
+  {
+    "name": "System.DateTime",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "_dateData",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.TimeSpan",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "_ticks",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Decimal",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_flags",
+        "offset": 0
+      },
+      {
+        "name": "_hi32",
+        "offset": 4
+      },
+      {
+        "name": "_lo64",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Int128",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_lower",
+        "offset": 0
+      },
+      {
+        "name": "_upper",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.UInt128",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_lower",
+        "offset": 0
+      },
+      {
+        "name": "_upper",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Half",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "_value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Char",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "m_value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.IntPtr",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "_value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Double",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "m_value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Boolean",
+    "kind": "struct",
+    "size": 1,
+    "fields": [
+      {
+        "name": "m_value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.KeyValuePair\u00602\u003CSystem.Int32,System.String\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "key",
+        "offset": 8
+      },
+      {
+        "name": "value",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.KeyValuePair\u00602\u003CSystem.Int64,System.Byte\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "key",
+        "offset": 0
+      },
+      {
+        "name": "value",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Nullable\u00601\u003CSystem.Int32\u003E",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "hasValue",
+        "offset": 0
+      },
+      {
+        "name": "value",
+        "offset": 4
+      }
+    ]
+  },
+  {
+    "name": "System.Nullable\u00601\u003CSystem.Int64\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "hasValue",
+        "offset": 0
+      },
+      {
+        "name": "value",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Nullable\u00601\u003CSystem.Byte\u003E",
+    "kind": "struct",
+    "size": 2,
+    "fields": [
+      {
+        "name": "hasValue",
+        "offset": 0
+      },
+      {
+        "name": "value",
+        "offset": 1
+      }
+    ]
+  },
+  {
+    "name": "System.ValueTuple\u00603\u003CSystem.Int32,System.Int64,System.Byte\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "Item1",
+        "offset": 8
+      },
+      {
+        "name": "Item2",
+        "offset": 0
+      },
+      {
+        "name": "Item3",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "System.ValueTuple\u00602\u003CSystem.String,System.Int32\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "Item1",
+        "offset": 0
+      },
+      {
+        "name": "Item2",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Span\u00601\u003CSystem.Int32\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_reference",
+        "offset": 0
+      },
+      {
+        "name": "_length",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.ReadOnlySpan\u00601\u003CSystem.Char\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_reference",
+        "offset": 0
+      },
+      {
+        "name": "_length",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Memory\u00601\u003CSystem.Byte\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_object",
+        "offset": 0
+      },
+      {
+        "name": "_index",
+        "offset": 8
+      },
+      {
+        "name": "_length",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "System.ArraySegment\u00601\u003CSystem.Int32\u003E",
+    "kind": "struct",
+    "size": 16,
+    "fields": [
+      {
+        "name": "_array",
+        "offset": 0
+      },
+      {
+        "name": "_offset",
+        "offset": 8
+      },
+      {
+        "name": "_count",
+        "offset": 12
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.List\u00601\u003CSystem.Int32\u003E",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "_items",
+        "offset": 8
+      },
+      {
+        "name": "_size",
+        "offset": 16
+      },
+      {
+        "name": "_version",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.List\u00601\u003CSystem.String\u003E",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "_items",
+        "offset": 8
+      },
+      {
+        "name": "_size",
+        "offset": 16
+      },
+      {
+        "name": "_version",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.Dictionary\u00602\u003CSystem.String,System.Int32\u003E",
+    "kind": "class",
+    "size": 80,
+    "fields": [
+      {
+        "name": "_buckets",
+        "offset": 8
+      },
+      {
+        "name": "_entries",
+        "offset": 16
+      },
+      {
+        "name": "_fastModMultiplier",
+        "offset": 48
+      },
+      {
+        "name": "_count",
+        "offset": 56
+      },
+      {
+        "name": "_freeList",
+        "offset": 60
+      },
+      {
+        "name": "_freeCount",
+        "offset": 64
+      },
+      {
+        "name": "_version",
+        "offset": 68
+      },
+      {
+        "name": "_comparer",
+        "offset": 24
+      },
+      {
+        "name": "_keys",
+        "offset": 32
+      },
+      {
+        "name": "_values",
+        "offset": 40
+      }
+    ]
+  },
+  {
+    "name": "System.Exception",
+    "kind": "class",
+    "size": 120,
+    "fields": [
+      {
+        "name": "_exceptionMethod",
+        "offset": 8
+      },
+      {
+        "name": "_message",
+        "offset": 16
+      },
+      {
+        "name": "_data",
+        "offset": 24
+      },
+      {
+        "name": "_innerException",
+        "offset": 32
+      },
+      {
+        "name": "_helpURL",
+        "offset": 40
+      },
+      {
+        "name": "_stackTrace",
+        "offset": 48
+      },
+      {
+        "name": "_watsonBuckets",
+        "offset": 56
+      },
+      {
+        "name": "_stackTraceString",
+        "offset": 64
+      },
+      {
+        "name": "_remoteStackTraceString",
+        "offset": 72
+      },
+      {
+        "name": "_source",
+        "offset": 80
+      },
+      {
+        "name": "_ipForWatsonBuckets",
+        "offset": 88
+      },
+      {
+        "name": "_xptrs",
+        "offset": 96
+      },
+      {
+        "name": "_xcode",
+        "offset": 104
+      },
+      {
+        "name": "_HResult",
+        "offset": 108
+      }
+    ]
+  },
+  {
+    "name": "System.Lazy\u00601\u003CSystem.Int32\u003E",
+    "kind": "class",
+    "size": 40,
+    "fields": [
+      {
+        "name": "_state",
+        "offset": 8
+      },
+      {
+        "name": "_factory",
+        "offset": 16
+      },
+      {
+        "name": "_value",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.Stack\u00601\u003CSystem.Int32\u003E",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "_array",
+        "offset": 8
+      },
+      {
+        "name": "_size",
+        "offset": 16
+      },
+      {
+        "name": "_version",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "System.Collections.Generic.HashSet\u00601\u003CSystem.Int64\u003E",
+    "kind": "class",
+    "size": 64,
+    "fields": [
+      {
+        "name": "_buckets",
+        "offset": 8
+      },
+      {
+        "name": "_entries",
+        "offset": 16
+      },
+      {
+        "name": "_fastModMultiplier",
+        "offset": 32
+      },
+      {
+        "name": "_count",
+        "offset": 40
+      },
+      {
+        "name": "_freeList",
+        "offset": 44
+      },
+      {
+        "name": "_freeCount",
+        "offset": 48
+      },
+      {
+        "name": "_version",
+        "offset": 52
+      },
+      {
+        "name": "_comparer",
+        "offset": 24
+      }
+    ]
+  },
+  {
+    "name": "System.Version",
+    "kind": "class",
+    "size": 32,
+    "fields": [
+      {
+        "name": "_Major",
+        "offset": 8
+      },
+      {
+        "name": "_Minor",
+        "offset": 12
+      },
+      {
+        "name": "_Build",
+        "offset": 16
+      },
+      {
+        "name": "_Revision",
+        "offset": 20
+      }
+    ]
+  },
+  {
+    "name": "System.Random",
+    "kind": "class",
+    "size": 24,
+    "fields": [
+      {
+        "name": "_impl",
+        "offset": 8
+      }
+    ]
+  },
+  {
+    "name": "System.Text.StringBuilder",
+    "kind": "class",
+    "size": 48,
+    "fields": [
+      {
+        "name": "m_ChunkChars",
+        "offset": 8
+      },
+      {
+        "name": "m_ChunkPrevious",
+        "offset": 16
+      },
+      {
+        "name": "m_ChunkLength",
+        "offset": 24
+      },
+      {
+        "name": "m_ChunkOffset",
+        "offset": 28
+      },
+      {
+        "name": "m_MaxCapacity",
+        "offset": 32
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Color8",
+    "kind": "struct",
+    "size": 1,
+    "fields": [
+      {
+        "name": "value__",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Color32",
+    "kind": "struct",
+    "size": 4,
+    "fields": [
+      {
+        "name": "value__",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "Layouts.Color64",
+    "kind": "struct",
+    "size": 8,
+    "fields": [
+      {
+        "name": "value__",
+        "offset": 0
+      }
+    ]
+  },
+  {
+    "name": "System.DayOfWeek",
+    "kind": "struct",
+    "size": 4,
+    "fields": [
+      {
+        "name": "value__",
+        "offset": 0
+      }
+    ]
+  }
+]

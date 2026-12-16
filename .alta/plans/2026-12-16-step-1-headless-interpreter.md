@@ -175,12 +175,28 @@ One commit per milestone, when its checks pass.
 
 ### M2: types and memory
 
-- [ ] Load types, with generics, nested types, enums, arrays, pointers and `ref`s
-- [ ] Field layout: automatic, sequential, explicit, packed, inline arrays
-- [ ] Method tables, interface maps, default interface methods, static virtual methods, variance
-- [ ] Memory, bump allocation, strings, arrays, statics, `writeRef`, handles
+- [x] Load types, with generics, nested types, enums, arrays, pointers and `ref`s
+- [x] Field layout: automatic, sequential, explicit, packed, inline arrays
+- [x] Method tables, interface maps, default interface methods, static virtual methods, variance
+- [x] Memory, bump allocation, strings, arrays, statics, `writeRef`, handles
 
 **Check:** sizes and offsets match real .NET for a set of types chosen to cover each layout rule.
+
+Done: `programs/types` holds 142 types (classes, structs, generics, library types); `npm run record:layout` has the
+real runtime measure them (`tools/layout`), and `test/types.layout.test.ts` compares every size and offset. Notes for
+the next milestones:
+
+- The layout rules were measured, not assumed: a sequential type keeps its order unless it holds an object reference
+  (a `ref` field does not count, and neither does a nested auto-layout struct); otherwise small fields first fill the
+  gap behind the base class, then references, then primitives from the largest size down, then structs in declared
+  order. A class ignores `Size`. `Int128` is aligned to 16.
+- Address space: permanent (statics) at 0x10000, stack at 0x0200_0000, heap at 0x0400_0000; type pointers are
+  `0x8000_0000 + 8 * id`, above the memory. M3 puts frames into the stack region.
+- Field types, static layout, interfaces and methods load on first use, so loading a class does not pull in the types
+  of its reference fields. All 4,459 instantiations of CoreLib, Linq, Collections and Console types load and resolve
+  their interfaces in about 0.25 s (`test/types.stress.test.ts`).
+- Not done on purpose: calls on arrays and on `T[]` as `IList<T>` need the `SZArrayHelper` and array methods of the
+  runtime; M3/M4 add them. Static constructors and `cctor` state belong to M3.
 
 ### M3: run simple methods
 

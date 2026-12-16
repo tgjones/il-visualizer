@@ -1,5 +1,11 @@
 export type ClrErrorCode =
-  'BadImage' | 'NativeLauncher' | 'NoEntryPoint' | 'NetFramework' | 'MixedMode' | 'MissingDependency';
+  | 'BadImage'
+  | 'NativeLauncher'
+  | 'NoEntryPoint'
+  | 'NetFramework'
+  | 'MixedMode'
+  | 'MissingDependency'
+  | 'TypeLoad';
 
 /** An input that cannot be loaded or run. The message says what is wrong and what to do. */
 export class ClrError extends Error {

@@ -14,7 +14,7 @@ import {
   formatType,
 } from '../src/pe/index.ts';
 import { dumpAssembly as dump } from '../src/pe/dump.ts';
-import { hasPack, packLibrary, programNames, readProgramDll, root } from './helpers.ts';
+import { packLibrary, programNames, readProgramDll, root } from './helpers.ts';
 
 const hello = (config: 'Debug' | 'Release' = 'Release') => readProgramDll('hello', config);
 
@@ -138,7 +138,7 @@ describe('errors', () => {
   });
 });
 
-describe.skipIf(!hasPack)('resolving references with the library pack', () => {
+describe('resolving references with the library pack', () => {
   const ctx = () => new AssemblyContext((n) => packLibrary(n));
 
   test('System.Object, referenced through System.Runtime, is a type of CoreLib', () => {

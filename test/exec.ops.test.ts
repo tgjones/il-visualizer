@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { Assembly, AssemblyContext } from '../src/pe/index.ts';
 import { TypeSystem } from '../src/types/index.ts';
 import { Interpreter } from '../src/exec/index.ts';
-import { hasPack, packLibrary, readExpected, readProgramDll } from './helpers.ts';
+import { packLibrary, readExpected, readProgramDll } from './helpers.ts';
 
 /**
  * programs/ops runs arithmetic, conversions and comparisons over edge values. Its `Compute` method returns every
  * result as an int64; the program prints them, so the recorded output has them as text, one per line.
  */
-describe.skipIf(!hasPack)('opcodes over edge values', () => {
+describe('opcodes over edge values', () => {
   for (const config of ['Debug', 'Release'] as const) {
     it(`give the results of dotnet (${config})`, () => {
       const app = new Assembly(readProgramDll('ops', config));

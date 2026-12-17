@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Assembly, AssemblyContext } from '../src/pe/index.ts';
 import { TypeSystem, type LoadedType } from '../src/types/index.ts';
-import { hasPack, packLibrary, readProgramDll } from './helpers.ts';
+import { packLibrary, readProgramDll } from './helpers.ts';
 
-describe.skipIf(!hasPack)('method tables', () => {
+describe('method tables', () => {
   const app = new Assembly(readProgramDll('types', 'Debug'));
   const ctx = new AssemblyContext(packLibrary);
   ctx.add(app);

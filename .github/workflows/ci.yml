@@ -3,12 +3,22 @@ on: [push, pull_request]
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    # The pinned platform in tools/pinned.json is osx-arm64, so CI runs on it too.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 11.0.x }
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - id: pack-cache
+        uses: actions/cache@v4
+        with:
+          path: pack
+          key: pack-${{ hashFiles('tools/pinned.json', 'tools/pack/**') }}
+      - if: steps.pack-cache.outputs.cache-hit != 'true'
+        run: npm run pack
       - run: npm test

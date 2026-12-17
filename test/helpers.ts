@@ -5,7 +5,10 @@ import { brotliDecompressSync } from 'node:zlib';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const packDir = join(root, 'pack');
-export const hasPack = existsSync(join(packDir, 'System.Private.CoreLib.dll.br'));
+// The suite needs the library pack and fails without it, rather than skipping the tests that use it.
+if (!existsSync(join(packDir, 'System.Private.CoreLib.dll.br'))) {
+  throw new Error(`The library pack is missing at ${packDir}. Run: npm run pack (needs the .NET SDK)`);
+}
 
 export const readProgramDll = (name: string, config: 'Debug' | 'Release'): Uint8Array =>
   new Uint8Array(readFileSync(join(root, 'programs', name, 'dll', config, `${name}.dll`)));

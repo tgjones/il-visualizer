@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Assembly, AssemblyContext } from '../src/pe/index.ts';
 import { TypeSystem, type LoadedType } from '../src/types/index.ts';
 import { decode, disassemble, ExecError, Interpreter, Tag } from '../src/exec/index.ts';
-import { hasPack, packLibrary, readExpected, readProgramDll } from './helpers.ts';
+import { packLibrary, readExpected, readProgramDll } from './helpers.ts';
 
 const setup = (program: string, config: 'Debug' | 'Release' = 'Debug') => {
   const app = new Assembly(readProgramDll(program, config));
@@ -14,7 +14,7 @@ const setup = (program: string, config: 'Debug' | 'Release' = 'Debug') => {
   return { app, ts, interp, type };
 };
 
-describe.skipIf(!hasPack)('decoder', () => {
+describe('decoder', () => {
   it('turns short forms into long forms and branch offsets into instruction indexes', () => {
     const { ts, type } = setup('recursion', 'Release');
     const fib = ts.findMethod(type(), 'Fib');
@@ -47,7 +47,7 @@ describe.skipIf(!hasPack)('decoder', () => {
   });
 });
 
-describe.skipIf(!hasPack)('the engine', () => {
+describe('the engine', () => {
   it('calls methods from the host with arguments and results of every width', () => {
     const { ts, interp, type } = setup('recursion');
     expect(interp.invoke(ts.findMethod(type(), 'Fib'), [10])).toBe(55);

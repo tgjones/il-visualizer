@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Assembly, AssemblyContext } from '../src/pe/index.ts';
 import { TypeSystem } from '../src/types/index.ts';
-import { hasPack, packLibrary, readProgramDll, root } from './helpers.ts';
+import { packLibrary, readProgramDll, root } from './helpers.ts';
 
 interface Recorded {
   name: string;
@@ -14,7 +14,7 @@ interface Recorded {
 
 const recorded: Recorded[] = JSON.parse(readFileSync(join(root, 'programs/types/layouts.json'), 'utf8'));
 
-describe.skipIf(!hasPack)('type layout matches the real runtime', () => {
+describe('type layout matches the real runtime', () => {
   const app = new Assembly(readProgramDll('types', 'Debug'));
   const ctx = new AssemblyContext(packLibrary);
   ctx.add(app);

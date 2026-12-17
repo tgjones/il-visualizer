@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { AssemblyContext, Table } from '../src/pe/index.ts';
 import { TypeSystem } from '../src/types/index.ts';
-import { hasPack, packLibrary } from './helpers.ts';
+import { packLibrary } from './helpers.ts';
 
 // Loads every type of the libraries a console program uses, builds its method table and resolves every interface
 // method: nothing may throw. Generic types are instantiated over a class, a struct and a string.
-describe.skipIf(!hasPack)('the type loader on whole libraries', () => {
+describe('the type loader on whole libraries', () => {
   it('loads every type and builds every method table', () => {
     const ctx = new AssemblyContext(packLibrary);
     const ts = new TypeSystem(ctx);

@@ -58,6 +58,8 @@ export class LoadedType {
   fieldsEnd = 0;
   /** A struct contains object references. */
   hasRefs = false;
+  /** A struct holds a reference or a `ref` that the collector must find: `hasRefs`, or a `ref` field (`Span<T>`). */
+  tracked = false;
   instanceFields: FieldInfo[] = [];
   private statics: FieldInfo[] | null = null;
   gc: GcLayout = { refOffsets: [], interiorOffsets: [] };

@@ -2,6 +2,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
+import { Assembly, AssemblyContext } from '../src/pe/index.ts';
+import { TypeSystem } from '../src/types/index.ts';
+import { Interpreter, MemoryHost } from '../src/exec/index.ts';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const packDir = join(root, 'pack');
@@ -40,3 +43,53 @@ export const readInput = (name: string): Uint8Array => {
   const f = join(root, 'programs', name, 'input.txt');
   return existsSync(f) ? new Uint8Array(readFileSync(f)) : new Uint8Array(0);
 };
+
+/** Programs that return an exit code and print nothing, so they need no Console. */
+export const EXIT_PROGRAMS = ['recursion', 'sorting', 'objects', 'delegates', 'features'];
+
+/** Programs that print through the real `Console`: output and exit code must match `dotnet`. */
+export const OUTPUT_PROGRAMS = [
+  'hello',
+  'lists',
+  'dictionary',
+  'linq',
+  'strings',
+  'input',
+  'exceptions',
+  'unhandled',
+  'initfail',
+  'exceptions2',
+  'stackoverflow',
+  'numbers',
+  'modern',
+  'clock',
+  'mathfn',
+  'breadth',
+  'activator',
+  'threads',
+  'typenames',
+  'structs',
+  'clones',
+  'mathreal',
+];
+
+/** A program ready to run, with its input, its output in `host` and the interpreter that holds it. */
+export const loadProgram = (
+  name: string,
+  config: 'Debug' | 'Release',
+  args: string[] = [],
+): { it: Interpreter; host: MemoryHost; app: Assembly; start: () => void } => {
+  const app = new Assembly(readProgramDll(name, config));
+  const ctx = new AssemblyContext(packLibrary);
+  ctx.add(app);
+  const host = new MemoryHost(readInput(name));
+  const it = new Interpreter(new TypeSystem(ctx), host);
+  return { it, host, app, start: () => it.start(app, args) };
+};
+
+/** The report of an unhandled exception up to its stack trace: the type, the message and the inner exceptions. */
+export const errorHead = (text: string): string =>
+  text
+    .split('\n')
+    .filter((l, i, all) => !/^(\s+(at |---)|Repeated |-{5,})/.test(l) && l !== '' && all.indexOf(l) === i)
+    .join('\n');

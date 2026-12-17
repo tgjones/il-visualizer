@@ -1,17 +1,21 @@
 import type { Interpreter } from './interp.ts';
 import { arg, native, pinvoke } from './natives.ts';
+import { cell, defineState } from './state.ts';
 
 // Methods of the real runtime that have IL which reads the internals of the runtime (the MethodTable, the GC).
 
-const rvaData = new WeakMap<object, Map<number, number>>();
+const rvaData = defineState({
+  name: 'rvaData',
+  init: () => new Map<number, number>(),
+  clone: (m) => new Map(m),
+});
 
 // The QCall under `RuntimeFieldHandle.GetRVAFieldInfo(RuntimeFieldHandleInternal, out void* address, out uint size)`: the data of a
 // static field that the image initialises (`new int[] {1, 2}`, `u8` strings), copied once into permanent memory.
 pinvoke('RuntimeFieldHandle_GetRVAFieldInfo', (it, _m, base) => {
   const f = it.fieldOfHandle(arg(it, base, 0));
   if (f.rva === 0) return 0;
-  let cache = rvaData.get(it.heap);
-  if (!cache) rvaData.set(it.heap, (cache = new Map()));
+  const cache = it.state(rvaData);
   let at = cache.get(f.id);
   if (at === undefined) {
     const image = f.owner.asm!.image;
@@ -39,7 +43,11 @@ native('System.Runtime.CompilerServices.RuntimeHelpers::RunClassConstructor', (i
 
 const HASH_FLAG = 0x0400_0000;
 const HASH_MASK = 0x03ff_ffff;
-const hashState = new WeakMap<object, { next: number }>();
+const hashState = defineState({
+  name: 'hashState',
+  init: () => ({ next: 0x2545f491 }),
+  clone: (s) => ({ ...s }),
+});
 
 native('System.Runtime.CompilerServices.RuntimeHelpers::TryGetHashCode', (it, _m, base) => {
   const o = arg(it, base, 0);
@@ -52,8 +60,7 @@ native('System.Runtime.CompilerServices.RuntimeHelpers::GetHashCodeSlow', (it, _
   const o = it.mem.readRef(arg(it, base, 0));
   const header = it.mem.readU32(o - 8);
   if ((header & HASH_FLAG) !== 0) return header & HASH_MASK;
-  let st = hashState.get(it.heap);
-  if (!st) hashState.set(it.heap, (st = { next: 0x2545f491 }));
+  const st = it.state(hashState);
   let h: number;
   do {
     // xorshift32
@@ -99,32 +106,32 @@ native('System.Runtime.CompilerServices.RuntimeHelpers::AllocateUninitializedClo
 // one: the target and the dependent). All of them are strong here, since nothing is collected yet, and every block
 // is a root.
 
-const blocks = new WeakMap<object, Map<number, number>>();
-const blocksOf = (it: Interpreter): Map<number, number> => {
-  let m = blocks.get(it.heap);
-  if (!m) {
-    const map = new Map<number, number>();
-    blocks.set(it.heap, (m = map));
-    it.heap.rootProviders.add((visit) => {
-      for (const [b, n] of map)
-        for (let i = 0; i < n; i++) {
-          const at = b + 8 * i;
-          visit({ get: () => it.mem.readRef(at), set: (v) => it.heap.writeRef(at, v), interior: false });
-        }
-    });
-  }
-  return m;
-};
+const blocks = defineState({
+  name: 'handleBlocks',
+  init: () => new Map<number, number>(),
+  clone: (m) => new Map(m),
+  roots: (m, visit, heap) => {
+    for (const [b, n] of m)
+      for (let i = 0; i < n; i++) {
+        const at = b + 8 * i;
+        cell(
+          () => heap.mem.readRef(at),
+          (v) => heap.writeRef(at, v),
+          visit,
+        );
+      }
+  },
+});
 const allocBlock = (it: Interpreter, ...refs: number[]): number => {
   const b = it.heap.allocPermanent(8 * refs.length);
   refs.forEach((r, i) => it.heap.writeRef(b + 8 * i, r));
-  blocksOf(it).set(b, refs.length);
+  it.state(blocks).set(b, refs.length);
   return b;
 };
 const freeBlock = (it: Interpreter, b: number): void => {
-  const n = blocksOf(it).get(b) ?? 0;
+  const n = it.state(blocks).get(b) ?? 0;
   for (let i = 0; i < n; i++) it.heap.writeRef(b + 8 * i, 0);
-  blocksOf(it).delete(b);
+  it.state(blocks).delete(b);
 };
 
 const dependent = 'System.Runtime.DependentHandle::';
@@ -189,7 +196,7 @@ native('System.Delegate::GetMethodDesc', (it, _m, base) =>
 );
 
 // ---- The garbage collector --------------------------------------------------------------------------------------
-// Nothing is collected yet (the test collector comes with M7), so a collection does nothing, and the counts are 0.
+// Only the test collector collects (`Heap.collector`), on its own schedule: a request from the program does nothing.
 pinvoke('GCInterface_Collect', () => undefined);
 pinvoke('GCInterface_GetTotalMemory', (it) => BigInt(it.heap.bytesAllocated));
 native('System.GC::_CollectionCount', () => 0);

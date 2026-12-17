@@ -1,6 +1,6 @@
 ---
 title: 'Step 1: headless IL interpreter'
-status: approved
+status: done
 created: 2026-12-16
 summary: A TypeScript library that loads .NET DLLs, interprets them together with the real .NET libraries, and matches the output and exit code of dotnet. No UI. It is ready for a moving garbage collector.
 ---
@@ -387,18 +387,55 @@ code, in Debug and Release (`test/exec.output.test.ts`). `unsupported` takes the
   `GetHashCodeStrategy`), which are now answered, so a plain struct works as a dictionary key. `Equals` of a struct with
   a reference, a float or padding still reaches reflection and stops (`ValueType.Equals` compares the fields through
   `FieldInfo.GetValue`).
-- `GC.Collect` does nothing and `GC.GetTotalMemory` is the bytes allocated, until M7's collector.
+- `GC.Collect` does nothing and `GC.GetTotalMemory` is the bytes allocated; only the test collector of M7 collects.
 - `tools/record` now clears `bin` and `obj` of a program before it builds: leftovers made the next build fail.
 
 ### M7: ready for the GC and the UI
 
-- [ ] Test collector, and the whole suite passing under it
-- [ ] Checkpoints by changed page, and `seek(step)` by restoring and replaying
-- [ ] The engine in a Web Worker, with step, run, pause and a limit; the `npm run il` command
-- [ ] README section on the design and on adding a native call or an override; notes for the step 2 plan
+- [x] Test collector, and the whole suite passing under it
+- [x] Checkpoints by changed page, and `seek(step)` by restoring and replaying
+- [x] The engine in a Web Worker, with step, run, pause and a limit; the `npm run il` command
+- [x] README section on the design and on adding a native call or an override; notes for the step 2 plan
 
 **Check:** for a set of programs, seeking to random steps gives exactly the same memory and state as running straight
 there, with and without the test collector.
+
+Done: every program of `programs/` matches `dotnet` with the test collector running after every allocation (Release) and
+after every 13th (Debug and Release), 81 runs in `test/gc.test.ts`. Eight programs seek to a checkpoint, the places next
+to it and random places, going back and forth, and the memory in use and the state are byte for byte those of a straight
+run, with and without the collector (`test/engine.seek.test.ts`). `EngineServer` runs in a `node:worker_threads` worker in
+a test, and in a browser through `src/engine/worker.ts` (`test/engine.server.test.ts`). `npm run il -- app.dll` replaces
+`run:dll`. Notes for step 2:
+
+- **A step is one instruction of the program.** What the host runs for an instruction (`Interpreter.invoke` from a native:
+  the constructor of an exception, the static constructor that `RunClassConstructor` starts) is not counted, as the
+  start-up code already was. Before, the nested instructions were counted and a limit could overshoot by a few, which made
+  a seek to step *n* depend on how the run was cut into slices. Step 2 should treat such a native as one step, or choose
+  to show its frames and count them, but not both ways.
+- **The collector runs only between instructions**, when `Heap.gcPending` is set (by the allocation count) and the
+  interpreter is not inside a call of the host: no TypeScript code holds an address then, so natives need no care beyond
+  the state rule below. It waits while a `pinned` local holds a reference. Step 4 can reuse `Heap.forEachRoot`, `Root`
+  (with `interior`) and `objectContaining`; the real collector needs real pinning (a `Root.pinned` flag) instead of waiting.
+- **Roots found by the test collector that were missing:** a struct with only a `ref` field (`Span<T>`) is not `hasRefs`
+  (it is not for the layout rules either), so `LoadedType.tracked` says "the collector has to look": it is what
+  `tagType` uses. Cached `ldstr` operands held the address of the interned string; they hold the text now. Run state in
+  `WeakMap`s of the natives (GC handle blocks, the one `Thread`, module objects, hash code generator, RVA data) moved to
+  `defineState`, which the interpreter copies and visits.
+- **Checkpoints** (`Engine`): `Interpreter.snapshot()` and the pages that changed, found by comparing the memory in use
+  (`usedRanges()`: statics, type tables, the heap space, the stack up to its last tag) with a copy of the last checkpoint.
+  There is no write tracking, on purpose. `seek` restores the nearest checkpoint and runs forward; `Engine.interval`
+  defaults to 100,000 instructions. Measured on `recursion` (800,000 instructions, 60,000 frames deep): the 8 checkpoints
+  add 0.2 s to a run of 0.28 s, and a seek from the end back by one instruction takes 0.13 s (for `linq`, 0.07 s). The frames are copied (`copyFrames`), so a state can be restored any number of times. Step 2's "back" is
+  `seek(steps - 1)`; if that is too slow for a deep program, take checkpoints more often near the current step.
+- **The host is part of the state.** `Host.snapshot` and `restore` (optional) hold the input position, the clock and the
+  output written so far; `MemoryHost` has them. The worker sends only new output, and `reset` when a seek took some away.
+- **The worker's libraries come in `init`**, already decompressed, as `Record<name, bytes>`. A page cannot know which
+  libraries a program needs, so step 2 must either send all that the program could reference (the names are in its
+  metadata, and transitively in theirs) or load them lazily (a synchronous `XMLHttpRequest` works in a worker). The
+  pack is Brotli, which a browser `DecompressionStream` does not do; ship the pack as gzip or add a small decoder.
+- `GC.Collect` still does nothing: only the allocation count triggers the test collector.
+- Not done: the Worker has no `getState` command to read frames, stack and memory for drawing. Step 2 adds what it needs on
+  top of `Engine` (`it.frames`, `it.tags`, `it.mem`, `it.heap`); they are all there to read.
 
 ## Risks
 

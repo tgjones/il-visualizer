@@ -6,6 +6,12 @@ export interface Host {
   read(max: number): Uint8Array;
   /** The time in nanoseconds since 1970-01-01 UTC. Every call may return a later time; none returns an earlier one. */
   clock(): bigint;
+  /**
+   * Copies what the host holds that a run changes (the input read so far, the clock), for `Interpreter.snapshot`. A host
+   * that has none may leave both out; the output that was written is the host's own business.
+   */
+  snapshot?(): unknown;
+  restore?(state: unknown): void;
 }
 
 /** 2026-01-01T00:00:00Z, the time at which a `MemoryHost` starts by default. */
@@ -42,6 +48,15 @@ export class MemoryHost implements Host {
     const r = this.input.subarray(this.pos, this.pos + max);
     this.pos += r.length;
     return r;
+  }
+  snapshot(): unknown {
+    return { pos: this.pos, now: this.now, out: this.out.map((o) => [...o]) };
+  }
+  restore(state: unknown): void {
+    const s = state as { pos: number; now: bigint; out: Uint8Array[][] };
+    this.pos = s.pos;
+    this.now = s.now;
+    s.out.forEach((o, fd) => this.out[fd].splice(0, this.out[fd].length, ...o));
   }
   text(fd: number): string {
     return Buffer.concat(this.out[fd]).toString('utf8');

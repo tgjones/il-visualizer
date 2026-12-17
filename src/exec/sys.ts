@@ -2,6 +2,7 @@ import type { Interpreter } from './interp.ts';
 import { enumConstants } from './enums.ts';
 import { ExecError } from './errors.ts';
 import { arg, native, pinvoke } from './natives.ts';
+import { cell, defineState } from './state.ts';
 
 // The operating system layer under the libraries: the `SystemNative_*` calls and the few `kernel32` ones that the
 // pinned CoreLib uses on this platform. There is one process with three open files (standard input, output and error),
@@ -150,10 +151,21 @@ pinvoke('SystemNative_ConvertErrorPalToPlatform', (it, _m, base) => {
 
 // The one thread. The runtime makes its `Thread` object at start-up, with managed thread id 1 and normal priority;
 // here it is made when the program first asks for it.
-const mainThread = new WeakMap<object, number>();
+const mainThread = defineState({
+  name: 'mainThread',
+  init: () => ({ addr: 0 }),
+  clone: (s) => ({ ...s }),
+  roots: (s, visit) =>
+    cell(
+      () => s.addr,
+      (v) => (s.addr = v),
+      visit,
+    ),
+});
 native('System.Threading.Thread::GetCurrentThread', (it, _m, base) => {
-  let t = mainThread.get(it.heap);
-  if (t === undefined) {
+  const st = it.state(mainThread);
+  let t = st.addr;
+  if (t === 0) {
     const type = it.ts.core('System.Threading', 'Thread');
     t = it.heap.allocObject(type);
     const set = (name: string, v: number): void =>
@@ -162,7 +174,7 @@ native('System.Threading.Thread::GetCurrentThread', (it, _m, base) => {
     set('_priority', 2);
     // The pointer to the native thread: any value but 0.
     it.writeNat(t + type.instanceFields.find((f) => f.name === '_DONT_USE_InternalThread')!.offset, 1);
-    mainThread.set(it.heap, t);
+    st.addr = t;
   }
   it.heap.writeRef(arg(it, base, 0), t);
 });

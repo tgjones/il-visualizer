@@ -1,5 +1,8 @@
-// Runs a program in the interpreter and prints how it ended; on a failure, the frames of the stack.
-//   node tools/il/run.ts <app.dll> [args...]
+// `npm run il -- app.dll [args]`: runs a console program in the interpreter. It prints what `dotnet app.dll` prints and
+// ends with the same exit code. When the interpreter has to stop (a feature it does not have), it says why, with the
+// frames of the stack, on standard error, and the exit code is 1.
+//   --stats    also print the number of instructions and the time
+//   --gc=<n>   run the test collector after every n allocations (it moves every object)
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +12,12 @@ import { TypeSystem } from '../../src/types/index.ts';
 import { Interpreter, systemClock, type Host } from '../../src/exec/index.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const [dll, ...args] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const statsAt = argv.indexOf('--stats');
+const stats = statsAt >= 0 && argv.splice(statsAt, 1).length > 0;
+const gcAt = argv.findIndex((a) => a.startsWith('--gc='));
+const gcEvery = gcAt >= 0 ? Number(argv.splice(gcAt, 1)[0].slice(5)) : 0;
+const [dll, ...args] = argv;
 const app = new Assembly(new Uint8Array(readFileSync(dll)));
 const ctx = new AssemblyContext((n) => {
   const f = join(root, 'pack', `${n}.dll.br`);
@@ -37,11 +45,13 @@ const host: Host = {
 const it = new Interpreter(new TypeSystem(ctx), host);
 const t0 = performance.now();
 try {
+  it.heap.gcEvery = gcEvery;
   it.start(app, args);
   it.run();
-  console.error(
-    `exit ${it.exitCode} after ${it.steps} instructions, ${(performance.now() - t0).toFixed(0)} ms`,
-  );
+  if (stats)
+    console.error(
+      `exit ${it.exitCode} after ${it.steps} instructions, ${(performance.now() - t0).toFixed(0)} ms${gcEvery ? `, ${it.heap.collections} collections` : ''}`,
+    );
   process.exitCode = it.exitCode;
 } catch (e) {
   console.error(`stopped after ${it.steps} instructions: ${(e as Error).message}`);

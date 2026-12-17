@@ -1,5 +1,13 @@
 import { ClrError, parseLocalSig, Table, tokenRow, tokenTable, type Assembly } from '../pe/index.ts';
-import { FIRST_VALID, Heap, HEAP_START, Memory, STACK_START, type Root } from '../mem/index.ts';
+import {
+  FIRST_VALID,
+  Heap,
+  HEAP_START,
+  Memory,
+  STACK_START,
+  type HeapState,
+  type Root,
+} from '../mem/index.ts';
 import {
   TypeSystem,
   type FieldInfo,
@@ -11,6 +19,7 @@ import { decode, type Decoded, type Region } from './decode.ts';
 import { ExecError, Thrown } from './errors.ts';
 import { MemoryHost, type Host } from './host.ts';
 import { K, KIND_TAG, kindOf, slotsOf, Tag } from './kinds.ts';
+import type { StateDef } from './state.ts';
 import { NATIVES, PUSHED, type NativeEntry, type NativeFn } from './natives.ts';
 import './intrinsics.ts';
 import './enums.ts';
@@ -33,6 +42,32 @@ const STACK_LIMIT = HEAP_START - 0x1_0000;
 /** The most frames a program can have: about what the 8 MB stack of the real runtime holds of small methods. */
 const MAX_FRAMES = 250_000;
 
+/** The state of an `Interpreter` outside the memory, from `snapshot`. */
+export interface InterpreterState {
+  frames: Frame[];
+  frameIndex: number;
+  pc: number;
+  sp: number;
+  steps: number;
+  status: RunStatus;
+  exitCode: number;
+  errno: number;
+  lastPInvokeError: number;
+  randomState: number;
+  stopDepth: number;
+  mainReturnsInt: boolean;
+  cctorFor: LoadedType | null;
+  initFailures: Map<number, number>;
+  typeObjects: Map<number, number>;
+  fieldStubs: Map<number, number>;
+  initStates: Map<number, number>;
+  states: Map<StateDef<any>, unknown>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  tags: Uint8Array;
+  tagType: Int32Array;
+  heap: HeapState;
+  host: unknown;
+}
+
 export type RunStatus = 'ready' | 'running' | 'exited';
 
 /** What a method needs to run, computed on its first call. */
@@ -52,6 +87,8 @@ export interface MethodCode {
   localsSize: number;
   /** The tag of every slot of the locals, laid out like them. */
   localTags: Uint8Array;
+  /** The offsets of the `pinned` locals (`fixed`): while one holds a reference, its object must not move. */
+  pinnedLocals: number[];
   /** Struct locals that hold references: their slot (from the locals) and type. */
   localStructs: { slot: number; type: LoadedType }[];
   retKind: number;
@@ -121,6 +158,33 @@ export class Frame {
   }
 }
 
+/** Copies frames, keeping the exceptions in flight that several of them share as one. */
+function copyFrames(frames: Frame[]): Frame[] {
+  const throws = new Map<Throw, Throw>();
+  const copyThrow = (t: Throw): Throw => {
+    let c = throws.get(t);
+    if (!c) throws.set(t, (c = { ...t, pcs: [...t.pcs] }));
+    return c;
+  };
+  return frames.map((f) => {
+    const c = new Frame(f.mc, f.base);
+    c.pc = f.pc;
+    c.argBase = f.argBase;
+    c.locals = f.locals;
+    c.evalBase = f.evalBase;
+    c.pending.push(
+      ...f.pending.map((p) => ({ ...p, handlers: [...p.handlers], unwind: p.unwind && copyThrow(p.unwind) })),
+    );
+    for (const [k, v] of f.caught) c.caught.set(k, v);
+    c.cctorOf = f.cctorOf;
+    c.retried = f.retried;
+    c.filterOf = f.filterOf && copyThrow(f.filterOf);
+    c.native = f.native;
+    c.state = f.state;
+    return c;
+  });
+}
+
 const isNull = (a: number): boolean => a < FIRST_VALID;
 
 /**
@@ -179,6 +243,16 @@ export class Interpreter {
 
   readonly host: Host;
 
+  /** The state that natives keep for this run, by definition (`defineState`). */
+  private readonly stateValues = new Map<StateDef<any>, unknown>(); // eslint-disable-line @typescript-eslint/no-explicit-any
+
+  /** The state of a native that belongs to this run, made on first use. */
+  state<T>(def: StateDef<T>): T {
+    let v = this.stateValues.get(def) as T | undefined;
+    if (v === undefined) this.stateValues.set(def, (v = def.init()));
+    return v;
+  }
+
   constructor(ts: TypeSystem, host: Host = new MemoryHost()) {
     this.ts = ts;
     this.host = host;
@@ -190,6 +264,9 @@ export class Interpreter {
     this.tagType = new Int32Array(slots);
     this.heap.rootProviders.add((visit) => this.visitStackRoots(visit));
     this.heap.rootProviders.add((visit) => this.visitExceptionRoots(visit));
+    this.heap.rootProviders.add((visit) => {
+      for (const [def, v] of this.stateValues) def.roots?.(v, visit, this.heap);
+    });
     this.heap.rootProviders.add((visit) => {
       for (const [id, addr] of this.fieldStubs)
         visit({ get: () => addr, set: (v) => this.fieldStubs.set(id, v), interior: false });
@@ -247,10 +324,7 @@ export class Interpreter {
       this.writeNat(values + 8 * i, utf16(v));
     });
     const setup = this.ts.core('System', 'AppContext').methods.find((m) => m.name === 'Setup')!;
-    // The set-up is not part of the program: its instructions are not counted.
-    const steps = this.steps;
     this.invoke(setup, [names, values, props.length, this.heap.allocPermanent(8)]);
-    this.steps = steps;
     // `Environment.GetCommandLineArgs` starts with the path of the program, as it does under `dotnet app.dll`.
     const env = this.ts.core('System', 'Environment');
     const argsField = env.staticFields.find((f) => f.name === 's_commandLineArgs')!;
@@ -307,6 +381,9 @@ export class Interpreter {
     const savedStatus = this.status;
     const savedFrame = this.frame;
     const savedPc = this.pc;
+    // What the host runs on behalf of an instruction (the set-up, the constructor of an exception that the runtime
+    // raises) is part of that instruction: it is not counted, so that a step is one instruction of the program.
+    const savedSteps = this.steps;
     if (this.frame) this.frame.pc = this.pc;
     const top = this.frames.length ? this.sp : STACK_START;
     this.sp = top;
@@ -346,6 +423,7 @@ export class Interpreter {
       this.stopDepth = savedStop;
       this.hosted = savedHosted;
       this.status = savedStatus;
+      this.steps = savedSteps;
       // Called by the host itself, there is no interpreted code to take the exception: it is an error of the call.
       if (e instanceof Thrown && this.execDepth === 0) throw this.describe(e.exception);
       throw e;
@@ -377,6 +455,7 @@ export class Interpreter {
     this.stopDepth = savedStop;
     this.hosted = savedHosted;
     this.status = savedStatus;
+    this.steps = savedSteps;
     this.frame = savedFrame;
     if (savedFrame) {
       this.mc = savedFrame.mc;
@@ -385,6 +464,110 @@ export class Interpreter {
     }
     this.pc = savedPc;
     return result;
+  }
+
+  // ---- Copying the state --------------------------------------------------------------------------------------
+
+  /**
+   * The whole state of a run except the bytes of the memory (`Engine` copies the pages that changed): the frames, the
+   * registers, the stack tags, what the heap and the natives keep, and the host. Call it between instructions, never
+   * from inside a native call. `restore` of it, and of the memory, gives a state from which the run goes on exactly as
+   * it did from this one.
+   */
+  snapshot(): InterpreterState {
+    if (this.hosted || this.execDepth > 0)
+      throw new ExecError('internal', 'The state is copied between instructions.');
+    const extent = this.stackExtent();
+    const slots = (extent - STACK_START) >> 3;
+    const frames = copyFrames(this.frames);
+    const states = new Map<StateDef<any>, unknown>(); // eslint-disable-line @typescript-eslint/no-explicit-any
+    for (const [def, v] of this.stateValues) states.set(def, def.clone(v));
+    const initStates = new Map<number, number>();
+    for (const t of this.ts.types) if (t.initState !== 0) initStates.set(t.id, t.initState);
+    return {
+      frames,
+      frameIndex: this.frame ? this.frames.indexOf(this.frame) : -1,
+      pc: this.pc,
+      sp: this.sp,
+      steps: this.steps,
+      status: this.status,
+      exitCode: this.exitCode,
+      errno: this.errno,
+      lastPInvokeError: this.lastPInvokeError,
+      randomState: this.randomState,
+      stopDepth: this.stopDepth,
+      mainReturnsInt: this.mainReturnsInt,
+      cctorFor: this.cctorFor,
+      initFailures: new Map(this.initFailures),
+      typeObjects: new Map(this.typeObjects),
+      fieldStubs: new Map(this.fieldStubs),
+      initStates,
+      states,
+      tags: this.tags.slice(0, slots),
+      tagType: this.tagType.slice(0, slots),
+      heap: this.heap.snapshot(),
+      host: this.host.snapshot?.(),
+    };
+  }
+
+  /** Goes back to a state from `snapshot`, after the memory has been put back as it was then. */
+  restore(s: InterpreterState): void {
+    // The frames are copied again, so that the state can be restored more than once.
+    this.frames.length = 0;
+    this.frames.push(...copyFrames(s.frames));
+    if (s.frameIndex >= 0) this.setRegisters(this.frames[s.frameIndex]);
+    else this.frame = null;
+    this.pc = s.pc;
+    this.sp = s.sp;
+    this.steps = s.steps;
+    this.status = s.status;
+    this.exitCode = s.exitCode;
+    this.errno = s.errno;
+    this.lastPInvokeError = s.lastPInvokeError;
+    this.randomState = s.randomState;
+    this.stopDepth = s.stopDepth;
+    this.hosted = false;
+    this.mainReturnsInt = s.mainReturnsInt;
+    this.cctorFor = s.cctorFor;
+    this.initFailures.clear();
+    for (const [k, v] of s.initFailures) this.initFailures.set(k, v);
+    this.typeObjects.clear();
+    for (const [k, v] of s.typeObjects) this.typeObjects.set(k, v);
+    this.fieldStubs.clear();
+    for (const [k, v] of s.fieldStubs) this.fieldStubs.set(k, v);
+    for (const t of this.ts.types) t.initState = s.initStates.get(t.id) ?? 0;
+    this.stateValues.clear();
+    for (const [def, v] of s.states) this.stateValues.set(def, def.clone(v));
+    this.tags.fill(0);
+    this.tagType.fill(0);
+    this.tags.set(s.tags);
+    this.tagType.set(s.tagType);
+    this.heap.restore(s.heap);
+    if (s.host !== undefined) this.host.restore?.(s.host);
+  }
+
+  /**
+   * Whether a `pinned` local (the `fixed` statement) holds a reference. The real collector leaves that object where it is;
+   * the test collector moves everything, so it waits until no frame pins an object.
+   */
+  private pinned(): boolean {
+    for (const f of this.frames)
+      for (const off of f.mc.pinnedLocals) if (this.mem.readRef(f.locals + off) !== 0) return true;
+    return false;
+  }
+
+  /** The end of the part of the stack that has ever held a value: everything below it can differ between two runs. */
+  stackExtent(): number {
+    // The tags are 8 to a double: look from the end for the last that is set.
+    const wide = new Float64Array(this.tags.buffer, this.tags.byteOffset, this.tags.length >> 3);
+    let i = wide.length - 1;
+    while (i >= 0 && wide[i] === 0) i--;
+    return STACK_START + 8 * (8 * (i + 1) + 8);
+  }
+
+  /** The ranges of the memory that hold anything: where `Engine` looks for changes. */
+  usedRanges(): [number, number][] {
+    return [...this.heap.usedRanges(), [STACK_START, this.stackExtent()]];
   }
 
   // ---- Frames -------------------------------------------------------------------------------------------------
@@ -409,11 +592,10 @@ export class Interpreter {
       argOffsets.push(off);
       off += slotsOf(t) * 8;
     }
-    const localTypes = body.localSigToken
-      ? parseLocalSig(m.asm.md.blob(Table.StandAloneSig, tokenRow(body.localSigToken), 'Signature')).map(
-          (s) => this.ts.fromSig(m.asm, s, env),
-        )
+    const localSigs = body.localSigToken
+      ? parseLocalSig(m.asm.md.blob(Table.StandAloneSig, tokenRow(body.localSigToken), 'Signature'))
       : [];
+    const localTypes = localSigs.map((s) => this.ts.fromSig(m.asm, s, env));
     const localKinds = localTypes.map(kindOf);
     const localOffsets: number[] = [];
     let lsize = 0;
@@ -421,6 +603,7 @@ export class Interpreter {
       localOffsets.push(lsize);
       lsize += slotsOf(t) * 8;
     }
+    const pinnedLocals = localOffsets.filter((_, i) => localSigs[i].k === 'pinned');
     const localTags = new Uint8Array(lsize >> 3);
     const localStructs: MethodCode['localStructs'] = [];
     localTypes.forEach((t, i) => {
@@ -447,6 +630,7 @@ export class Interpreter {
       localOffsets,
       localsSize: lsize,
       localTags,
+      pinnedLocals,
       localStructs,
       retKind: isVoid ? -1 : kindOf(rt),
       retType: isVoid ? null : rt,
@@ -477,7 +661,7 @@ export class Interpreter {
       this.mem.fill(f.locals, mc.localsSize);
       const first = (f.locals - STACK_START) >> 3;
       this.tags.set(mc.localTags, first);
-      for (const s of mc.localStructs) this.tagType[first + s.slot] = s.type.hasRefs ? s.type.id + 1 : 0;
+      for (const s of mc.localStructs) this.tagType[first + s.slot] = s.type.tracked ? s.type.id + 1 : 0;
     }
     for (const o of mc.singleArgs) this.dv.setFloat32(f.base + o, this.dv.getFloat64(f.base + o, true), true);
     this.frames.push(f);
@@ -567,7 +751,7 @@ export class Interpreter {
     this.mem.copy(s, from, t.size);
     const i = (s - STACK_START) >> 3;
     this.tags[i] = Tag.Struct;
-    this.tagType[i] = t.hasRefs ? t.id + 1 : 0;
+    this.tagType[i] = t.tracked ? t.id + 1 : 0;
     for (let k = 1; k < n; k++) this.tags[i + k] = Tag.Cont;
     this.sp = s + n * 8;
   }
@@ -946,6 +1130,9 @@ export class Interpreter {
     let done = 0;
     try {
       while (done < max && this.status === 'running' && this.frames.length > this.stopDepth) {
+        // A collection moves objects, so it waits for a point where only the memory holds addresses: between two
+        // instructions, outside any call that the host or a native made.
+        if (this.heap.gcPending && !this.hosted && !this.pinned()) this.heap.collect();
         const f = this.frame!;
         if (f.native) {
           f.native(this, f);
@@ -976,9 +1163,10 @@ export class Interpreter {
             this.pushFloat(this.mc.dec.wide[pc] as number, false);
             break;
           case Op.Ldstr:
+            // The string is cached, not its address: the collector may move the object.
             this.pushObj(
-              this.operand(pc, () =>
-                this.heap.intern(this.mc.method.asm.md.userString(this.args[pc] & 0xffffff)),
+              this.heap.intern(
+                this.operand(pc, () => this.mc.method.asm.md.userString(this.args[pc] & 0xffffff)),
               ),
             );
             break;
@@ -2066,7 +2254,7 @@ export class Interpreter {
       this.mem.fill(argBase, ss * 8);
       const i = this.slotIndex(argBase);
       this.tags[i] = Tag.Struct;
-      this.tagType[i] = t.hasRefs ? t.id + 1 : 0;
+      this.tagType[i] = t.tracked ? t.id + 1 : 0;
       for (let k = 1; k < ss; k++) this.tags[i + k] = Tag.Cont;
       this.sp = argBase + ss * 8;
       this.pushRef(argBase);
@@ -2367,6 +2555,7 @@ export class Interpreter {
         localOffsets: [],
         localsSize: 0,
         localTags: new Uint8Array(0),
+        pinnedLocals: [],
         localStructs: [],
         retKind: isVoid ? -1 : kindOf(rt),
         retType: isVoid ? null : rt,
@@ -2423,7 +2612,7 @@ export class Interpreter {
       this.mem.writeRefRaw(s, value);
       const i = this.slotIndex(s);
       this.tags[i] = Tag.Struct;
-      this.tagType[i] = t.hasRefs ? t.id + 1 : 0;
+      this.tagType[i] = t.tracked ? t.id + 1 : 0;
       this.sp = s + 8;
     };
     switch (tokenTable(tok)) {

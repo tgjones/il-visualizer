@@ -310,6 +310,7 @@ export class TypeSystem implements TypeLoader {
       t.size = r.size;
       t.hasRefs = r.hasRefs;
       t.gc = r.gc;
+      t.tracked = r.gc.refOffsets.length > 0 || r.gc.interiorOffsets.length > 0;
     }
     t.layoutDone = true;
   }

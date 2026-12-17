@@ -5,6 +5,7 @@ import type { Assembly } from '../pe/index.ts';
 import { NO_ENV, type LoadedType } from '../types/index.ts';
 import { arg, native, pinvoke, type NativeFn } from './natives.ts';
 import type { Interpreter } from './interp.ts';
+import { defineState, mapRoots } from './state.ts';
 
 // Reflection over `RuntimeType` objects, only as far as the supported libraries need it. A type object stands for a
 // `LoadedType` (`Interpreter.typeObject`), and every generic instantiation is a loaded type of its own.
@@ -237,7 +238,8 @@ pinvoke('RuntimeTypeHandle_GetInterfaces', (it, _m, base) => {
 // supported.
 pinvoke('Signature_Init', (it, _m, base) => {
   const field = arg(it, base, 3);
-  if (field === 0) it.raise('System.NotSupportedException', 'Reflection over method signatures is not supported.');
+  if (field === 0)
+    it.raise('System.NotSupportedException', 'Reflection over method signatures is not supported.');
   const sig = it.mem.readRef(arg(it, base, 0));
   const t = it.ts.core('System', 'Signature');
   const at = sig + t.instanceFields.find((x) => x.name === '_returnTypeORfieldType')!.offset;
@@ -283,7 +285,10 @@ pinvoke('RuntimeFieldHandle_GetValue', (it, _m, base) => {
 // the `RuntimeFieldHandle_GetValue` and `SetValue` QCalls.
 native('System.RuntimeFieldHandle::IsFastPathSupported', () => 0);
 
-native('System.RuntimeFieldHandle::GetAttributes', (it, _m, base) => it.fieldOfHandle(arg(it, base, 0)).flags & 0xffff);
+native(
+  'System.RuntimeFieldHandle::GetAttributes',
+  (it, _m, base) => it.fieldOfHandle(arg(it, base, 0)).flags & 0xffff,
+);
 
 // ---- Modules and metadata -------------------------------------------------------------------------------------
 // Each assembly has one `RuntimeAssembly` and one `RuntimeModule` object. The native handle of a module (`m_pData`)
@@ -298,21 +303,21 @@ interface Scopes {
   assemblyObjects: Map<Assembly, number>;
   strings: Map<string, number>;
 }
-const scopesOf = new WeakMap<Interpreter, Scopes>();
-
-function scopes(it: Interpreter): Scopes {
-  let s = scopesOf.get(it);
-  if (!s) {
-    const st: Scopes = { assemblies: [], modules: new Map(), assemblyObjects: new Map(), strings: new Map() };
-    s = st;
-    scopesOf.set(it, st);
-    it.heap.rootProviders.add((visit) => {
-      for (const m of [st.modules, st.assemblyObjects])
-        for (const [k, addr] of m) visit({ get: () => addr, set: (v) => m.set(k, v), interior: false });
-    });
-  }
-  return s;
-}
+const scopeState = defineState<Scopes>({
+  name: 'scopes',
+  init: () => ({ assemblies: [], modules: new Map(), assemblyObjects: new Map(), strings: new Map() }),
+  clone: (s) => ({
+    assemblies: [...s.assemblies],
+    modules: new Map(s.modules),
+    assemblyObjects: new Map(s.assemblyObjects),
+    strings: new Map(s.strings),
+  }),
+  roots: (s, visit) => {
+    mapRoots(s.modules, visit);
+    mapRoots(s.assemblyObjects, visit);
+  },
+});
+const scopes = (it: Interpreter): Scopes => it.state(scopeState);
 
 function scopeOf(it: Interpreter, asm: Assembly): number {
   const s = scopes(it);

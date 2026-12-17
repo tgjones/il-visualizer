@@ -19,6 +19,12 @@ const FLAG_GENERIC_TYPE_DEF = 0x30;
 const FLAG_CONTAINS_GC_POINTERS = 0x01000000;
 const FLAG_HAS_COMPONENT_SIZE = 0x80000000;
 
+export interface TypeTableState {
+  byAddr: (LoadedType | undefined)[];
+  addrs: Map<number, number>;
+  next: number;
+}
+
 /**
  * The type pointer of an object is the address of a `MethodTable` in the memory, laid out as the real one is, with the
  * fields that library code reads: the flags, the sizes, the parent and the element type. The real IL of `Array.Copy`
@@ -36,6 +42,23 @@ export class TypeTable {
   constructor(mem: Memory, ts: TypeSystem) {
     this.mem = mem;
     this.ts = ts;
+  }
+
+  /** The end of the tables written so far. */
+  get end(): number {
+    return this.next;
+  }
+
+  snapshot(): TypeTableState {
+    return { byAddr: [...this.byAddr], addrs: new Map(this.addrs), next: this.next };
+  }
+
+  restore(s: TypeTableState): void {
+    this.byAddr.length = 0;
+    this.byAddr.push(...s.byAddr);
+    this.addrs.clear();
+    for (const [k, v] of s.addrs) this.addrs.set(k, v);
+    this.next = s.next;
   }
 
   /** The type pointer of a type, with its table written on first use. */

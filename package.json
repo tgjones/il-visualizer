@@ -12,7 +12,7 @@
     "check:metadata": "node tools/metadata/check.ts",
     "record:layout": "node tools/layout/record.ts",
     "disasm": "node tools/il/il.ts",
-    "run:dll": "node tools/il/run.ts",
+    "il": "node tools/il/run.ts",
     "bench": "node tools/bench/bench.ts"
   },
   "devDependencies": {

@@ -43,7 +43,6 @@ stop(
     'System.RuntimeType::GetMethodCandidates',
     'System.RuntimeType::GetConstructorCandidates',
     'System.RuntimeType::GetPropertyCandidates',
-    'System.RuntimeType::GetFieldCandidates',
     'System.RuntimeType::GetEventCandidates',
     'System.RuntimeType::GetNestedTypeCandidates',
     'System.Reflection.Assembly::GetExecutingAssembly',

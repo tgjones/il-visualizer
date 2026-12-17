@@ -223,6 +223,85 @@ native('System.Runtime.CompilerServices.MethodTable::GetNumInstanceFieldBytes', 
   return t.kind === 'struct' ? t.size : t.instanceSize - 16;
 });
 
+// ---- Fields -----------------------------------------------------------------------------------------------------
+// `RuntimeTypeHandle.GetFields(MethodTable*, IntPtr* result, int* count)` lists the fields that a type declares, as
+// field pointers, in metadata order. It sets `count` and returns true when `result` had room for them all.
+// Literals have no storage here, so they are not listed.
+pinvoke('RuntimeTypeHandle_GetFields', (it, _m, base) => {
+  const t = it.heap.typeTable.type(it.readNat(base));
+  const fields = [...t.instanceFields, ...t.staticFields].sort((a, b) => a.row - b.row);
+  const result = it.readNat(base + 8);
+  const countAt = it.readNat(base + 16);
+  const room = it.dv.getInt32(countAt, true);
+  it.dv.setInt32(countAt, fields.length, true);
+  if (result === 0 || room < fields.length) return 0;
+  fields.forEach((f, i) => it.writeNat(result + 8 * i, it.fieldPointer(f)));
+  return 1;
+});
+
+// The QCall `RuntimeTypeHandle.GetInterfaces(MethodTable*, ObjectHandleOnStack result)`: a `RuntimeType[]` of the
+// interfaces that the type implements.
+pinvoke('RuntimeTypeHandle_GetInterfaces', (it, _m, base) => {
+  const ifaces = it.heap.typeTable.type(it.readNat(base)).interfaces;
+  const arr = it.heap.allocArray(it.ts.arrayOf(it.ts.core('System', 'RuntimeType'), 1, true), ifaces.length);
+  it.heap.writeRef(arg(it, base, 1), arr);
+  ifaces.forEach((t, i) => it.heap.writeRef(it.heap.elementAddress(arr, i), it.typeObject(t)));
+  return 0;
+});
+
+// The QCall `Signature.Init(ObjectHandleOnStack this, void* pCorSig, int cCorSig, RuntimeFieldHandleInternal field,
+// RuntimeMethodHandleInternal method)`: for a field, the `RuntimeType` of the field; signatures of methods are not
+// supported.
+pinvoke('Signature_Init', (it, _m, base) => {
+  const field = arg(it, base, 3);
+  if (field === 0) it.raise('System.NotSupportedException', 'Reflection over method signatures is not supported.');
+  const sig = it.mem.readRef(arg(it, base, 0));
+  const t = it.ts.core('System', 'Signature');
+  const at = sig + t.instanceFields.find((x) => x.name === '_returnTypeORfieldType')!.offset;
+  it.heap.writeRef(at, it.typeObject(it.ts.fieldType(it.fieldOfHandle(field))));
+  return 0;
+});
+
+// The QCall `RuntimeFieldHandle.GetValue(IntPtr field, ObjectHandleOnStack instance, QCallTypeHandle fieldType,
+// QCallTypeHandle declaringType, int* isClassInitialized, ObjectHandleOnStack result)`: the value of a field, boxed
+// when it is a value type (a `Nullable<T>` without a value is null).
+pinvoke('RuntimeFieldHandle_GetValue', (it, _m, base) => {
+  const f = it.fieldOfHandle(arg(it, base, 0));
+  const ft = it.heap.typeTable.type(it.readNat(base + 24));
+  let at: number;
+  if (f.flags & 0x10) {
+    it.runStaticConstructor(f.owner);
+    at = it.heap.staticsOf(f.owner) + f.offset;
+  } else {
+    const obj = it.mem.readRef(arg(it, base, 1));
+    at = obj + f.offset + (f.owner.isValueType ? 8 : 0);
+  }
+  const result = arg(it, base, 7);
+  if (ft.isReference) it.heap.writeRef(result, it.mem.readRef(at));
+  else if (ft.kind === 'struct' && ft.asm === it.ts.corelib && ft.name.startsWith('System.Nullable`1')) {
+    const has = ft.instanceFields.find((x) => x.name === 'hasValue')!;
+    const val = ft.instanceFields.find((x) => x.name === 'value')!;
+    if (it.dv.getUint8(at + has.offset) === 0) it.heap.writeRef(result, 0);
+    else {
+      const box = it.heap.allocBox(ft.typeArgs[0]);
+      it.heap.copyValue(box + 8, at + val.offset, ft.typeArgs[0]);
+      it.heap.writeRef(result, box);
+    }
+  } else {
+    const box = it.heap.allocBox(ft);
+    it.heap.copyValue(box + 8, at, ft);
+    it.heap.writeRef(result, box);
+  }
+  it.dv.setInt32(arg(it, base, 6), 1, true);
+  return 0;
+});
+
+// `RuntimeFieldHandle.IsFastPathSupported(RtFieldInfo)`: no field is read by its offset, so every access goes through
+// the `RuntimeFieldHandle_GetValue` and `SetValue` QCalls.
+native('System.RuntimeFieldHandle::IsFastPathSupported', () => 0);
+
+native('System.RuntimeFieldHandle::GetAttributes', (it, _m, base) => it.fieldOfHandle(arg(it, base, 0)).flags & 0xffff);
+
 // ---- Modules and metadata -------------------------------------------------------------------------------------
 // Each assembly has one `RuntimeAssembly` and one `RuntimeModule` object. The native handle of a module (`m_pData`)
 // and the metadata import of its scope are both `SCOPE_BASE` and the index of the assembly, and the metadata import
@@ -367,7 +446,8 @@ native('System.Reflection.RuntimeAssembly::GetManifestModule', (it, _m, base) =>
 
 // The QCall `MetadataImport.Enum(IntPtr scope, MetadataTokenType type, int parent, int* length, int* shortResult,
 // ObjectHandleOnStack longResult)`: the tokens of the rows of a table that belong to `parent`. Only custom attributes
-// are supported. `length` holds the room of `shortResult` and gets the count; a longer list goes into an `int[]`.
+// and the fields of a type are supported. `length` holds the room of `shortResult` and gets the count; a longer list goes into an `int[]`.
+const TOKEN_FIELD = 0x04000000;
 const TOKEN_CUSTOM_ATTRIBUTE = 0x0c000000;
 pinvoke('MetadataImport_Enum', (it, _m, base) => {
   const asm = assemblyOfScope(it, it.readNat(base));
@@ -376,13 +456,18 @@ pinvoke('MetadataImport_Enum', (it, _m, base) => {
   const length = it.readNat(base + 24);
   const short = it.readNat(base + 32);
   const long = it.readNat(base + 40);
-  if (type !== TOKEN_CUSTOM_ATTRIBUTE)
+  if (type !== TOKEN_CUSTOM_ATTRIBUTE && type !== TOKEN_FIELD)
     it.raise('System.NotSupportedException', `Metadata enumeration of ${type}`);
   const m = asm.md;
   const found: number[] = [];
-  for (let c = 1; c <= m.rows(Table.CustomAttribute); c++)
-    if (m.token(Table.CustomAttribute, c, 'Parent') === parent)
-      found.push(makeToken(Table.CustomAttribute, c));
+  if (type === TOKEN_FIELD) {
+    const [first, end] = m.fieldsOf(tokenRow(parent));
+    for (let f = first; f < end; f++) found.push(makeToken(Table.Field, f));
+  } else {
+    for (let c = 1; c <= m.rows(Table.CustomAttribute); c++)
+      if (m.token(Table.CustomAttribute, c, 'Parent') === parent)
+        found.push(makeToken(Table.CustomAttribute, c));
+  }
   const room = it.dv.getInt32(length, true);
   it.dv.setInt32(length, found.length, true);
   if (found.length <= room) found.forEach((tok, i) => it.dv.setInt32(short + 4 * i, tok, true));
@@ -426,6 +511,14 @@ native('System.Reflection.MetadataImport::GetParentToken', (it, _m, base) => {
       it.raise('System.NotSupportedException', `The parent of token 0x${token.toString(16)}`);
   }
   it.dv.setInt32(it.readNat(base + 16), parent, true);
+  return 0;
+});
+
+// `MetadataImport.GetFieldDefProps(IntPtr scope, int token, out int attributes)`.
+native('System.Reflection.MetadataImport::GetFieldDefProps', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base));
+  const row = tokenRow(it.dv.getInt32(base + 8, true));
+  it.dv.setInt32(it.readNat(base + 16), asm.md.get(Table.Field, row, 'Flags'), true);
   return 0;
 });
 

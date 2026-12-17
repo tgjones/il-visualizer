@@ -1,5 +1,5 @@
 {
-  "stdout": "a False\nTrue\nTrue\nTrue\nTrue\nTrue Int32 True\n0 True True True\n3\nTrue\n",
+  "stdout": "a False\nTrue\nTrue\nTrue\nTrue\nTrue Int32 True\n0 True True True\n3\nTrue False\nTrue False True False\nTrue True False\nTrue False False\n7\nTrue\n",
   "stderr": "",
   "exitCode": 0,
   "unhandledException": null

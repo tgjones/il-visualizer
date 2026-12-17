@@ -2466,6 +2466,12 @@ export class Interpreter {
     return a;
   }
 
+  /** The field pointer (the `Value` of a `RuntimeFieldHandleInternal`) of a field. */
+  fieldPointer(f: FieldInfo): number {
+    this.fieldsById.set(f.id, f);
+    return FIELDPTR_BASE + f.id;
+  }
+
   /** The field that a field pointer (the `Value` of a `RuntimeFieldHandleInternal`) stands for. */
   fieldOfHandle(h: number): FieldInfo {
     const f = this.fieldsById.get(h - FIELDPTR_BASE);

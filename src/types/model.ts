@@ -35,6 +35,8 @@ export class LoadedType {
   row = 0;
   typeFlags = 0;
   typeArgs: LoadedType[] = [];
+  /** `typeof(List<>)`: a generic type without its arguments. It has no layout and no methods. */
+  isOpenDefinition = false;
   /** Element type of an array, pointer or `ref` type. */
   element: LoadedType | null = null;
   rank = 0;

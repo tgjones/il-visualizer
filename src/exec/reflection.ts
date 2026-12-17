@@ -3,7 +3,7 @@ import { decodeAttribute } from '../pe/attributes.ts';
 import type { PrimitiveName } from '../pe/signature.ts';
 import type { Assembly } from '../pe/index.ts';
 import { NO_ENV, type LoadedType } from '../types/index.ts';
-import { arg, native, override, pinvoke, type NativeFn } from './natives.ts';
+import { arg, native, pinvoke, type NativeFn } from './natives.ts';
 import type { Interpreter } from './interp.ts';
 
 // Reflection over `RuntimeType` objects, only as far as the supported libraries need it. A type object stands for a
@@ -15,13 +15,6 @@ export function construct(it: Interpreter, t: LoadedType): number {
   const ctor = t.methods.find((m) => m.name === '.ctor' && !m.isStatic && m.signature.params.length === 0);
   if (ctor) it.invoke(ctor, [obj]);
   return obj;
-}
-
-/** A type of CoreLib by name and generic arguments. */
-export function coreGeneric(it: Interpreter, ns: string, name: string, args: LoadedType[]): LoadedType {
-  const row = it.ts.corelib.findType(ns, name);
-  if (!row) it.raise('System.TypeLoadException', `${ns}.${name}`);
-  return it.ts.loadTypeDef(it.ts.corelib, row, args);
 }
 
 // `TypeHandle.CanCastTo_NoCacheLookup(nint from, nint to)`: the cast check that the real code makes when its cache has
@@ -41,47 +34,6 @@ native('System.RuntimeTypeHandle::CreateInstanceForAnotherGenericParameter', (it
   const args = Array.from({ length: count }, (_, i) => it.heap.typeTable.type(it.readNat(handles + 8 * i)));
   it.heap.writeRef(arg(it, base, 4), construct(it, it.ts.loadTypeDef(open.asm!, open.row, args)));
 });
-
-// ---- The default comparers --------------------------------------------------------------------------------------
-// `EqualityComparer<T>.Default` and `Comparer<T>.Default` pick their class by reflection over `typeof(T)`
-// (`typeof(IEquatable<>).MakeGenericType(...)`). The same choices are made here from the loaded type.
-
-const isNullable = (t: LoadedType): boolean => t.kind === 'struct' && t.name.startsWith('System.Nullable`1<');
-
-function comparer(
-  it: Interpreter,
-  t: LoadedType,
-  interfaceName: string,
-  generic: string,
-  rest: string,
-): LoadedType {
-  const ns = 'System.Collections.Generic';
-  const implemented = it.ts.isAssignable(t, coreGeneric(it, 'System', interfaceName, [t]));
-  if (implemented) return coreGeneric(it, ns, generic, [t]);
-  if (isNullable(t)) return coreGeneric(it, ns, `Nullable${rest}`, [t.typeArgs[0]]);
-  if (t.isEnum) return coreGeneric(it, ns, `Enum${rest}`, [t]);
-  return coreGeneric(it, ns, `Object${rest}`, [t]);
-}
-
-override(
-  'System.Collections.Generic.ComparerHelpers::CreateDefaultEqualityComparer',
-  'The real code uses reflection (`MakeGenericType`, `GetGenericTypeDefinition`) over typeof(T).',
-  (it, _m, base) => {
-    const t = it.typeOfObject(arg(it, base, 0));
-    if (t === it.ts.string)
-      return construct(it, it.ts.core('System.Collections.Generic', 'StringEqualityComparer'));
-    return construct(it, comparer(it, t, 'IEquatable`1', 'GenericEqualityComparer`1', 'EqualityComparer`1'));
-  },
-);
-
-override(
-  'System.Collections.Generic.ComparerHelpers::CreateDefaultComparer',
-  'The real code uses reflection (`MakeGenericType`, `GetGenericTypeDefinition`) over typeof(T).',
-  (it, _m, base) => {
-    const t = it.typeOfObject(arg(it, base, 0));
-    return construct(it, comparer(it, t, 'IComparable`1', 'GenericComparer`1', 'Comparer`1'));
-  },
-);
 
 // ---- Type handles -----------------------------------------------------------------------------------------------
 
@@ -156,9 +108,40 @@ native('System.RuntimeTypeHandle::GetActivationInfo', (it, _m, base) => {
 
 // ---- Type handles, continued ------------------------------------------------------------------------------------
 
-// Every loaded type is closed: there are no generic parameters to find in one.
-native('System.RuntimeTypeHandle::ContainsGenericVariables', () => 0);
+// The only loaded types with generic parameters are open definitions (`typeof(List<>)`).
+native('System.RuntimeTypeHandle::ContainsGenericVariables', (it, _m, base) =>
+  it.typeOfObject(arg(it, base, 0)).isOpenDefinition ? 1 : 0,
+);
 native('System.RuntimeTypeHandle::IsGenericVariable', () => 0);
+
+// The QCall `GetGenericTypeDefinition(QCallTypeHandle type, ObjectHandleOnStack result)`: the open definition of an
+// instantiated generic type.
+native('System.RuntimeTypeHandle::GetGenericTypeDefinition', (it, _m, base) => {
+  const t = it.heap.typeTable.type(it.readNat(base + 8));
+  it.heap.writeRef(arg(it, base, 2), it.typeObject(it.ts.openDefinition(t.asm!, t.row)));
+});
+
+// The QCall `GetInstantiation(QCallTypeHandle type, ObjectHandleOnStack types, BOOL asRuntimeTypeArray)`: the type
+// arguments of a generic type. An open definition has the placeholders of its parameters.
+native('System.RuntimeTypeHandle::GetInstantiation', (it, _m, base) => {
+  const t = it.heap.typeTable.type(it.readNat(base + 8));
+  const args = t.isOpenDefinition
+    ? Array.from({ length: it.ts.genericParamCount(t.asm!, t.row) }, (_, i) => it.ts.placeholder(i))
+    : t.typeArgs;
+  const arr = it.heap.allocArray(it.ts.arrayOf(it.ts.core('System', 'RuntimeType'), 1, true), args.length);
+  it.heap.writeRef(arg(it, base, 2), arr);
+  args.forEach((a, i) => it.heap.writeRef(it.heap.elementAddress(arr, i), it.typeObject(a)));
+});
+
+// The QCall `Instantiate(QCallTypeHandle type, IntPtr* typeHandles, int count, ObjectHandleOnStack result)`:
+// `MakeGenericType`, with the type pointers of the arguments.
+native('System.RuntimeTypeHandle::Instantiate', (it, _m, base) => {
+  const open = it.heap.typeTable.type(it.readNat(base + 8));
+  const handles = it.readNat(base + 16);
+  const count = it.dv.getInt32(base + 24, true);
+  const args = Array.from({ length: count }, (_, i) => it.heap.typeTable.type(it.readNat(handles + 8 * i)));
+  it.heap.writeRef(arg(it, base, 4), it.typeObject(it.ts.loadTypeDef(open.asm!, open.row, args)));
+});
 
 // `GetDeclaringTypeHandle(IntPtr)`: the type pointer of the type that a nested type is in, or 0.
 native('System.RuntimeTypeHandle::GetDeclaringTypeHandle', (it, _m, base) => {

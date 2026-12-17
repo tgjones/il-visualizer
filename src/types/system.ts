@@ -405,7 +405,33 @@ export class TypeSystem implements TypeLoader {
       return this.fromSig(asm, parseTypeSpec(asm.md.blob(Table.TypeSpec, tokenRow(token), 'Signature')), env);
     }
     const d = this.ctx.resolveType(asm, token);
+    // A generic type named without arguments (`typeof(IEquatable<>)`) is its open definition.
+    if (this.genericParamCount(d.assembly, d.row) > 0) return this.openDefinition(d.assembly, d.row);
     return this.loadTypeDef(d.assembly, d.row);
+  }
+
+  /**
+   * The open definition of a generic type, as `typeof(List<>)` names it. It has a name and flags and no layout or
+   * methods: it is only an operand of reflection (`MakeGenericType`, `GetGenericTypeDefinition`).
+   */
+  openDefinition(asm: Assembly, row: number): LoadedType {
+    const key = `${asm.name}#${row}<>`;
+    let t = this.byKey.get(key);
+    if (t) return t;
+    t = new LoadedType(this.types.length, 'class', this);
+    this.types.push(t);
+    this.byKey.set(key, t);
+    t.asm = asm;
+    t.row = row;
+    t.isOpenDefinition = true;
+    t.typeFlags = asm.md.get(Table.TypeDef, row, 'Flags');
+    t.isInterface = (t.typeFlags & 0x20) !== 0;
+    t.isAbstract = (t.typeFlags & 0x80) !== 0;
+    t.name = asm.typeName(makeToken(Table.TypeDef, row));
+    t.size = 8;
+    t.alignment = 8;
+    t.layoutDone = true;
+    return t;
   }
 
   /** `T[]` (`szarray`) or `T[,]`. */

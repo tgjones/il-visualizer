@@ -9,5 +9,5 @@ overrides: they are the normal case, and they are written in `natives.ts` and `i
 
 | Method                                                                      | Reason                                                                                                           | Plan                                                                              |
 | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `System.Collections.Generic.ComparerHelpers::CreateDefaultEqualityComparer` | The real code picks the comparer class by reflection over `typeof(T)` (`MakeGenericType` of open generic types). | Blocked: the type system cannot load open generic types (`typeof(IEquatable<>)`). |
-| `System.Collections.Generic.ComparerHelpers::CreateDefaultComparer`         | The same.                                                                                                        | The same.                                                                         |
+
+No method is replaced at the moment.

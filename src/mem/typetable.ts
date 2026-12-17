@@ -15,6 +15,7 @@ const CATEGORY_ARRAY = 0x00080000;
 const CATEGORY_INTERFACE = 0x000c0000;
 const FLAG_SZARRAY = 0x00020000;
 const FLAG_GENERIC_INST = 0x10;
+const FLAG_GENERIC_TYPE_DEF = 0x30;
 const FLAG_CONTAINS_GC_POINTERS = 0x01000000;
 const FLAG_HAS_COMPONENT_SIZE = 0x80000000;
 
@@ -110,6 +111,7 @@ export class TypeTable {
     if (isArray && t.element!.isReference) flags |= FLAG_CONTAINS_GC_POINTERS;
     if (isArray && t.element!.kind === 'struct' && t.element!.hasRefs) flags |= FLAG_CONTAINS_GC_POINTERS;
     if (isArray || isString) flags = (flags | FLAG_HAS_COMPONENT_SIZE | component) >>> 0;
+    else if (t.isOpenDefinition) flags |= FLAG_GENERIC_TYPE_DEF;
     else if (t.typeArgs.length > 0) flags |= FLAG_GENERIC_INST;
     mem.writeU32(a + this.field('Flags'), flags >>> 0);
     mem.writeU32(a + this.field('BaseSize'), baseSize);

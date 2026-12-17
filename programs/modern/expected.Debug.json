@@ -1,0 +1,6 @@
+{
+  "stdout": "Point { X = 3, Y = 4, Sum = 7 }\nPoint { X = 3, Y = 10, Sum = 13 }\nTrue\nFalse\nTrue\n7\n7\nPerson { Name = Ann, Age = 30 }\nEmployee { Name = Bob, Age = 40, Dept = IT }\nPair { A = 1, B = z }\nTrue\nnull\nnegative int\nint 8\nempty string\nstring hi\ndiagonal 2\nfar point\npoint Point { X = 1, Y = 2, Sum = 3 }\ntriple 7\nseq 2\na dog\nanimal fish\nother\n12.566370614359172\n6\nABCF\n0,1,1,2,3,5,8,13,21,34\nx\ny\ncleanup\nxycleanup\nz\n4,5,1,2,3,6 ab 3 0\n2\n2,3,4 7 5,6,7 Hello World Worl\n1..3 ^2 6 2\nbig 42\nnot string\n(1, two, 3) two31\nlist pattern\n1 2\n31.5 4.5 4.5 True 31 2.5 -31.5 3.5 -2 79228162514264337593543950335\nTrue\nPoint Person Point\n{ A = 1, B = x }\nTrue\n-1\n6\nset\n14 2\n4,2\n8 5.333333333333333 120 2\n9\n5\nlocal\n8\n7\nend\ndisposed\n",
+  "stderr": "",
+  "exitCode": 0,
+  "unhandledException": null
+}

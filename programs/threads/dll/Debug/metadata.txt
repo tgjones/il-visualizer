@@ -1,0 +1,134 @@
+module "threads.dll"
+rows 00:1 01:34 02:3 04:3 06:6 0a:59 0c:13 0e:1 11:1 1b:2 20:1 23:4 29:1
+assembly "threads" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Threading.Thread" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Threading" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000004 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000002 "System.Threading" "Thread"
+typeref 0x01000012 scope=0x23000003 "System.Threading" "ThreadLocal`1"
+typeref 0x01000013 scope=0x23000003 "System.Threading" "Mutex"
+typeref 0x01000014 scope=0x23000003 "System.Threading" "SemaphoreSlim"
+typeref 0x01000015 scope=0x23000003 "System.Threading" "ManualResetEventSlim"
+typeref 0x01000016 scope=0x23000002 "System.Threading" "ThreadPriority"
+typeref 0x01000017 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x01000018 scope=0x23000001 "System" "Func`1"
+typeref 0x01000019 scope=0x23000004 "System" "Console"
+typeref 0x0100001a scope=0x23000001 "System" "String"
+typeref 0x0100001b scope=0x23000001 "System" "Int32"
+typeref 0x0100001c scope=0x23000001 "System" "Environment"
+typeref 0x0100001d scope=0x23000001 "System" "Boolean"
+typeref 0x0100001e scope=0x23000001 "System" "TimeSpan"
+typeref 0x0100001f scope=0x23000003 "System.Threading" "Monitor"
+typeref 0x01000020 scope=0x23000003 "System.Threading" "Volatile"
+typeref 0x01000021 scope=0x23000003 "System.Threading" "Interlocked"
+typeref 0x01000022 scope=0x23000001 "System" "Int64"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100000 "" "P" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x11 "cnt" sig=Int32 offset=-1 rva=0
+  method 0x06000001 flags=0x91 impl=0x0 "Main" rva=8272 sig=[cc=0] Void() import=-
+    body code=736 stack=6 init=true locals=[class:0x01000011;Object;class:0x01000012<Int32>;Int64;class:0x01000013;class:0x01000014;class:0x01000015;Int32;Boolean;valuetype:0x01000016;Object;Boolean;Int64] hash=6fce9392 eh=[finally(try=294+40 handler=334+13)]
+  method 0x06000002 flags=0x1886 impl=0x0 ".ctor" rva=9036 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=b436d4d7 eh=[]
+  method 0x06000003 flags=0x1891 impl=0x0 ".cctor" rva=9045 sig=[cc=0] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=0b4f2b08 eh=[]
+typedef 0x02000003 flags=0x102103 "" "<>c" extends=0x01000010 outer=0x02000002 layout=-
+  field 0x04000002 flags=0x36 "<>9" sig=class:0x02000003 offset=-1 rva=0
+  field 0x04000003 flags=0x16 "<>9__1_0" sig=class:0x01000018<Int32> offset=-1 rva=0
+  method 0x06000004 flags=0x1891 impl=0x0 ".cctor" rva=9053 sig=[cc=0] Void() import=-
+    body code=11 stack=8 init=false locals=[] hash=d2a39e63 eh=[]
+  method 0x06000005 flags=0x1886 impl=0x0 ".ctor" rva=9065 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=b436d4d7 eh=[]
+  method 0x06000006 flags=0x83 impl=0x0 "<Main>b__1_0" rva=9074 sig=[cc=0 this] Int32() import=-
+    body code=2 stack=8 init=false locals=[] hash=1de2ddde eh=[]
+typespec 0x1b000001 class:0x01000018<Int32>
+typespec 0x1b000002 class:0x01000012<Int32>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000017 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000f parent=0x01000011 "Sleep" method [cc=0] Void(Int32)
+memberref 0x0a000010 parent=0x01000019 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000011 parent=0x01000011 "get_CurrentThread" method [cc=0] class:0x01000011()
+memberref 0x0a000012 parent=0x01000011 "get_ManagedThreadId" method [cc=0 this] Int32()
+memberref 0x0a000013 parent=0x0100001b "ToString" method [cc=0 this] String()
+memberref 0x0a000014 parent=0x0100001c "get_CurrentManagedThreadId" method [cc=0] Int32()
+memberref 0x0a000015 parent=0x01000011 "get_Name" method [cc=0 this] String()
+memberref 0x0a000016 parent=0x01000011 "get_IsBackground" method [cc=0 this] Boolean()
+memberref 0x0a000017 parent=0x0100001d "ToString" method [cc=0 this] String()
+memberref 0x0a000018 parent=0x01000011 "get_IsAlive" method [cc=0 this] Boolean()
+memberref 0x0a000019 parent=0x01000011 "get_IsThreadPoolThread" method [cc=0 this] Boolean()
+memberref 0x0a00001a parent=0x01000011 "get_Priority" method [cc=0 this] valuetype:0x01000016()
+memberref 0x0a00001b parent=0x01000010 "ToString" method [cc=0 this] String()
+memberref 0x0a00001c parent=0x0100001a "Concat" method [cc=0] String(String[])
+memberref 0x0a00001d parent=0x01000011 "set_Name" method [cc=0 this] Void(String)
+memberref 0x0a00001e parent=0x0100001e "FromMilliseconds" method [cc=0] valuetype:0x0100001e(Int64)
+memberref 0x0a00001f parent=0x01000011 "Sleep" method [cc=0] Void(valuetype:0x0100001e)
+memberref 0x0a000020 parent=0x01000011 "Yield" method [cc=0] Boolean()
+memberref 0x0a000021 parent=0x01000011 "SpinWait" method [cc=0] Void(Int32)
+memberref 0x0a000022 parent=0x01000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000023 parent=0x0100001f "Enter" method [cc=0] Void(Object,Boolean&)
+memberref 0x0a000024 parent=0x0100001f "Enter" method [cc=0] Void(Object)
+memberref 0x0a000025 parent=0x0100001f "IsEntered" method [cc=0] Boolean(Object)
+memberref 0x0a000026 parent=0x01000019 "WriteLine" method [cc=0] Void(Boolean)
+memberref 0x0a000027 parent=0x0100001f "Exit" method [cc=0] Void(Object)
+memberref 0x0a000028 parent=0x1b000001 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000029 parent=0x1b000002 ".ctor" method [cc=0 this] Void(class:0x01000018<!0>)
+memberref 0x0a00002a parent=0x1b000002 "get_Value" method [cc=0 this] !0()
+memberref 0x0a00002b parent=0x01000019 "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a00002c parent=0x01000020 "Read" method [cc=0] Int32(Int32&)
+memberref 0x0a00002d parent=0x01000021 "Increment" method [cc=0] Int32(Int32&)
+memberref 0x0a00002e parent=0x01000021 "Add" method [cc=0] Int32(Int32&,Int32)
+memberref 0x0a00002f parent=0x01000021 "Decrement" method [cc=0] Int32(Int32&)
+memberref 0x0a000030 parent=0x01000021 "Exchange" method [cc=0] Int32(Int32&,Int32)
+memberref 0x0a000031 parent=0x01000021 "CompareExchange" method [cc=0] Int32(Int32&,Int32,Int32)
+memberref 0x0a000032 parent=0x01000021 "Add" method [cc=0] Int64(Int64&,Int64)
+memberref 0x0a000033 parent=0x01000022 "ToString" method [cc=0 this] String()
+memberref 0x0a000034 parent=0x01000021 "Increment" method [cc=0] Int64(Int64&)
+memberref 0x0a000035 parent=0x0100001a "Concat" method [cc=0] String(String,String,String)
+memberref 0x0a000036 parent=0x01000013 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000037 parent=0x01000014 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000038 parent=0x01000014 "Wait" method [cc=0 this] Void()
+memberref 0x0a000039 parent=0x01000014 "Release" method [cc=0 this] Int32()
+memberref 0x0a00003a parent=0x01000015 ".ctor" method [cc=0 this] Void(Boolean)
+memberref 0x0a00003b parent=0x01000015 "Wait" method [cc=0 this] Void()
+standalone 0x11000001 locals [class:0x01000011;Object;class:0x01000012<Int32>;Int64;class:0x01000013;class:0x01000014;class:0x01000015;Int32;Boolean;valuetype:0x01000016;Object;Boolean;Int64]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["threads"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+a9aa60d0ead4cd60e937ee5dc2ce49cd851bb56d"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["threads"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["threads"] named=[]
+attr 0x0c00000d parent=0x02000003 ctor=0x0a00000e fixed=[] named=[]

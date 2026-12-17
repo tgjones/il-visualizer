@@ -1,0 +1,6 @@
+{
+  "stdout": "5 6 True False\n1 9 3\n7 3\nb\nFoo System.Int32 System.Int32[] System.RuntimeType S S String True\nnre\nTrue\n",
+  "stderr": "",
+  "exitCode": 0,
+  "unhandledException": null
+}

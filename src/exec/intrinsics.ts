@@ -1,3 +1,4 @@
+import type { MethodInfo } from '../types/index.ts';
 import { K, kindOf, slotsOf } from './kinds.ts';
 import { arg, intrinsic, PUSHED, type NativeFn } from './natives.ts';
 
@@ -92,15 +93,25 @@ helpers('IsBitwiseEquatable', (_it, m) => {
   return t.isPrimitive || (t.isEnum && true) ? 1 : 0;
 });
 
-const marshal = (name: string, fn: NativeFn): void =>
-  intrinsic(`System.Runtime.InteropServices.MemoryMarshal::${name}`, fn);
-marshal('GetArrayDataReference', (it, _m, base) => {
-  const arr = arg(it, base, 0);
-  if (arr === 0) it.raise('System.NullReferenceException');
-  return it.heap.arrayData(arr);
-});
+const marshal = (name: string, fn: NativeFn, applies?: (m: MethodInfo) => boolean): void =>
+  intrinsic(`System.Runtime.InteropServices.MemoryMarshal::${name}`, fn, applies);
+marshal(
+  'GetArrayDataReference',
+  (it, _m, base) => {
+    const arr = arg(it, base, 0);
+    if (arr === 0) it.raise('System.NullReferenceException');
+    return it.heap.arrayData(arr);
+  },
+  (m) => m.typeArgs.length > 0,
+);
 
 // No hardware support is reported, so the libraries take their plain code paths. `*::` matches any type of CoreLib.
-intrinsic('*::get_IsSupported', () => 0);
+// The `IsSupported` of a vector type or of `Scalar<T>` only asks whether `T` is a number type: its IL runs.
+const instructionSet = (m: MethodInfo): boolean =>
+  !/\.(Vector\d*|Scalar)`1$/.test(m.owner.name.replace(/<.*$/s, ''));
+intrinsic('*::get_IsSupported', () => 0, instructionSet);
 intrinsic('*::get_IsHardwareAccelerated', () => 0);
 intrinsic('System.Threading.Thread::FastPollGC', () => undefined);
+// There is one thread, so a memory barrier has nothing to order.
+intrinsic('System.Threading.Interlocked::MemoryBarrier', () => undefined);
+intrinsic('System.Threading.Interlocked::ReadMemoryBarrier', () => undefined);

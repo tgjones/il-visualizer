@@ -1,0 +1,106 @@
+module "structs.dll"
+rows 00:1 01:26 02:9 04:12 06:2 0a:33 0b:2 0c:12 0e:1 0f:1 11:1 1b:3 20:1 23:3
+assembly "structs" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Collections" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "ValueType"
+typeref 0x01000011 scope=0x23000001 "System" "Enum"
+typeref 0x01000012 scope=0x23000001 "System" "Object"
+typeref 0x01000013 scope=0x23000002 "System.Collections.Generic" "Dictionary`2"
+typeref 0x01000014 scope=0x23000001 "System" "ValueTuple`2"
+typeref 0x01000015 scope=0x23000001 "System" "Boolean"
+typeref 0x01000016 scope=0x23000001 "System" "String"
+typeref 0x01000017 scope=0x23000003 "System" "Console"
+typeref 0x01000018 scope=0x23000001 "System" "Int32"
+typeref 0x01000019 scope=0x23000001 "System" "Type"
+typeref 0x0100001a scope=0x23000001 "System.Reflection" "MemberInfo"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100108 "" "K" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x6 "V" sig=Int32 offset=-1 rva=0
+  field 0x04000002 flags=0x6 "W" sig=Int32 offset=-1 rva=0
+typedef 0x02000003 flags=0x100108 "" "Pad" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000003 flags=0x6 "A" sig=Byte offset=-1 rva=0
+  field 0x04000004 flags=0x6 "B" sig=Int32 offset=-1 rva=0
+typedef 0x02000004 flags=0x100108 "" "F" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000005 flags=0x6 "D" sig=Double offset=-1 rva=0
+typedef 0x02000005 flags=0x100108 "" "R" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000006 flags=0x6 "S" sig=String offset=-1 rva=0
+  field 0x04000007 flags=0x6 "N" sig=Int32 offset=-1 rva=0
+typedef 0x02000006 flags=0x100108 "" "Nest" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000008 flags=0x6 "In" sig=valuetype:0x02000002 offset=-1 rva=0
+  field 0x04000009 flags=0x6 "T" sig=String offset=-1 rva=0
+typedef 0x02000007 flags=0x100108 "" "Empty" extends=0x01000010 outer=0x00000000 layout=0/1
+typedef 0x02000008 flags=0x100 "" "E" extends=0x01000011 outer=0x00000000 layout=-
+  field 0x0400000a flags=0x606 "value__" sig=Int32 offset=-1 rva=0
+  field 0x0400000b flags=0x8056 "A" sig=valuetype:0x02000008 offset=-1 rva=0
+  field 0x0400000c flags=0x8056 "B" sig=valuetype:0x02000008 offset=-1 rva=0
+typedef 0x02000009 flags=0x100000 "" "P" extends=0x01000012 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "Main" rva=8272 sig=[cc=0] Void() import=-
+    body code=954 stack=7 init=true locals=[class:0x01000013<valuetype:0x02000002,String>;class:0x01000013<valuetype:0x01000014<Int32,Int32>,Int32>;Object;valuetype:0x02000002;valuetype:0x02000002;Boolean;valuetype:0x02000003;valuetype:0x02000003;valuetype:0x02000004;valuetype:0x02000004;valuetype:0x02000005;valuetype:0x02000005;valuetype:0x02000007;valuetype:0x02000007;valuetype:0x02000006;valuetype:0x02000006;Int32;valuetype:0x01000014<Int32,Int32>] hash=8ffd0c9f eh=[]
+  method 0x06000002 flags=0x1886 impl=0x0 ".ctor" rva=9238 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=16336495 eh=[]
+typespec 0x1b000001 class:0x01000013<valuetype:0x02000002,String>
+typespec 0x1b000002 class:0x01000013<valuetype:0x01000014<Int32,Int32>,Int32>
+typespec 0x1b000003 valuetype:0x01000014<Int32,Int32>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x1b000001 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000f parent=0x1b000001 "set_Item" method [cc=0 this] Void(!0,!1)
+memberref 0x0a000010 parent=0x1b000001 "get_Item" method [cc=0 this] !1(!0)
+memberref 0x0a000011 parent=0x1b000001 "ContainsKey" method [cc=0 this] Boolean(!0)
+memberref 0x0a000012 parent=0x01000015 "ToString" method [cc=0 this] String()
+memberref 0x0a000013 parent=0x01000016 "Concat" method [cc=0] String(String,String,String)
+memberref 0x0a000014 parent=0x01000017 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000015 parent=0x01000012 "GetHashCode" method [cc=0 this] Int32()
+memberref 0x0a000016 parent=0x01000017 "WriteLine" method [cc=0] Void(Boolean)
+memberref 0x0a000017 parent=0x01000012 "Equals" method [cc=0 this] Boolean(Object)
+memberref 0x0a000018 parent=0x01000012 "GetType" method [cc=0 this] class:0x01000019()
+memberref 0x0a000019 parent=0x0100001a "get_Name" method [cc=0 this] String()
+memberref 0x0a00001a parent=0x01000016 "Concat" method [cc=0] String(String[])
+memberref 0x0a00001b parent=0x01000018 "ToString" method [cc=0 this] String()
+memberref 0x0a00001c parent=0x1b000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00001d parent=0x1b000003 ".ctor" method [cc=0 this] Void(!0,!1)
+memberref 0x0a00001e parent=0x1b000002 "set_Item" method [cc=0 this] Void(!0,!1)
+memberref 0x0a00001f parent=0x1b000002 "get_Item" method [cc=0 this] !1(!0)
+memberref 0x0a000020 parent=0x01000017 "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a000021 parent=0x01000012 ".ctor" method [cc=0 this] Void()
+standalone 0x11000001 locals [class:0x01000013<valuetype:0x02000002,String>;class:0x01000013<valuetype:0x01000014<Int32,Int32>,Int32>;Object;valuetype:0x02000002;valuetype:0x02000002;Boolean;valuetype:0x02000003;valuetype:0x02000003;valuetype:0x02000004;valuetype:0x02000004;valuetype:0x02000005;valuetype:0x02000005;valuetype:0x02000007;valuetype:0x02000007;valuetype:0x02000006;valuetype:0x02000006;Int32;valuetype:0x01000014<Int32,Int32>]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["structs"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+a9aa60d0ead4cd60e937ee5dc2ce49cd851bb56d"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["structs"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["structs"] named=[]

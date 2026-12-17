@@ -1,0 +1,6 @@
+{
+  "stdout": "square 9 abab 6 4\n6 12z 12q b 3\n2 a 3 [a, 1],[b, 2] 3 1,2 1,2,3\nhi\nant,bee,cat\nA,b,c\n121932631112635269 52 1267650600228229401496703205376 3 -1\n<-5; 10>\n3.7416575\nTrue\nTrue\n-1\n2\n10 2 2 True\nThe|quick|brown|fox True True quick 17 1 xof nworb kciuq ehT\nThe quick brown fox True a+b x..|b ß 2 6 hi\n12 2\n12\naction\n2 4,16 1 6 3,2 3 True True b2\n00,03,06,09 xxx 1 a,bb,ccc 7.5\n42 Int32 True True 3.5 1,234.5\nOverflowException\nThe input string 'zz' was not in a correct format.\nThe given key '5' was not present in the dictionary.\nnre\nIndex was outside the bounds of the array.\nFormatException: The input string '12x' was not in a correct format.\nFormatException\n1 null\nc1.5True\n    1|2    |003\nTrue\nTrue\n",
+  "stderr": "to stderr\n",
+  "exitCode": 0,
+  "unhandledException": null
+}

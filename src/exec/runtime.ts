@@ -1,19 +1,8 @@
 import type { Interpreter } from './interp.ts';
-import { arg, native, override } from './natives.ts';
+import { arg, native, override, pinvoke } from './natives.ts';
 import { readStringResources } from './resources.ts';
 
 // Methods of the real runtime that have IL which reads the internals of the runtime (the MethodTable, the GC).
-
-override(
-  'System.GC::SuppressFinalize',
-  'The real code reads the MethodTable of the object. There are no finalizers.',
-  () => undefined,
-);
-override(
-  'System.GC::ReRegisterForFinalize',
-  'The real code reads the MethodTable of the object. There are no finalizers.',
-  () => undefined,
-);
 
 const strings = new WeakMap<object, Map<string, string>>();
 
@@ -41,61 +30,27 @@ override(
   (m) => m.signature.params.length === 1,
 );
 
-// The names of a type. The real code builds them through `RuntimeTypeCache`, which asks the runtime for the module, the
-// metadata token and the name builder. The text is made from the loaded type: a generic type is written with its
-// arguments by their full names but without their assemblies (`List`1[System.Int32]`).
-const typeName = (it: Interpreter, base: number): string =>
-  it
-    .typeOfObject(arg(it, base, 0))
-    .name.replace(/</g, '[')
-    .replace(/>/g, ']');
-const nameReason = 'The real code asks the runtime for the module, the token and the name of the type.';
-override('System.RuntimeType::get_FullName', nameReason, (it, _m, base) =>
-  it.heap.newString(typeName(it, base)),
-);
-override('System.RuntimeType::ToString', nameReason, (it, _m, base) => it.heap.newString(typeName(it, base)));
-/** `System.Collections.Generic.List`1[System.Int32][]` is split into its namespace, its name and what follows it. */
-const splitName = (full: string): { ns: string; name: string; rest: string } => {
-  const generic = /\[[A-Za-z]/.exec(full)?.index ?? -1;
-  const end = generic >= 0 ? generic : full.search(/(\[,*\]|\*|&)*$/);
-  const head = full.slice(0, end);
-  const cut = head.lastIndexOf('+') >= 0 ? head.lastIndexOf('+') : head.lastIndexOf('.');
-  const outer = head.indexOf('+') >= 0 ? head.slice(0, head.indexOf('+')) : head;
-  const dot = outer.lastIndexOf('.');
-  return { ns: dot < 0 ? '' : outer.slice(0, dot), name: head.slice(cut + 1), rest: full.slice(end) };
-};
-override('System.RuntimeType::get_Name', nameReason, (it, _m, base) => {
-  const n = splitName(typeName(it, base));
-  return it.heap.newString(n.name + n.rest);
-});
-override('System.RuntimeType::get_Namespace', nameReason, (it, _m, base) => {
-  const n = splitName(typeName(it, base)).ns;
-  return n ? it.heap.newString(n) : 0;
-});
-
 const rvaData = new WeakMap<object, Map<number, number>>();
 
-// `ReadOnlySpan<T>` over the data of a static field (`new int[] {1, 2}` as a span, and `u8` strings).
-override(
-  'System.Runtime.CompilerServices.RuntimeHelpers::GetSpanDataFrom',
-  'The real code reads the field and the MethodTable of the runtime to find the data.',
-  (it, _m, base) => {
-    const f = it.fieldOfHandle(arg(it, base, 0));
-    const elem = it.typeOfObject(arg(it, base, 1));
-    let cache = rvaData.get(it.heap);
-    if (!cache) rvaData.set(it.heap, (cache = new Map()));
-    let at = cache.get(f.id);
-    if (at === undefined) {
-      const image = f.owner.asm!.image;
-      const from = image.rvaToOffset(f.rva);
-      at = it.heap.allocPermanent(f.shape.size);
-      it.mem.u8.set(image.bytes.subarray(from, from + f.shape.size), at);
-      cache.set(f.id, at);
-    }
-    it.mem.writeI32(arg(it, base, 2), Math.floor(f.shape.size / elem.size));
-    return at;
-  },
-);
+// The QCall under `RuntimeFieldHandle.GetRVAFieldInfo(RuntimeFieldHandleInternal, out void* address, out uint size)`: the data of a
+// static field that the image initialises (`new int[] {1, 2}`, `u8` strings), copied once into permanent memory.
+pinvoke('RuntimeFieldHandle_GetRVAFieldInfo', (it, _m, base) => {
+  const f = it.fieldOfHandle(arg(it, base, 0));
+  if (f.rva === 0) return 0;
+  let cache = rvaData.get(it.heap);
+  if (!cache) rvaData.set(it.heap, (cache = new Map()));
+  let at = cache.get(f.id);
+  if (at === undefined) {
+    const image = f.owner.asm!.image;
+    const from = image.rvaToOffset(f.rva);
+    at = it.heap.allocPermanent(f.shape.size);
+    it.mem.u8.set(image.bytes.subarray(from, from + f.shape.size), at);
+    cache.set(f.id, at);
+  }
+  it.writeNat(arg(it, base, 1), at);
+  it.mem.writeU32(arg(it, base, 2), f.shape.size);
+  return 1;
+});
 
 native('System.String::FastAllocateString', (it, _m, base) => it.heap.allocString(it.readNat(base + 8)));
 
@@ -119,8 +74,9 @@ native('System.Runtime.CompilerServices.RuntimeHelpers::TryGetHashCode', (it, _m
   const header = it.mem.readU32(o - 8);
   return (header & HASH_FLAG) !== 0 ? header & HASH_MASK : 0;
 });
+// The argument is an `ObjectHandleOnStack`: the address of a slot that holds the object.
 native('System.Runtime.CompilerServices.RuntimeHelpers::GetHashCodeSlow', (it, _m, base) => {
-  const o = arg(it, base, 0);
+  const o = it.mem.readRef(arg(it, base, 0));
   const header = it.mem.readU32(o - 8);
   if ((header & HASH_FLAG) !== 0) return header & HASH_MASK;
   let st = hashState.get(it.heap);
@@ -140,24 +96,29 @@ native('System.Runtime.CompilerServices.RuntimeHelpers::GetHashCodeSlow', (it, _
 });
 native('System.Runtime.CompilerServices.RuntimeHelpers::TryEnsureSufficientExecutionStack', () => 1);
 
-native('System.Object::MemberwiseClone', (it, _m, base) => {
-  const o = arg(it, base, 0);
+// `Object.GetType` reads the type pointer of the object and asks for its `RuntimeType`, which a table of the real runtime
+// would hold: the slow path is a QCall, `GetRuntimeTypeFromHandleSlow(IntPtr, ObjectHandleOnStack)`.
+native('System.RuntimeTypeHandle::GetRuntimeTypeFromHandleSlow', (it, _m, base) => {
+  it.heap.writeRef(arg(it, base, 1), it.typeObject(it.heap.typeTable.type(it.readNat(base))));
+});
+
+// `MemberwiseClone` allocates the clone through a QCall and then copies the bytes of the original.
+native('System.Runtime.CompilerServices.RuntimeHelpers::AllocateUninitializedClone', (it, _m, base) => {
+  const slot = arg(it, base, 0);
+  const o = it.mem.readRef(slot);
   const t = it.heap.typeOf(o);
-  if (t.kind === 'szarray' || t.kind === 'array') {
-    const n = it.heap.arrayLength(o);
-    const copy =
-      t.kind === 'szarray'
-        ? it.heap.allocArray(t, n)
-        : it.heap.allocMdArray(
+  const copy =
+    t.kind === 'szarray'
+      ? it.heap.allocArray(t, it.heap.arrayLength(o))
+      : t.kind === 'array'
+        ? it.heap.allocMdArray(
             t,
             Array.from({ length: t.rank }, (_, i) => it.mem.readU32(o + 16 + 4 * i)),
-          );
-    it.heap.copyElements(it.heap.arrayData(copy), it.heap.arrayData(o), n, t.element!);
-    return copy;
-  }
-  const copy = it.heap.allocObject(t);
-  it.heap.copyObjectFields(copy, o, t);
-  return copy;
+          )
+        : t.kind === 'struct'
+          ? it.heap.allocBox(t)
+          : it.heap.allocObject(t);
+  it.heap.writeRef(slot, copy);
 });
 
 // ---- Handles ----------------------------------------------------------------------------------------------------
@@ -233,8 +194,10 @@ native('System.RuntimeTypeHandle::GetGCHandle', (it) => allocBlock(it, 0));
 native('System.RuntimeTypeHandle::FreeGCHandle', (it, _m, base) => freeBlock(it, arg(it, base, 2)));
 
 // Allocation of an object from a type pointer (delegates and `Activator` use these).
-const allocFromPointer = (it: Interpreter, base: number): number =>
-  it.heap.allocObject(it.heap.typeTable.type(it.readNat(base)));
+const allocFromPointer = (it: Interpreter, base: number): number => {
+  const t = it.heap.typeTable.type(it.readNat(base));
+  return t.kind === 'struct' ? it.heap.allocBox(t) : it.heap.allocObject(t);
+};
 native('System.RuntimeTypeHandle::InternalAllocNoChecks_FastPath', (it, _m, base) =>
   allocFromPointer(it, base),
 );
@@ -251,3 +214,9 @@ native('System.Delegate::GetInvokeMethod', (it, _m, base) => {
 native('System.Delegate::GetMethodDesc', (it, _m, base) =>
   it.readNat(it.mem.readRef(arg(it, base, 0)) + it.delegateField('_methodPtr')),
 );
+
+// ---- The garbage collector --------------------------------------------------------------------------------------
+// Nothing is collected yet (the test collector comes with M7), so a collection does nothing, and the counts are 0.
+pinvoke('GCInterface_Collect', () => undefined);
+pinvoke('GCInterface_GetTotalMemory', (it) => BigInt(it.heap.bytesAllocated));
+native('System.GC::_CollectionCount', () => 0);

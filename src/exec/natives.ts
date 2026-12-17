@@ -24,6 +24,8 @@ export interface NativeEntry {
   override?: string;
   /** A method that the JIT replaces, such as `Unsafe.Add`: its IL only throws, or is meant to be folded away. */
   intrinsic?: boolean;
+  /** The feature that this method would start but the interpreter does not have: calling it ends the run. */
+  stop?: string;
   /** For a name with overloads: which of them this entry is for. The others run their IL. */
   applies?: (m: MethodInfo) => boolean;
 }
@@ -44,26 +46,6 @@ export const intrinsic = (key: string, fn: NativeFn, applies?: (m: MethodInfo) =
   void NATIVES.set(key, { fn, intrinsic: true, applies });
 
 export const arg = (it: Interpreter, base: number, i: number): number => it.mem.readRef(base + 8 * i);
-
-override('System.Object::GetType', 'The real code reads the MethodTable of the object.', (it, _m, base) => {
-  const o = arg(it, base, 0);
-  if (o === 0) it.raise('System.NullReferenceException');
-  return it.typeObject(it.heap.typeOf(o));
-});
-
-override(
-  'System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray',
-  'The real code reads the field info and the MethodTable of the runtime.',
-  (it, _m, base) => {
-    const arr = arg(it, base, 0);
-    if (arr === 0) it.raise('System.ArgumentNullException');
-    const f = it.fieldOfHandle(arg(it, base, 1));
-    const image = f.owner.asm!.image;
-    const from = image.rvaToOffset(f.rva);
-    const bytes = Math.min(f.shape.size, it.heap.arrayLength(arr) * it.heap.typeOf(arr).element!.size);
-    it.mem.u8.set(image.bytes.subarray(from, from + bytes), it.heap.arrayData(arr));
-  },
-);
 
 /** `Interlocked.CompareExchange` and `Exchange` on a location of any of the supported kinds. */
 const interlocked =
@@ -102,3 +84,26 @@ const interlocked =
 // The generic overloads test typeof(T).IsValueType, which the JIT folds. There is one thread.
 intrinsic('System.Threading.Interlocked::CompareExchange', interlocked(false));
 intrinsic('System.Threading.Interlocked::Exchange', interlocked(true));
+// `ExchangeAdd(ref int, int)` and `(ref long, long)`: the old value comes back, and `Add` and `Increment` use it.
+intrinsic('System.Threading.Interlocked::ExchangeAdd', (it, m, base) => {
+  const loc = arg(it, base, 0);
+  if (loc < 0x10000) it.raise('System.NullReferenceException');
+  if (kindOf(m.signature.params[0].element!) === K.I8) {
+    const old = it.dv.getBigInt64(loc, true);
+    it.dv.setBigInt64(loc, old + it.dv.getBigInt64(base + 8, true), true);
+    return old;
+  }
+  const old = it.dv.getInt32(loc, true);
+  it.dv.setInt32(loc, old + it.dv.getInt32(base + 8, true), true);
+  return old;
+});
+
+/** A method that starts a feature the interpreter does not have (threads, `async`, reflection): calling it stops the run. */
+export const stop = (keys: string[], feature: string, applies?: (m: MethodInfo) => boolean): void => {
+  for (const key of keys)
+    NATIVES.set(key, {
+      fn: (it, m) => it.stop(feature, m),
+      stop: feature,
+      applies,
+    });
+};

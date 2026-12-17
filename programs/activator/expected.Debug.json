@@ -1,0 +1,6 @@
+{
+  "stdout": "5 0 7 0 0\n5 0 S WithCtor System.Collections.Generic.List`1[System.String] 5 True\nMissingMethodException: Cannot dynamically create an instance of type 'NoCtor'. Reason: No parameterless constructor defined.\nMissingMethodException: Cannot dynamically create an instance of type 'Abs'. Reason: Cannot create an abstract class.\nMissingMethodException: Cannot dynamically create an instance of type 'I'. Reason: Cannot create an instance of an interface.\nMissingMethodException: No parameterless constructor defined for type 'Priv'.\nMissingMethodException: Cannot dynamically create an instance of type 'NoCtor'. Reason: No parameterless constructor defined.\n",
+  "stderr": "",
+  "exitCode": 0,
+  "unhandledException": null
+}

@@ -113,7 +113,7 @@ export class TypeTable {
     else if (t.typeArgs.length > 0) flags |= FLAG_GENERIC_INST;
     mem.writeU32(a + this.field('Flags'), flags >>> 0);
     mem.writeU32(a + this.field('BaseSize'), baseSize);
-    const parent = t.base && t.kind === 'class' ? this.pointer(t.base) : 0;
+    const parent = t.base && (t.kind === 'class' || t.kind === 'struct') ? this.pointer(t.base) : 0;
     mem.writeRefRaw(a + this.field('ParentMethodTable'), parent);
     mem.writeRefRaw(a + this.field('AuxiliaryData'), a + AUX);
     if (isArray) mem.writeRefRaw(a + this.field('ElementType'), this.pointer(t.element!));

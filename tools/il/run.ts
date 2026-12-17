@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
 import { Assembly, AssemblyContext } from '../../src/pe/index.ts';
 import { TypeSystem } from '../../src/types/index.ts';
-import { Interpreter, type Host } from '../../src/exec/index.ts';
+import { Interpreter, systemClock, type Host } from '../../src/exec/index.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [dll, ...args] = process.argv.slice(2);
@@ -25,6 +25,7 @@ const stdin = (): Uint8Array => {
 };
 let input: Uint8Array | undefined;
 const host: Host = {
+  clock: systemClock,
   write: (fd, bytes) => void (fd === 2 ? process.stderr : process.stdout).write(bytes),
   read: (max) => {
     input ??= stdin();

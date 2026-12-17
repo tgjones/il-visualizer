@@ -1,3 +1,6 @@
+import type { Interpreter } from './interp.ts';
+import { enumConstants } from './enums.ts';
+import { ExecError } from './errors.ts';
 import { arg, native, pinvoke } from './natives.ts';
 
 // The operating system layer under the libraries: the `SystemNative_*` calls and the few `kernel32` ones that the
@@ -88,3 +91,108 @@ pinvoke('SystemNative_Read', (it, _m, base) => {
   it.mem.u8.set(bytes, buf);
   return bytes.length;
 });
+
+// The clock comes from the host. `GetSystemTimeAsTicks` counts 100 ns ticks from 0001-01-01; the timestamp counts
+// nanoseconds from any start.
+const UNIX_EPOCH_TICKS = 621_355_968_000_000_000n;
+pinvoke('SystemNative_GetSystemTimeAsTicks', (it) => it.host.clock() / 100n + UNIX_EPOCH_TICKS);
+pinvoke('SystemNative_GetTimestampResolution', () => 1_000_000_000n);
+pinvoke('SystemNative_GetTimestamp', (it) => it.host.clock());
+pinvoke('SystemNative_GetLowResolutionTimestamp', (it) => it.host.clock() / 1_000_000n);
+
+// There is one thread, so there is one processor.
+native('System.Environment::GetProcessorCount', () => 1);
+
+// There are no files: every lookup of a path says that it does not exist. The local time zone then falls back to UTC.
+const noFile: Parameters<typeof pinvoke>[1] = (it) => {
+  it.errno = 2; // ENOENT
+  return -1;
+};
+pinvoke('SystemNative_Stat', noFile);
+pinvoke('SystemNative_LStat', noFile);
+pinvoke('SystemNative_Open', noFile);
+
+pinvoke('SystemNative_SchedGetCpu', () => 0);
+
+pinvoke('SystemNative_GetHostName', (it, _m, base) => {
+  const name = new TextEncoder().encode('localhost');
+  const buf = it.readNat(base);
+  if (it.dv.getInt32(base + 8, true) <= name.length) return -1;
+  it.mem.u8.set(name, buf);
+  it.mem.writeU8(buf + name.length, 0);
+  return 0;
+});
+
+// Error numbers: the operating system has its own, and the libraries use the portable ones of `Interop.Error`, whose
+// names are the same. Only the errors that the interpreter itself reports are known here.
+const ERRNO: Record<number, string> = {
+  2: 'ENOENT',
+  9: 'EBADF',
+  13: 'EACCES',
+  17: 'EEXIST',
+  22: 'EINVAL',
+  32: 'EPIPE',
+};
+const pal = (it: Interpreter): Map<string, number> => {
+  const { names, values } = enumConstants(it.ts.loadByName('Interop+Error', [it.ts.corelib]));
+  return new Map(names.map((n, i) => [n, Number(values[i])]));
+};
+pinvoke('SystemNative_ConvertErrorPlatformToPal', (it, _m, base) => {
+  const name = ERRNO[it.dv.getInt32(base, true)];
+  // An error without a portable name is `ENONSTANDARD`.
+  return pal(it).get(name ?? 'ENONSTANDARD') ?? 0x1ffff;
+});
+pinvoke('SystemNative_ConvertErrorPalToPlatform', (it, _m, base) => {
+  const code = it.dv.getInt32(base, true);
+  for (const [errno, name] of Object.entries(ERRNO)) if (pal(it).get(name) === code) return Number(errno);
+  return -1;
+});
+
+// The one thread. The runtime makes its `Thread` object at start-up, with managed thread id 1 and normal priority;
+// here it is made when the program first asks for it.
+const mainThread = new WeakMap<object, number>();
+native('System.Threading.Thread::GetCurrentThread', (it, _m, base) => {
+  let t = mainThread.get(it.heap);
+  if (t === undefined) {
+    const type = it.ts.core('System.Threading', 'Thread');
+    t = it.heap.allocObject(type);
+    const set = (name: string, v: number): void =>
+      it.dv.setInt32(t! + type.instanceFields.find((f) => f.name === name)!.offset, v, true);
+    set('_managedThreadId', 1);
+    set('_priority', 2);
+    // The pointer to the native thread: any value but 0.
+    it.writeNat(t + type.instanceFields.find((f) => f.name === '_DONT_USE_InternalThread')!.offset, 1);
+    mainThread.set(it.heap, t);
+  }
+  it.heap.writeRef(arg(it, base, 0), t);
+});
+
+// `LowLevelMonitor` is the lock and condition variable under `Thread.Sleep`, `Monitor.Wait` and the wait handles.
+// There is one thread, so nothing is ever contended, a signal wakes nobody, and a wait with a time ends at once with a
+// timeout. A wait without a time would never end.
+pinvoke('SystemNative_LowLevelMonitor_Create', (it) => it.heap.allocPermanent(8));
+pinvoke('SystemNative_LowLevelMonitor_Destroy', () => undefined);
+pinvoke('SystemNative_LowLevelMonitor_Acquire', () => undefined);
+pinvoke('SystemNative_LowLevelMonitor_Release', () => undefined);
+pinvoke('SystemNative_LowLevelMonitor_Signal_Release', () => undefined);
+pinvoke('SystemNative_LowLevelMonitor_TimedWait', () => 0);
+pinvoke('SystemNative_LowLevelMonitor_Wait', () => {
+  throw new ExecError(
+    'unsupported',
+    'The program waits for a signal that no other thread can send (a deadlock).',
+  );
+});
+// The state of a thread that waits (for `ThreadState`) needs no record: nothing else looks at it.
+native('System.Threading.Thread::SetWaitSleepJoinState', () => undefined);
+native('System.Threading.Thread::ClearWaitSleepJoinState', () => undefined);
+native('System.Threading.Thread::GetIsBackground', () => 0);
+native('System.Threading.Thread::SetIsBackground', () => undefined);
+native('System.Threading.Thread::GetThreadState', () => 0); // ThreadState.Running
+native('System.Threading.Thread::GetPriorityNative', () => 2); // ThreadPriority.Normal
+native('System.Threading.Thread::SetPriorityNative', () => undefined);
+native('System.Threading.Thread::GetIsThreadPoolThread', () => 0);
+native('System.Threading.Thread::SetThreadName', () => undefined);
+pinvoke('ThreadNative_InformThreadNameChange', () => undefined);
+native('System.Threading.Thread::YieldInternal', () => 0);
+native('System.Threading.Thread::SpinWaitInternal', () => undefined);
+native('System.Diagnostics.Debugger::IsManagedDebuggerAttached', () => 0);

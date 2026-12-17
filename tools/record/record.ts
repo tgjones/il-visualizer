@@ -20,6 +20,8 @@ for (const name of names) {
     const dir = join(programs, name);
     const tmp = join(root, 'tools', 'record', '.build', name, config);
     rmSync(tmp, { recursive: true, force: true });
+    // Folders left in the program by an earlier build make the next one compile its generated files twice.
+    for (const d of ['bin', 'obj']) rmSync(join(dir, d), { recursive: true, force: true });
     const b = spawnSync(
       'dotnet',
       [

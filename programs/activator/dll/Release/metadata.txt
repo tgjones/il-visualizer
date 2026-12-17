@@ -1,0 +1,115 @@
+module "activator.dll"
+rows 00:1 01:27 02:9 04:3 06:8 08:1 0a:29 0c:12 0e:1 11:1 1b:2 20:1 23:3 2a:1 2b:8
+assembly "activator" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Collections" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System" "ValueType"
+typeref 0x01000012 scope=0x23000001 "System" "Type"
+typeref 0x01000013 scope=0x23000001 "System" "Exception"
+typeref 0x01000014 scope=0x23000001 "System" "Activator"
+typeref 0x01000015 scope=0x23000001 "System" "String"
+typeref 0x01000016 scope=0x23000001 "System" "Int32"
+typeref 0x01000017 scope=0x23000002 "System.Collections.Generic" "List`1"
+typeref 0x01000018 scope=0x23000003 "System" "Console"
+typeref 0x01000019 scope=0x23000001 "System" "RuntimeTypeHandle"
+typeref 0x0100001a scope=0x23000001 "System" "Boolean"
+typeref 0x0100001b scope=0x23000001 "System.Reflection" "MemberInfo"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100000 "" "Foo" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x6 "X" sig=Int32 offset=-1 rva=0
+  method 0x06000001 flags=0x1886 impl=0x0 ".ctor" rva=8272 sig=[cc=0 this] Void() import=-
+    body code=14 stack=8 init=false locals=[] hash=68c9e3f7 eh=[]
+typedef 0x02000003 flags=0x100000 "" "Priv" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000002 flags=0x1881 impl=0x0 ".ctor" rva=8287 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=486d57f0 eh=[]
+typedef 0x02000004 flags=0x100000 "" "NoCtor" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000003 flags=0x1886 impl=0x0 ".ctor" rva=8295 sig=[cc=0 this] Void(Int32) import=-
+    param 0x08000001 seq=1 flags=0x0 "a"
+    body code=7 stack=8 init=false locals=[] hash=486d57f0 eh=[]
+typedef 0x02000005 flags=0x100108 "" "S" extends=0x01000011 outer=0x00000000 layout=-
+  field 0x04000002 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+typedef 0x02000006 flags=0x100108 "" "WithCtor" extends=0x01000011 outer=0x00000000 layout=-
+  field 0x04000003 flags=0x6 "A" sig=Int32 offset=-1 rva=0
+  method 0x06000004 flags=0x1886 impl=0x0 ".ctor" rva=8303 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=bafeb7e2 eh=[]
+typedef 0x02000007 flags=0x100080 "" "Abs" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000005 flags=0x1884 impl=0x0 ".ctor" rva=8312 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=486d57f0 eh=[]
+typedef 0x02000008 flags=0x1000a0 "" "I" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000009 flags=0x100000 "" "P" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000006 flags=0x91 impl=0x0 "Make" rva=8320 sig=[cc=0 generic=1] !!0() import=-
+    gparam 0 flags=0x10 "T" constraints=[]
+    body code=6 stack=8 init=false locals=[] hash=4ac2d452 eh=[]
+  method 0x06000007 flags=0x91 impl=0x0 "Main" rva=8328 sig=[cc=0] Void() import=-
+    body code=609 stack=5 init=true locals=[valuetype:0x02000005;valuetype:0x02000006;Int32;Boolean;class:0x01000012[];class:0x01000012;class:0x01000013;class:0x01000013] hash=af246c5c eh=[catch(try=481+14 handler=495+38 type=0x01000013) catch(try=545+25 handler=570+38 type=0x01000013)]
+  method 0x06000008 flags=0x1886 impl=0x0 ".ctor" rva=8980 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=486d57f0 eh=[]
+typespec 0x1b000001 class:0x01000017<Int32>
+typespec 0x1b000002 class:0x01000017<String>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000f parent=0x01000014 "CreateInstance" method [cc=0 generic=1] !!0()
+memberref 0x0a000010 parent=0x01000016 "ToString" method [cc=0 this] String()
+memberref 0x0a000011 parent=0x1b000001 "get_Count" method [cc=0 this] Int32()
+memberref 0x0a000012 parent=0x01000015 "Concat" method [cc=0] String(String[])
+memberref 0x0a000013 parent=0x01000018 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000014 parent=0x01000012 "GetTypeFromHandle" method [cc=0] class:0x01000012(valuetype:0x01000019)
+memberref 0x0a000015 parent=0x01000014 "CreateInstance" method [cc=0] Object(class:0x01000012)
+memberref 0x0a000016 parent=0x01000010 "ToString" method [cc=0 this] String()
+memberref 0x0a000017 parent=0x0100001a "ToString" method [cc=0 this] String()
+memberref 0x0a000018 parent=0x01000018 "WriteLine" method [cc=0] Void(Object)
+memberref 0x0a000019 parent=0x01000013 "GetType" method [cc=0 this] class:0x01000012()
+memberref 0x0a00001a parent=0x0100001b "get_Name" method [cc=0 this] String()
+memberref 0x0a00001b parent=0x01000013 "get_Message" method [cc=0 this] String()
+memberref 0x0a00001c parent=0x01000015 "Concat" method [cc=0] String(String,String,String)
+memberref 0x0a00001d parent=0x01000014 "CreateInstance" method [cc=0] Object(class:0x01000012,Boolean)
+methodspec 0x2b000001 method=0x0a00000f args=[!!0]
+methodspec 0x2b000002 method=0x06000006 args=[class:0x02000002]
+methodspec 0x2b000003 method=0x06000006 args=[valuetype:0x02000005]
+methodspec 0x2b000004 method=0x06000006 args=[valuetype:0x02000006]
+methodspec 0x2b000005 method=0x06000006 args=[class:0x01000017<Int32>]
+methodspec 0x2b000006 method=0x06000006 args=[Int32]
+methodspec 0x2b000007 method=0x0a00000f args=[valuetype:0x02000005]
+methodspec 0x2b000008 method=0x0a00000f args=[class:0x02000002]
+standalone 0x11000001 locals [valuetype:0x02000005;valuetype:0x02000006;Int32;Boolean;class:0x01000012[];class:0x01000012;class:0x01000013;class:0x01000013]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[2] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["activator"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Release"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+a9aa60d0ead4cd60e937ee5dc2ce49cd851bb56d"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["activator"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["activator"] named=[]

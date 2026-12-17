@@ -1,0 +1,249 @@
+module "numbers.dll"
+rows 00:1 01:54 02:6 04:11 06:4 08:4 0a:123 0b:7 0c:15 0e:1 0f:1 11:1 1b:1 1d:2 20:1 23:3 29:1 2a:4 2b:16
+assembly "numbers" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Runtime.Numerics" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Enum"
+typeref 0x01000011 scope=0x23000001 "System" "FlagsAttribute"
+typeref 0x01000012 scope=0x23000001 "System" "Object"
+typeref 0x01000013 scope=0x23000001 "System.Text" "StringBuilder"
+typeref 0x01000014 scope=0x23000001 "System.Runtime.CompilerServices" "InlineArray7`1"
+typeref 0x01000015 scope=0x23000001 "System.Runtime.CompilerServices" "DefaultInterpolatedStringHandler"
+typeref 0x01000016 scope=0x23000001 "System" "DateTime"
+typeref 0x01000017 scope=0x23000001 "System" "Decimal"
+typeref 0x01000018 scope=0x23000002 "System.Numerics" "BigInteger"
+typeref 0x01000019 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x0100001a scope=0x23000001 "System" "ReadOnlySpan`1"
+typeref 0x0100001b scope=0x23000001 "System.Runtime.CompilerServices" "IsReadOnlyAttribute"
+typeref 0x0100001c scope=0x23000001 "System" "ValueType"
+typeref 0x0100001d scope=0x23000003 "System" "Console"
+typeref 0x0100001e scope=0x23000001 "System" "Int32"
+typeref 0x0100001f scope=0x23000001 "System" "Double"
+typeref 0x01000020 scope=0x23000001 "System" "Math"
+typeref 0x01000021 scope=0x23000001 "System" "Int64"
+typeref 0x01000022 scope=0x23000001 "System" "Single"
+typeref 0x01000023 scope=0x23000001 "System.Globalization" "NumberStyles"
+typeref 0x01000024 scope=0x23000001 "System" "Boolean"
+typeref 0x01000025 scope=0x23000001 "System" "String"
+typeref 0x01000026 scope=0x23000001 "System" "UInt32"
+typeref 0x01000027 scope=0x23000001 "System" "Byte"
+typeref 0x01000028 scope=0x23000001 "System" "Convert"
+typeref 0x01000029 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeHelpers"
+typeref 0x0100002a scope=0x23000001 "System" "Array"
+typeref 0x0100002b scope=0x23000001 "System" "RuntimeFieldHandle"
+typeref 0x0100002c scope=0x23000001 "System.Collections.Generic" "IEnumerable`1"
+typeref 0x0100002d scope=0x23000001 "System" "Char"
+typeref 0x0100002e scope=0x23000001 "System" "Type"
+typeref 0x0100002f scope=0x23000001 "System" "RuntimeTypeHandle"
+typeref 0x01000030 scope=0x23000001 "System" "StringSplitOptions"
+typeref 0x01000031 scope=0x23000001 "System" "StringComparison"
+typeref 0x01000032 scope=0x23000001 "System.Globalization" "CultureInfo"
+typeref 0x01000033 scope=0x23000001 "System" "IFormatProvider"
+typeref 0x01000034 scope=0x23000001 "System" "Int128"
+typeref 0x01000035 scope=0x23000001 "System.Runtime.CompilerServices" "Unsafe"
+typeref 0x01000036 scope=0x23000001 "System.Runtime.InteropServices" "MemoryMarshal"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100 "" "Color" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000001 flags=0x606 "value__" sig=Int32 offset=-1 rva=0
+  field 0x04000002 flags=0x8056 "Red" sig=valuetype:0x02000002 offset=-1 rva=0
+  field 0x04000003 flags=0x8056 "Green" sig=valuetype:0x02000002 offset=-1 rva=0
+  field 0x04000004 flags=0x8056 "Blue" sig=valuetype:0x02000002 offset=-1 rva=0
+typedef 0x02000003 flags=0x100 "" "Perm" extends=0x01000010 outer=0x00000000 layout=-
+  field 0x04000005 flags=0x606 "value__" sig=Int32 offset=-1 rva=0
+  field 0x04000006 flags=0x8056 "None" sig=valuetype:0x02000003 offset=-1 rva=0
+  field 0x04000007 flags=0x8056 "Read" sig=valuetype:0x02000003 offset=-1 rva=0
+  field 0x04000008 flags=0x8056 "Write" sig=valuetype:0x02000003 offset=-1 rva=0
+  field 0x04000009 flags=0x8056 "Exec" sig=valuetype:0x02000003 offset=-1 rva=0
+typedef 0x02000004 flags=0x100000 "" "P" extends=0x01000012 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "Main" rva=8272 sig=[cc=0] Void() import=-
+    body code=3048 stack=9 init=true locals=[Int32;Int32;Double;String;Int32;Double;class:0x01000013;valuetype:0x01000014<Object>;Int32;Double;Boolean;valuetype:0x01000015;valuetype:0x01000015;Int32;Boolean;valuetype:0x01000015;Char;valuetype:0x01000016;valuetype:0x01000017;valuetype:0x01000018] hash=aee1cc7c eh=[]
+  method 0x06000002 flags=0x1886 impl=0x0 ".ctor" rva=11332 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=2a509cd4 eh=[]
+typedef 0x02000005 flags=0x100 "" "<PrivateImplementationDetails>" extends=0x01000012 outer=0x00000000 layout=-
+  field 0x0400000a flags=0x133 "4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D" sig=valuetype:0x02000006 offset=-1 rva=17344
+  field 0x0400000b flags=0x133 "BACDEF9C76B37EB70CAAF81EA41ECDDD56D625B72E453DE5EABBD59745279847" sig=Int32 offset=-1 rva=17360
+  method 0x06000003 flags=0x93 impl=0x0 "InlineArrayAsReadOnlySpan" rva=11341 sig=[cc=0 generic=2] valuetype:0x0100001a<!!1>(!!0&,Int32) import=-
+    gparam 0 flags=0x0 "TBuffer" constraints=[]
+    gparam 1 flags=0x0 "TElement" constraints=[]
+    param 0x08000001 seq=1 flags=0x1 "buffer"
+    param 0x08000002 seq=2 flags=0x0 "length"
+    body code=21 stack=8 init=false locals=[] hash=19179164 eh=[]
+  method 0x06000004 flags=0x93 impl=0x0 "InlineArrayElementRef" rva=11363 sig=[cc=0 generic=2] !!1&(!!0&,Int32) import=-
+    gparam 0 flags=0x0 "TBuffer" constraints=[]
+    gparam 1 flags=0x0 "TElement" constraints=[]
+    param 0x08000003 seq=1 flags=0x0 "buffer"
+    param 0x08000004 seq=2 flags=0x0 "index"
+    body code=16 stack=8 init=false locals=[] hash=129bc57e eh=[]
+typedef 0x02000006 flags=0x115 "" "__StaticArrayInitTypeSize=12" extends=0x0100001c outer=0x02000005 layout=1/12
+typespec 0x1b000001 valuetype:0x01000014<Object>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000011 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000f parent=0x01000019 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000010 parent=0x0100001b ".ctor" method [cc=0 this] Void()
+memberref 0x0a000011 parent=0x0100001d "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a000012 parent=0x0100001d "WriteLine" method [cc=0] Void(Int64)
+memberref 0x0a000013 parent=0x0100001d "WriteLine" method [cc=0] Void(UInt64)
+memberref 0x0a000014 parent=0x0100001e "ToString" method [cc=0 this] String(String)
+memberref 0x0a000015 parent=0x0100001d "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000016 parent=0x0100001f "ToString" method [cc=0 this] String(String)
+memberref 0x0a000017 parent=0x0100001d "WriteLine" method [cc=0] Void(Double)
+memberref 0x0a000018 parent=0x0100001d "WriteLine" method [cc=0] Void(Single)
+memberref 0x0a000019 parent=0x01000020 "Round" method [cc=0] Double(Double)
+memberref 0x0a00001a parent=0x01000020 "Round" method [cc=0] Double(Double,Int32)
+memberref 0x0a00001b parent=0x01000020 "Sqrt" method [cc=0] Double(Double)
+memberref 0x0a00001c parent=0x01000020 "Pow" method [cc=0] Double(Double,Double)
+memberref 0x0a00001d parent=0x01000020 "Sin" method [cc=0] Double(Double)
+memberref 0x0a00001e parent=0x01000020 "Exp" method [cc=0] Double(Double)
+memberref 0x0a00001f parent=0x01000020 "Log" method [cc=0] Double(Double)
+memberref 0x0a000020 parent=0x0100001e "Parse" method [cc=0] Int32(String)
+memberref 0x0a000021 parent=0x01000021 "Parse" method [cc=0] Int64(String)
+memberref 0x0a000022 parent=0x0100001f "Parse" method [cc=0] Double(String)
+memberref 0x0a000023 parent=0x01000022 "Parse" method [cc=0] Single(String)
+memberref 0x0a000024 parent=0x0100001e "Parse" method [cc=0] Int32(String,valuetype:0x01000023)
+memberref 0x0a000025 parent=0x0100001e "TryParse" method [cc=0] Boolean(String,Int32&)
+memberref 0x0a000026 parent=0x01000024 "ToString" method [cc=0 this] String()
+memberref 0x0a000027 parent=0x0100001e "ToString" method [cc=0 this] String()
+memberref 0x0a000028 parent=0x01000025 "Concat" method [cc=0] String(String,String,String)
+memberref 0x0a000029 parent=0x0100001f "TryParse" method [cc=0] Boolean(String,Double&)
+memberref 0x0a00002a parent=0x0100001f "ToString" method [cc=0 this] String()
+memberref 0x0a00002b parent=0x01000017 "Parse" method [cc=0] valuetype:0x01000017(String)
+memberref 0x0a00002c parent=0x0100001d "WriteLine" method [cc=0] Void(valuetype:0x01000017)
+memberref 0x0a00002d parent=0x01000026 "Parse" method [cc=0] UInt32(String)
+memberref 0x0a00002e parent=0x0100001d "WriteLine" method [cc=0] Void(UInt32)
+memberref 0x0a00002f parent=0x01000027 "Parse" method [cc=0] Byte(String)
+memberref 0x0a000030 parent=0x01000028 "ToInt32" method [cc=0] Int32(String)
+memberref 0x0a000031 parent=0x01000028 "ToString" method [cc=0] String(Int32,Int32)
+memberref 0x0a000032 parent=0x01000028 "ToInt32" method [cc=0] Int32(String,Int32)
+memberref 0x0a000033 parent=0x01000029 "InitializeArray" method [cc=0] Void(class:0x0100002a,valuetype:0x0100002b)
+memberref 0x0a000034 parent=0x01000028 "ToBase64String" method [cc=0] String(Byte[])
+memberref 0x0a000035 parent=0x01000015 ".ctor" method [cc=0 this] Void(Int32,Int32)
+memberref 0x0a000036 parent=0x01000015 "AppendLiteral" method [cc=0 this] Void(String)
+memberref 0x0a000037 parent=0x01000015 "AppendFormatted" method [cc=0 this] Void(String)
+memberref 0x0a000038 parent=0x01000015 "AppendFormatted" method [cc=0 this generic=1] Void(!!0)
+memberref 0x0a000039 parent=0x01000015 "AppendFormatted" method [cc=0 this generic=1] Void(!!0,String)
+memberref 0x0a00003a parent=0x01000015 "AppendFormatted" method [cc=0 this generic=1] Void(!!0,Int32)
+memberref 0x0a00003b parent=0x01000015 "ToStringAndClear" method [cc=0 this] String()
+memberref 0x0a00003c parent=0x01000016 "MinValue" field valuetype:0x01000016
+memberref 0x0a00003d parent=0x01000016 "get_Year" method [cc=0 this] Int32()
+memberref 0x0a00003e parent=0x01000025 "Format" method [cc=0] String(String,Object,Object,Object)
+memberref 0x0a00003f parent=0x01000025 "Join" method [cc=0 generic=1] String(String,class:0x0100002c<!!0>)
+memberref 0x0a000040 parent=0x01000025 "Concat" method [cc=0] String(valuetype:0x0100001a<Object>)
+memberref 0x0a000041 parent=0x01000013 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000042 parent=0x01000013 "Append" method [cc=0 this] class:0x01000013(Int32)
+memberref 0x0a000043 parent=0x01000013 "Append" method [cc=0 this] class:0x01000013(Char)
+memberref 0x0a000044 parent=0x01000013 "AppendLine" method [cc=0 this] class:0x01000013(String)
+memberref 0x0a000045 parent=0x01000013 "AppendFormat" method [cc=0 this] class:0x01000013(String,Object,Object)
+memberref 0x0a000046 parent=0x01000013 "Insert" method [cc=0 this] class:0x01000013(Int32,String)
+memberref 0x0a000047 parent=0x01000013 "Replace" method [cc=0 this] class:0x01000013(String,String)
+memberref 0x0a000048 parent=0x01000012 "ToString" method [cc=0 this] String()
+memberref 0x0a000049 parent=0x0100001d "Write" method [cc=0] Void(String)
+memberref 0x0a00004a parent=0x0100001d "WriteLine" method [cc=0] Void()
+memberref 0x0a00004b parent=0x01000013 "get_Length" method [cc=0 this] Int32()
+memberref 0x0a00004c parent=0x01000013 "Clear" method [cc=0 this] class:0x01000013()
+memberref 0x0a00004d parent=0x01000013 "Append" method [cc=0 this] class:0x01000013(Char,Int32)
+memberref 0x0a00004e parent=0x01000013 "Append" method [cc=0 this] class:0x01000013(Double)
+memberref 0x0a00004f parent=0x01000013 "Append" method [cc=0 this] class:0x01000013(Boolean)
+memberref 0x0a000050 parent=0x0100001d "WriteLine" method [cc=0] Void(Object)
+memberref 0x0a000051 parent=0x01000010 "ToString" method [cc=0 this] String(String)
+memberref 0x0a000052 parent=0x01000010 "Parse" method [cc=0 generic=1] !!0(String)
+memberref 0x0a000053 parent=0x0100002e "GetTypeFromHandle" method [cc=0] class:0x0100002e(valuetype:0x0100002f)
+memberref 0x0a000054 parent=0x01000010 "IsDefined" method [cc=0] Boolean(class:0x0100002e,Object)
+memberref 0x0a000055 parent=0x0100001d "WriteLine" method [cc=0] Void(Boolean)
+memberref 0x0a000056 parent=0x01000010 "GetNames" method [cc=0 generic=1] String[]()
+memberref 0x0a000057 parent=0x01000025 "Join" method [cc=0] String(String,String[])
+memberref 0x0a000058 parent=0x01000010 "HasFlag" method [cc=0 this] Boolean(class:0x01000010)
+memberref 0x0a000059 parent=0x0100002d "IsDigit" method [cc=0] Boolean(Char)
+memberref 0x0a00005a parent=0x0100002d "IsLetter" method [cc=0] Boolean(Char)
+memberref 0x0a00005b parent=0x0100002d "ToUpper" method [cc=0] Char(Char)
+memberref 0x0a00005c parent=0x0100002d "ToString" method [cc=0 this] String()
+memberref 0x0a00005d parent=0x0100002d "GetNumericValue" method [cc=0] Double(Char)
+memberref 0x0a00005e parent=0x01000025 "Concat" method [cc=0] String(String[])
+memberref 0x0a00005f parent=0x01000025 "ToUpper" method [cc=0 this] String()
+memberref 0x0a000060 parent=0x01000025 "ToLowerInvariant" method [cc=0 this] String()
+memberref 0x0a000061 parent=0x01000025 "Split" method [cc=0 this] String[](Char,valuetype:0x01000030)
+memberref 0x0a000062 parent=0x01000025 "Trim" method [cc=0 this] String()
+memberref 0x0a000063 parent=0x01000025 "PadLeft" method [cc=0 this] String(Int32,Char)
+memberref 0x0a000064 parent=0x01000025 "Replace" method [cc=0 this] String(Char,Char)
+memberref 0x0a000065 parent=0x01000025 "IndexOf" method [cc=0 this] Int32(String)
+memberref 0x0a000066 parent=0x01000025 "CompareTo" method [cc=0 this] Int32(String)
+memberref 0x0a000067 parent=0x01000025 "Compare" method [cc=0] Int32(String,String,valuetype:0x01000031)
+memberref 0x0a000068 parent=0x01000025 "Equals" method [cc=0 this] Boolean(String,valuetype:0x01000031)
+memberref 0x0a000069 parent=0x01000016 ".ctor" method [cc=0 this] Void(Int32,Int32,Int32,Int32,Int32,Int32)
+memberref 0x0a00006a parent=0x01000016 "ToString" method [cc=0 this] String(String)
+memberref 0x0a00006b parent=0x01000032 "get_InvariantCulture" method [cc=0] class:0x01000032()
+memberref 0x0a00006c parent=0x0100001e "ToString" method [cc=0 this] String(class:0x01000033)
+memberref 0x0a00006d parent=0x0100001f "ToString" method [cc=0 this] String(class:0x01000033)
+memberref 0x0a00006e parent=0x01000017 ".ctor" method [cc=0 this] Void(Int32,Int32,Int32,Boolean,Byte)
+memberref 0x0a00006f parent=0x01000017 "ToString" method [cc=0 this] String(String)
+memberref 0x0a000070 parent=0x01000017 "ToString" method [cc=0 this] String()
+memberref 0x0a000071 parent=0x01000020 "Round" method [cc=0] valuetype:0x01000017(valuetype:0x01000017,Int32)
+memberref 0x0a000072 parent=0x01000034 "get_MaxValue" method [cc=0] valuetype:0x01000034()
+memberref 0x0a000073 parent=0x01000018 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000074 parent=0x01000012 "GetHashCode" method [cc=0 this] Int32()
+memberref 0x0a000075 parent=0x01000018 "op_Implicit" method [cc=0] valuetype:0x01000018(Int32)
+memberref 0x0a000076 parent=0x01000018 "Pow" method [cc=0] valuetype:0x01000018(valuetype:0x01000018,Int32)
+memberref 0x0a000077 parent=0x01000012 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000078 parent=0x01000035 "AsRef" method [cc=0 generic=1] !!0&(!!0&)
+memberref 0x0a000079 parent=0x01000035 "As" method [cc=0 generic=2] !!1&(!!0&)
+memberref 0x0a00007a parent=0x01000036 "CreateReadOnlySpan" method [cc=0 generic=1] valuetype:0x0100001a<!!0>(!!0&,Int32)
+memberref 0x0a00007b parent=0x01000035 "Add" method [cc=0 generic=1] !!0&(!!0&,Int32)
+methodspec 0x2b000001 method=0x0a000038 args=[Int32]
+methodspec 0x2b000002 method=0x0a000039 args=[Double]
+methodspec 0x2b000003 method=0x0a000039 args=[Int32]
+methodspec 0x2b000004 method=0x0a00003a args=[String]
+methodspec 0x2b000005 method=0x0a00003f args=[Int32]
+methodspec 0x2b000006 method=0x06000004 args=[valuetype:0x01000014<Object>;Object]
+methodspec 0x2b000007 method=0x06000003 args=[valuetype:0x01000014<Object>;Object]
+methodspec 0x2b000008 method=0x0a000052 args=[valuetype:0x02000002]
+methodspec 0x2b000009 method=0x0a000056 args=[valuetype:0x02000002]
+methodspec 0x2b00000a method=0x0a000038 args=[valuetype:0x02000002]
+methodspec 0x2b00000b method=0x0a000039 args=[valuetype:0x02000002]
+methodspec 0x2b00000c method=0x0a000039 args=[valuetype:0x02000003]
+methodspec 0x2b00000d method=0x0a000078 args=[!!0]
+methodspec 0x2b00000e method=0x0a000079 args=[!!0;!!1]
+methodspec 0x2b00000f method=0x0a00007a args=[!!1]
+methodspec 0x2b000010 method=0x0a00007b args=[!!1]
+standalone 0x11000001 locals [Int32;Int32;Double;String;Int32;Double;class:0x01000013;valuetype:0x01000014<Object>;Int32;Double;Boolean;valuetype:0x01000015;valuetype:0x01000015;Int32;Boolean;valuetype:0x01000015;Char;valuetype:0x01000016;valuetype:0x01000017;valuetype:0x01000018]
+attr 0x0c000001 parent=0x08000001 ctor=0x0a000010 fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000003 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000005 fixed=["numbers"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+0964c4de364a5589dc6bccab7491a4fd386795b6"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a000009 fixed=["numbers"] named=[]
+attr 0x0c00000d parent=0x20000001 ctor=0x0a00000a fixed=["numbers"] named=[]
+attr 0x0c00000e parent=0x02000003 ctor=0x0a00000e fixed=[] named=[]
+attr 0x0c00000f parent=0x02000005 ctor=0x0a00000f fixed=[] named=[]

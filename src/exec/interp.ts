@@ -13,10 +13,13 @@ import { MemoryHost, type Host } from './host.ts';
 import { K, KIND_TAG, kindOf, slotsOf, Tag } from './kinds.ts';
 import { NATIVES, PUSHED, type NativeEntry, type NativeFn } from './natives.ts';
 import './intrinsics.ts';
+import './enums.ts';
 import './math.ts';
 import './reflection.ts';
 import './runtime.ts';
 import './sys.ts';
+import './typenames.ts';
+import './unsupported.ts';
 import { Op, OP_NAMES } from './opcodes.ts';
 import { i64ToF32, satI32, satI64, satRange, satU32, satU64, u64ToF64 } from './num.ts';
 
@@ -171,6 +174,8 @@ export class Interpreter {
   private readonly fieldsById = new Map<number, FieldInfo>();
   /** The `RuntimeType` object of each type, by type id. */
   private readonly typeObjects = new Map<number, number>();
+  /** The `RuntimeFieldInfoStub` object that a field token stands for, by field id. */
+  private readonly fieldStubs = new Map<number, number>();
 
   readonly host: Host;
 
@@ -186,6 +191,8 @@ export class Interpreter {
     this.heap.rootProviders.add((visit) => this.visitStackRoots(visit));
     this.heap.rootProviders.add((visit) => this.visitExceptionRoots(visit));
     this.heap.rootProviders.add((visit) => {
+      for (const [id, addr] of this.fieldStubs)
+        visit({ get: () => addr, set: (v) => this.fieldStubs.set(id, v), interior: false });
       for (const [id, addr] of this.typeObjects) {
         visit({ get: () => addr, set: (v) => this.typeObjects.set(id, v), interior: false });
       }
@@ -202,7 +209,7 @@ export class Interpreter {
     const params = main.signature.params;
     if (params.length > 1) throw new ClrError('BadImage', 'The entry point has too many parameters.');
     this.sp = STACK_START;
-    this.bootstrap();
+    this.bootstrap(args);
     if (params.length === 1) {
       const arr = this.heap.allocArray(params[0], args.length);
       args.forEach((a, i) => this.heap.writeRef(this.heap.elementAddress(arr, i), this.heap.newString(a)));
@@ -218,7 +225,7 @@ export class Interpreter {
    * The state that CoreLib expects from the runtime before the program starts: the configuration switches and
    * properties that `AppContext` holds. Invariant globalization is on, so no culture data is needed.
    */
-  private bootstrap(): void {
+  private bootstrap(commandLine: string[]): void {
     // `String.Empty` is set by the runtime: its field has no initializer.
     const str = this.ts.string;
     const empty = str.staticFields.find((f) => f.name === 'Empty')!;
@@ -244,6 +251,28 @@ export class Interpreter {
     const steps = this.steps;
     this.invoke(setup, [names, values, props.length, this.heap.allocPermanent(8)]);
     this.steps = steps;
+    // `Environment.GetCommandLineArgs` starts with the path of the program, as it does under `dotnet app.dll`.
+    const env = this.ts.core('System', 'Environment');
+    const argsField = env.staticFields.find((f) => f.name === 's_commandLineArgs')!;
+    const all = [`/app/${this.app!.name}.dll`, ...commandLine];
+    const arr = this.heap.allocArray(this.ts.arrayOf(this.ts.string, 1, true), all.length);
+    all.forEach((a, i) => this.heap.writeRef(this.heap.elementAddress(arr, i), this.heap.newString(a)));
+    this.heap.writeRef(this.heap.staticsOf(env) + argsField.offset, arr);
+    // The runtime creates the cast cache (`CastHelpers.s_table`): a header entry with the hash shift and the mask, and
+    // 8 entries of 24 bytes that are all empty. Nothing is added to it: the cast check is made again each time.
+    const casts = this.ts.core('System.Runtime.CompilerServices', 'CastHelpers');
+    const table = this.heap.allocArray(
+      this.ts.arrayOf(this.ts.core('System', 'Int32'), 1, true),
+      6 * (1 + 8),
+    );
+    this.dv.setInt32(this.heap.arrayData(table), 61, true);
+    this.dv.setInt32(this.heap.arrayData(table) + 4, 7, true);
+    const tableField = casts.staticFields.find((f) => f.name === 's_table')!;
+    this.heap.writeRef(this.heap.staticsOf(casts) + tableField.offset, table);
+    // The runtime gives the main thread the managed thread id 1.
+    const ids = this.ts.core('System.Threading', 'ManagedThreadId');
+    const idField = ids.staticFields.find((f) => f.name === 't_currentManagedThreadId')!;
+    this.dv.setInt32(this.heap.staticsOf(ids) + idField.offset, 1, true);
   }
 
   /** Runs at most `limit` instructions; stops earlier when `until` (checked after each instruction) is true. */
@@ -748,6 +777,17 @@ export class Interpreter {
     const f = this.ts.core('System', 'Exception').instanceFields.find((x) => x.name === '_message')!;
     const m = this.mem.readRef(exc + f.offset);
     return new ExecError('exception', `${t.name}${m ? `: ${this.heap.readString(m)}` : ''}`, t.name);
+  }
+
+  /** Ends the run: the program uses a feature that the interpreter does not have, started by a call of `m`. */
+  stop(feature: string, m: MethodInfo): never {
+    // Name the call that the program made: the first library method above the last frame of the program.
+    const frames = this.frames;
+    let at = frames.length - 1;
+    while (at >= 0 && frames[at].method.asm !== this.app) at--;
+    const called = at >= 0 && at + 1 < frames.length ? frames[at + 1].method : m;
+    const where = at >= 0 ? ` (in ${frames[at].method})` : '';
+    throw new ExecError('unsupported', `${feature}: the program called ${called}${where}.`);
   }
 
   unsupported(what: string): never {
@@ -2170,6 +2210,8 @@ export class Interpreter {
     if (this.isDelegateType(m.owner) && m.name === 'Invoke') return this.invokeDelegate(m);
     const nat = this.nativeOf(m);
     if (nat) return this.callNative(m, nat);
+    if (m.rva === 0 && m.asm === this.app && this.importName(m) !== undefined)
+      this.stop('P/Invoke is not supported', m);
     if (m.rva === 0)
       this.unsupported(
         `The native method ${m.owner.name}::${m.name} (${this.importName(m) ?? 'internal call'}; ${m.signature.params.map((p) => p.name).join(', ')})`,
@@ -2189,7 +2231,8 @@ export class Interpreter {
         NATIVES.get(nativeKey(m)) ??
         (m.asm === this.ts.corelib ? NATIVES.get(`*::${m.name}`) : undefined) ??
         (m.rva === 0 ? this.importKey(m) : undefined);
-      fn = e && (m.rva === 0 || e.override || e.intrinsic) && (e.applies?.(m) ?? true) ? e.fn : null;
+      fn =
+        e && (m.rva === 0 || e.override || e.intrinsic || e.stop) && (e.applies?.(m) ?? true) ? e.fn : null;
       this.nativeCache.set(m.id, fn);
     }
     return fn;
@@ -2380,7 +2423,7 @@ export class Interpreter {
         if (tokenTable(tok) === Table.Field || this.isFieldRef(asm, tok)) {
           const f = this.operand(pc, () => this.ts.resolveField(asm, tok, this.mc.env));
           this.fieldsById.set(f.id, f);
-          return handle('RuntimeFieldHandle', FIELDPTR_BASE + f.id);
+          return handle('RuntimeFieldHandle', this.fieldStub(f));
         }
         break;
       case Table.MethodDef:
@@ -2396,7 +2439,25 @@ export class Interpreter {
     return asm.md.blob(Table.MemberRef, tokenRow(tok), 'Signature')[0] === 0x06;
   }
 
-  /** The field a `RuntimeFieldHandle` stands for. */
+  /**
+   * The `m_ptr` of a `RuntimeFieldHandle`: a `RuntimeFieldInfoStub` object, as in the real runtime, which holds the
+   * field pointer (`FIELDPTR_BASE` and the id of the field) that the internal calls of the libraries take.
+   */
+  private fieldStub(f: FieldInfo): number {
+    let a = this.fieldStubs.get(f.id);
+    if (a === undefined) {
+      const t = this.ts.core('System', 'RuntimeFieldInfoStub');
+      a = this.heap.allocObject(t);
+      this.writeNat(
+        a + t.instanceFields.find((x) => x.name === 'm_fieldHandle')!.offset,
+        FIELDPTR_BASE + f.id,
+      );
+      this.fieldStubs.set(f.id, a);
+    }
+    return a;
+  }
+
+  /** The field that a field pointer (the `Value` of a `RuntimeFieldHandleInternal`) stands for. */
   fieldOfHandle(h: number): FieldInfo {
     const f = this.fieldsById.get(h - FIELDPTR_BASE);
     if (!f) this.raise('System.AccessViolationException', `0x${h.toString(16)} is not a field handle.`);

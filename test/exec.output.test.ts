@@ -17,6 +17,17 @@ const PROGRAMS = [
   'initfail',
   'exceptions2',
   'stackoverflow',
+  'numbers',
+  'modern',
+  'clock',
+  'mathfn',
+  'breadth',
+  'activator',
+  'threads',
+  'typenames',
+  'structs',
+  'clones',
+  'mathreal',
 ];
 
 /** The report of an unhandled exception up to its stack trace: the type, the message and the inner exceptions. */

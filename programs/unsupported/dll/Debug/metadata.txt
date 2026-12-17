@@ -1,0 +1,150 @@
+module "unsupported.dll"
+rows 00:1 01:36 02:4 04:6 06:11 08:2 09:1 0a:46 0c:18 0e:1 11:3 19:2 1a:1 1b:2 1c:1 20:1 23:3 29:2 2b:2
+assembly "unsupported" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Threading.Thread" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+moduleref 0x1a000001 "libc"
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System" "Type"
+typeref 0x01000012 scope=0x23000001 "System.Runtime.CompilerServices" "AsyncStateMachineAttribute"
+typeref 0x01000013 scope=0x23000001 "System.Diagnostics" "DebuggerStepThroughAttribute"
+typeref 0x01000014 scope=0x23000001 "System.Threading.Tasks" "Task`1"
+typeref 0x01000015 scope=0x23000002 "System.Threading" "Thread"
+typeref 0x01000016 scope=0x23000001 "System.Reflection" "MethodInfo"
+typeref 0x01000017 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x01000018 scope=0x23000002 "System.Threading" "ThreadStart"
+typeref 0x01000019 scope=0x23000001 "System" "Action"
+typeref 0x0100001a scope=0x23000001 "System.Runtime.CompilerServices" "IAsyncStateMachine"
+typeref 0x0100001b scope=0x23000001 "System.Runtime.CompilerServices" "TaskAwaiter"
+typeref 0x0100001c scope=0x23000001 "System" "Exception"
+typeref 0x0100001d scope=0x23000001 "System.Runtime.CompilerServices" "NullableAttribute"
+typeref 0x0100001e scope=0x23000001 "System.Runtime.CompilerServices" "AsyncTaskMethodBuilder`1"
+typeref 0x0100001f scope=0x23000001 "System.Diagnostics" "DebuggerHiddenAttribute"
+typeref 0x01000020 scope=0x23000001 "System" "String"
+typeref 0x01000021 scope=0x23000001 "System.Threading.Tasks" "Task"
+typeref 0x01000022 scope=0x23000003 "System" "Console"
+typeref 0x01000023 scope=0x23000001 "System" "RuntimeTypeHandle"
+typeref 0x01000024 scope=0x23000001 "System.Reflection" "MemberInfo"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100000 "" "P" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x2091 impl=0x80 "GetPid" rva=0 sig=[cc=0] Int32() import="getpid",0x100,0x1a000001
+  method 0x06000002 flags=0x91 impl=0x0 "Work" rva=8272 sig=[cc=0] class:0x01000014<Int32>() import=-
+    body code=49 stack=2 init=true locals=[class:0x02000004] hash=d7d7cc20 eh=[]
+  method 0x06000003 flags=0x91 impl=0x0 "Main" rva=8336 sig=[cc=0] Int32(String[]) import=-
+    param 0x08000001 seq=1 flags=0x0 "args"
+    body code=342 stack=2 init=true locals=[String;String;class:0x01000015;class:0x01000016[];Int32;class:0x01000016;Int32] hash=ec28954d eh=[]
+  method 0x06000004 flags=0x1886 impl=0x0 ".ctor" rva=8690 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=4dda3b95 eh=[]
+typedef 0x02000003 flags=0x102103 "" "<>c" extends=0x01000010 outer=0x02000002 layout=-
+  field 0x04000001 flags=0x36 "<>9" sig=class:0x02000003 offset=-1 rva=0
+  field 0x04000002 flags=0x16 "<>9__2_1" sig=class:0x01000018 offset=-1 rva=0
+  field 0x04000003 flags=0x16 "<>9__2_0" sig=class:0x01000019 offset=-1 rva=0
+  method 0x06000005 flags=0x1891 impl=0x0 ".cctor" rva=8699 sig=[cc=0] Void() import=-
+    body code=11 stack=8 init=false locals=[] hash=be459620 eh=[]
+  method 0x06000006 flags=0x1886 impl=0x0 ".ctor" rva=8711 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=4dda3b95 eh=[]
+  method 0x06000007 flags=0x83 impl=0x0 "<Main>b__2_1" rva=8720 sig=[cc=0 this] Void() import=-
+    body code=12 stack=8 init=false locals=[] hash=a7ad5673 eh=[]
+  method 0x06000008 flags=0x83 impl=0x0 "<Main>b__2_0" rva=8733 sig=[cc=0 this] Void() import=-
+    body code=12 stack=8 init=false locals=[] hash=4686a801 eh=[]
+typedef 0x02000004 flags=0x100103 "" "<Work>d__1" extends=0x01000010 outer=0x02000002 layout=-
+  iface 0x0100001a
+  impl body=0x0600000a decl=0x0a000011
+  impl body=0x0600000b decl=0x0a000012
+  field 0x04000004 flags=0x6 "<>1__state" sig=Int32 offset=-1 rva=0
+  field 0x04000005 flags=0x6 "<>t__builder" sig=valuetype:0x0100001e<Int32> offset=-1 rva=0
+  field 0x04000006 flags=0x1 "<>u__1" sig=valuetype:0x0100001b offset=-1 rva=0
+  method 0x06000009 flags=0x1886 impl=0x0 ".ctor" rva=8746 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=4dda3b95 eh=[]
+  method 0x0600000a flags=0x1e1 impl=0x0 "MoveNext" rva=8756 sig=[cc=0 this] Void() import=-
+    body code=160 stack=3 init=true locals=[Int32;Int32;valuetype:0x0100001b;class:0x02000004;class:0x0100001c] hash=b1e24a43 eh=[catch(try=7+105 handler=112+26 type=0x0100001c)]
+  method 0x0600000b flags=0x1e1 impl=0x0 "SetStateMachine" rva=8944 sig=[cc=0 this] Void(class:0x0100001a) import=-
+    param 0x08000002 seq=1 flags=0x0 "stateMachine"
+    body code=1 stack=8 init=false locals=[] hash=df58248c eh=[]
+typespec 0x1b000001 valuetype:0x0100001e<Int32>
+typespec 0x1b000002 class:0x01000014<Int32>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000012 ".ctor" method [cc=0 this] Void(class:0x01000011)
+memberref 0x0a00000f parent=0x01000013 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000010 parent=0x01000017 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000011 parent=0x0100001a "MoveNext" method [cc=0 this] Void()
+memberref 0x0a000012 parent=0x0100001a "SetStateMachine" method [cc=0 this] Void(class:0x0100001a)
+memberref 0x0a000013 parent=0x0100001d ".ctor" method [cc=0 this] Void(Byte)
+memberref 0x0a000014 parent=0x0100001f ".ctor" method [cc=0 this] Void()
+memberref 0x0a000015 parent=0x1b000001 "Create" method [cc=0] valuetype:0x0100001e<!0>()
+memberref 0x0a000016 parent=0x1b000001 "Start" method [cc=0 this generic=1] Void(!!0&)
+memberref 0x0a000017 parent=0x1b000001 "get_Task" method [cc=0 this] class:0x01000014<!0>()
+memberref 0x0a000018 parent=0x01000020 "op_Equality" method [cc=0] Boolean(String,String)
+memberref 0x0a000019 parent=0x01000018 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00001a parent=0x01000015 ".ctor" method [cc=0 this] Void(class:0x01000018)
+memberref 0x0a00001b parent=0x01000015 "Start" method [cc=0 this] Void()
+memberref 0x0a00001c parent=0x01000015 "Join" method [cc=0 this] Void()
+memberref 0x0a00001d parent=0x01000019 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00001e parent=0x01000021 "Run" method [cc=0] class:0x01000021(class:0x01000019)
+memberref 0x0a00001f parent=0x01000021 "Wait" method [cc=0 this] Void()
+memberref 0x0a000020 parent=0x1b000002 "get_Result" method [cc=0 this] !0()
+memberref 0x0a000021 parent=0x01000022 "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a000022 parent=0x01000011 "GetTypeFromHandle" method [cc=0] class:0x01000011(valuetype:0x01000023)
+memberref 0x0a000023 parent=0x01000011 "GetMethods" method [cc=0 this] class:0x01000016[]()
+memberref 0x0a000024 parent=0x01000024 "get_Name" method [cc=0 this] String()
+memberref 0x0a000025 parent=0x01000022 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000026 parent=0x01000011 "GetMethod" method [cc=0 this] class:0x01000016(String)
+memberref 0x0a000027 parent=0x01000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000028 parent=0x01000021 "Delay" method [cc=0] class:0x01000021(Int32)
+memberref 0x0a000029 parent=0x01000021 "GetAwaiter" method [cc=0 this] valuetype:0x0100001b()
+memberref 0x0a00002a parent=0x0100001b "get_IsCompleted" method [cc=0 this] Boolean()
+memberref 0x0a00002b parent=0x1b000001 "AwaitUnsafeOnCompleted" method [cc=0 this generic=2] Void(!!0&,!!1&)
+memberref 0x0a00002c parent=0x0100001b "GetResult" method [cc=0 this] Void()
+memberref 0x0a00002d parent=0x1b000001 "SetException" method [cc=0 this] Void(class:0x0100001c)
+memberref 0x0a00002e parent=0x1b000001 "SetResult" method [cc=0 this] Void(!0)
+methodspec 0x2b000001 method=0x0a000016 args=[class:0x02000004]
+methodspec 0x2b000002 method=0x0a00002b args=[valuetype:0x0100001b;class:0x02000004]
+standalone 0x11000001 locals [class:0x02000004]
+standalone 0x11000002 locals [String;String;class:0x01000015;class:0x01000016[];Int32;class:0x01000016;Int32]
+standalone 0x11000003 locals [Int32;Int32;valuetype:0x0100001b;class:0x02000004;class:0x0100001c]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["unsupported"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+0964c4de364a5589dc6bccab7491a4fd386795b6"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["unsupported"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["unsupported"] named=[]
+attr 0x0c00000d parent=0x06000002 ctor=0x0a00000e fixed=[type(P+<Work>d__1)] named=[]
+attr 0x0c00000e parent=0x06000002 ctor=0x0a00000f fixed=[] named=[]
+attr 0x0c00000f parent=0x08000002 ctor=0x0a000013 fixed=[1] named=[]
+attr 0x0c000010 parent=0x02000003 ctor=0x0a000010 fixed=[] named=[]
+attr 0x0c000011 parent=0x02000004 ctor=0x0a000010 fixed=[] named=[]
+attr 0x0c000012 parent=0x0600000b ctor=0x0a000014 fixed=[] named=[]

@@ -1,5 +1,5 @@
 ---
-title: "Step 1: headless IL interpreter"
+title: 'Step 1: headless IL interpreter'
 status: approved
 created: 2026-12-16
 summary: A TypeScript library that loads .NET DLLs, interprets them together with the real .NET libraries, and matches the output and exit code of dotnet. No UI. It is ready for a moving garbage collector.
@@ -25,15 +25,15 @@ beyond what the supported features need, P/Invoke, culture-specific formatting.
 
 Measured on macOS arm64 with the .NET 11.0.0 runtime.
 
-| Fact | Consequence |
-|---|---|
-| The whole CoreLib, IL only, is 5.6 MB, or 1.4 MB with Brotli; `System.Linq` is 197 KB and `System.Collections` 99 KB | Ship whole libraries, so no guessing what a program will need |
-| All 181 framework libraries, IL only, are 23 MB, or 6.9 MB with Brotli | Pack them all, but load each one only when a program needs it |
-| A library that is not rooted loses code: `System.Private.CoreLib` drops from 44,810 methods to 15,711 in a "Hello" program. Rooted, every library keeps all its types and methods | Root every library, and have the script check it |
-| CoreLib has 42,651 methods with IL | Decode methods on first call, never up front |
-| 200 internal calls and 486 P/Invokes have no IL | Implement only what programs reach; the rest stop with a clear message |
-| A rough scan finds about 5,300 small methods that call themselves, as JIT intrinsics do; nearly all are ARM vector instructions | Report hardware support as false, then implement the few others (`Interlocked`, `Volatile`, `Math` and so on) |
-| `Console.WriteLine("Hello")` makes the JIT compile about 90 methods more than an empty program. They are ordinary IL (streams, encoding, locks) above a few native calls such as `SystemNative_Write` | Run the real `Console`, and implement only those native calls |
+| Fact                                                                                                                                                                                                  | Consequence                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| The whole CoreLib, IL only, is 5.6 MB, or 1.4 MB with Brotli; `System.Linq` is 197 KB and `System.Collections` 99 KB                                                                                  | Ship whole libraries, so no guessing what a program will need                                                 |
+| All 181 framework libraries, IL only, are 23 MB, or 6.9 MB with Brotli                                                                                                                                | Pack them all, but load each one only when a program needs it                                                 |
+| A library that is not rooted loses code: `System.Private.CoreLib` drops from 44,810 methods to 15,711 in a "Hello" program. Rooted, every library keeps all its types and methods                     | Root every library, and have the script check it                                                              |
+| CoreLib has 42,651 methods with IL                                                                                                                                                                    | Decode methods on first call, never up front                                                                  |
+| 200 internal calls and 486 P/Invokes have no IL                                                                                                                                                       | Implement only what programs reach; the rest stop with a clear message                                        |
+| A rough scan finds about 5,300 small methods that call themselves, as JIT intrinsics do; nearly all are ARM vector instructions                                                                       | Report hardware support as false, then implement the few others (`Interlocked`, `Volatile`, `Math` and so on) |
+| `Console.WriteLine("Hello")` makes the JIT compile about 90 methods more than an empty program. They are ordinary IL (streams, encoding, locks) above a few native calls such as `SystemNative_Write` | Run the real `Console`, and implement only those native calls                                                 |
 
 ## Design
 
@@ -130,13 +130,13 @@ A TypeScript function receives references through handles. It must never keep a 
 
 ### GC readiness
 
-| Requirement | How |
-|---|---|
-| Exact roots | `forEachRoot` visits frames (using slot tags and local types), statics, handles and interned strings |
-| Interior `ref`s | The heap can find the object that contains any address |
-| One write path | Every reference store goes through `writeRef`, including struct copies and array copies |
-| Deterministic trigger | Allocation counts bytes; nothing depends on time |
-| Proof | A simple **copying collector for tests** moves every live object at every Nth allocation and fills the old space with junk |
+| Requirement           | How                                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Exact roots           | `forEachRoot` visits frames (using slot tags and local types), statics, handles and interned strings                       |
+| Interior `ref`s       | The heap can find the object that contains any address                                                                     |
+| One write path        | Every reference store goes through `writeRef`, including struct copies and array copies                                    |
+| Deterministic trigger | Allocation counts bytes; nothing depends on time                                                                           |
+| Proof                 | A simple **copying collector for tests** moves every live object at every Nth allocation and fills the old space with junk |
 
 The test collector proves the roots before the real algorithm exists. It is not the collector of step 4.
 
@@ -249,25 +249,25 @@ This is the riskiest milestone. Do it before polishing anything earlier.
 
 **Check:** those programs match `dotnet`. Then look at:
 
-| Question | Proposed target | If missed |
-|---|---|---|
-| Time from loaded pack to the first user instruction | under 0.5 s | Do more ahead of time in the pack |
-| Extra time for the first `Console.WriteLine` | under 0.1 s | Find the slow part; overriding `Console` is the last resort |
-| Time for a typical LINQ sample at full speed | under 1 s | Faster `int64` and decoded form; then compile hot methods to JavaScript |
-| Number of methods we had to write | under about 150 | Report which areas need them, and decide with the user |
-| Number of those that override real IL | under about 20 | The same |
+| Question                                            | Proposed target | If missed                                                               |
+| --------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |
+| Time from loaded pack to the first user instruction | under 0.5 s     | Do more ahead of time in the pack                                       |
+| Extra time for the first `Console.WriteLine`        | under 0.1 s     | Find the slow part; overriding `Console` is the last resort             |
+| Time for a typical LINQ sample at full speed        | under 1 s       | Faster `int64` and decoded form; then compile hot methods to JavaScript |
+| Number of methods we had to write                   | under about 150 | Report which areas need them, and decide with the user                  |
+| Number of those that override real IL               | under about 20  | The same                                                                |
 
 Done: `hello`, `lists`, `dictionary`, `linq`, `strings` and `input` (standard input through `Console.ReadLine`) match
 `dotnet` in output, standard error and exit code, in Debug and Release (`test/exec.output.test.ts`). `npm run bench`
 measures the gate on this machine (macOS arm64, Node 26):
 
-| Question | Target | Measured |
-|---|---|---|
-| Loaded pack to the first user instruction | under 0.5 s | 35-40 ms, of which about 21 ms is decompressing CoreLib |
-| Extra time for the first `Console.WriteLine` | under 0.1 s | under 12 ms (all of `hello`, 3,685 instructions) |
-| A LINQ sample at full speed | under 1 s | 58 ms (71,697 instructions, 1.2 M instructions/s; the first calls decode their methods) |
-| Methods we had to write | under about 150 | 144 entries, one per method name: 40 natives (internal calls and P/Invokes), 95 intrinsics (60 of them the `Math` and `MathF` one-liners), 9 overrides |
-| Overrides of real IL | under about 20 | 9, each in `src/exec/overrides.md` |
+| Question                                     | Target          | Measured                                                                                                                                               |
+| -------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Loaded pack to the first user instruction    | under 0.5 s     | 35-40 ms, of which about 21 ms is decompressing CoreLib                                                                                                |
+| Extra time for the first `Console.WriteLine` | under 0.1 s     | under 12 ms (all of `hello`, 3,685 instructions)                                                                                                       |
+| A LINQ sample at full speed                  | under 1 s       | 58 ms (71,697 instructions, 1.2 M instructions/s; the first calls decode their methods)                                                                |
+| Methods we had to write                      | under about 150 | 144 entries, one per method name: 40 natives (internal calls and P/Invokes), 95 intrinsics (60 of them the `Math` and `MathF` one-liners), 9 overrides |
+| Overrides of real IL                         | under about 20  | 9, each in `src/exec/overrides.md`                                                                                                                     |
 
 The gate passes, so the design stays. Notes for the next milestones:
 
@@ -338,12 +338,55 @@ next milestones:
 
 ### M6: breadth
 
-- [ ] Number formatting and parsing, string interpolation, `StringBuilder`, enum names
-- [ ] Records, iterators, pattern matching, collection expressions, ranges, `decimal`, `DateTime` with a fixed clock
-- [ ] Seeded `Random`, stable hash codes, and a repeatable GUID source
-- [ ] Clear stops for threads, `async`, P/Invoke and unsupported reflection
+- [x] Number formatting and parsing, string interpolation, `StringBuilder`, enum names
+- [x] Records, iterators, pattern matching, collection expressions, ranges, `decimal`, `DateTime` with a fixed clock
+- [x] Seeded `Random`, stable hash codes, and a repeatable GUID source
+- [x] Clear stops for threads, `async`, P/Invoke and unsupported reflection
 
 **Check:** every program matches in Debug and Release, and each unsupported feature has a test for its message.
+
+Done: `numbers`, `modern`, `clock`, `mathfn` and `breadth` (about 300 cases between them) match `dotnet` in output and exit
+code, in Debug and Release (`test/exec.output.test.ts`). `unsupported` takes the feature as its argument, and
+`test/exec.unsupported.test.ts` checks the message of each stop. Notes for the next milestones:
+
+- **Most of it already worked:** number formatting and parsing, interpolation, `StringBuilder`, records, patterns,
+  iterators, `decimal`, `BigInteger`, `DateTime`, generic math and the collections run their real IL. What was missing
+  was small: the enum names (`GetEnumValuesAndNames` from the metadata, `IsDefined` for `[Flags]`, the parent of an enum
+  in its `MethodTable`), `new T()` and `Activator.CreateInstance` (the real code, over `GetActivationInfo`),
+  `Double.ConvertToIntegerNative`, and a few natives.
+- **A bug found on the way:** `RuntimeHelpers.GetHashCodeSlow` took its `ObjectHandleOnStack` for the object, so every
+  hash code was written into the stack and never found again. Hash codes are now stable.
+- **The clock comes from the host** (`Host.clock()`, nanoseconds since 1970). `MemoryHost` starts at 2026-01-01 UTC and
+  moves on 1 ms at each reading, so runs are the same and a wait for the time to pass ends; `systemClock` is the real
+  one. The local time zone is UTC. `Thread.Sleep` returns at once. `Random`, GUIDs and string hashes use the one
+  generator with a fixed seed; a seeded `Random` matches `dotnet` exactly.
+- **Stops** (`src/exec/unsupported.ts`, one `stop(keys, feature)` call each): threads, tasks and `async` methods,
+  P/Invoke of the program, and reflection over members (`GetMethods` and the like). The message names the feature and
+  the call of the program: `Threads are not supported: the program called System.Threading.Thread::.ctor (in P::Main).`
+  Anything else without an implementation still stops with "The native method ... is not supported yet".
+- **Known difference: `Math` in the last bit.** JavaScript's `Math.sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`,
+  `cosh`, `tanh`, `exp`, `log`, `log10`, `cbrt`, `asinh`, `acosh`, `atanh` and `atan2` differ from the macOS C library
+  in the last bit for 0.3% to 35% of arguments (measured over 3,000 arguments each). `sqrt`, `pow` and `log2` nearly
+  always agree (`pow(x, 0.5)` does not), and rounding, `fmod` and the conversions are exact. `mathfn` covers
+  only the exact ones. Making the rest match needs a port of the libm routines (or correctly rounded functions, if libm
+  is); it is a task of its own.
+- **An audit of the replacements** tried each one against the real IL. Gone, because their IL runs once the runtime
+  call under them exists: the overrides of `Object.GetType` (now `GetRuntimeTypeFromHandleSlow`), `MemberwiseClone`
+  (`AllocateUninitializedClone`), `GC.SuppressFinalize` and `ReRegisterForFinalize`, the type names (`ConstructName`),
+  `CreateInstanceForAnotherGenericParameter`, `Thread.SleepInternal` (the one `Thread` object, `LowLevelMonitor` that
+  times out, a few thread natives), `TryGetLocalTzFile` (the file calls say "no such file"), and the intrinsics of
+  `Math.Abs`, `CopySign`, `IEEERemainder`, `Round`, `Truncate` (over `ModF`) and `ConvertToInteger`. `FullName` of a
+  generic type now matches `dotnet` (the type arguments carry their assemblies). Kept, each with its reason: the intrinsics
+  whose IL calls itself, and 9 overrides (`overrides.md`): `InitializeArray` and `GetSpanDataFrom` (they read the field
+  info of the runtime), `CanCastTo` (the interface maps of the method tables), the two default comparers (they need
+  `typeof(IEquatable<>)`, an open generic type), `get_Namespace` and `RuntimeTypeCache..ctor` (the module and its
+  metadata import), `SR.GetResourceString` (`ResourceManager`) and `CustomAttribute.IsDefined`.
+- **Value types as keys:** `ValueType.GetHashCode` and `Equals` ask the runtime (`CanCompareBitsOrUseFastGetHashCode`,
+  `GetHashCodeStrategy`), which are now answered, so a plain struct works as a dictionary key. `Equals` of a struct with
+  a reference, a float or padding still reaches reflection and stops (`ValueType.Equals` compares the fields through
+  `FieldInfo.GetValue`).
+- `GC.Collect` does nothing and `GC.GetTotalMemory` is the bytes allocated, until M7's collector.
+- `tools/record` now clears `bin` and `obj` of a program before it builds: leftovers made the next build fail.
 
 ### M7: ready for the GC and the UI
 
@@ -357,14 +400,14 @@ there, with and without the test collector.
 
 ## Risks
 
-| Risk | Response |
-|---|---|
-| CoreLib reaches too much runtime-internal code | M4 finds out early. Override the methods that cannot work, each with its reason |
+| Risk                                                                                             | Response                                                                                    |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| CoreLib reaches too much runtime-internal code                                                   | M4 finds out early. Override the methods that cannot work, each with its reason             |
 | The real `Console` puts its own objects (writer, buffers, encoder) on the heap that learners see | Nothing to do in step 1. Step 3 should hide objects that library code allocated, by default |
-| Too slow in JavaScript | Measured at M4. Optimise only what the measurements show |
-| A missed root causes strange corruption | Slot tags from the start, and the test collector |
-| A new .NET version changes internals | Version pinned. Upgrading is a deliberate task, guarded by the tests |
-| User programs target an older .NET | They run on the pinned version's libraries; note it in the output |
+| Too slow in JavaScript                                                                           | Measured at M4. Optimise only what the measurements show                                    |
+| A missed root causes strange corruption                                                          | Slot tags from the start, and the test collector                                            |
+| A new .NET version changes internals                                                             | Version pinned. Upgrading is a deliberate task, guarded by the tests                        |
+| User programs target an older .NET                                                               | They run on the pinned version's libraries; note it in the output                           |
 
 ## Assumptions to confirm
 

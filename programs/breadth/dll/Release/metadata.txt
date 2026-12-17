@@ -1,0 +1,636 @@
+module "breadth.dll"
+rows 00:1 01:99 02:17 04:38 06:49 08:49 09:2 0a:204 0b:2 0c:26 0e:1 0f:4 11:5 15:2 17:4 18:4 19:1 1b:42 1d:7 20:1 23:7 29:7 2a:4 2b:43 2c:4
+assembly "breadth" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Collections" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000003 "System.Linq" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000004 "System.Runtime.Numerics" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000005 "System.Numerics.Vectors" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000006 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000007 "System.Memory" 11.0.0.0 flags=0x0 culture="" key=cc7b13ffcd2ddd51 hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "ExtensionAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000004 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000005 scope=0x01000004 "" "DebuggingModes"
+typeref 0x01000006 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000e scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x01000010 scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000011 scope=0x23000001 "System" "ValueType"
+typeref 0x01000012 scope=0x23000001 "System" "Object"
+typeref 0x01000013 scope=0x23000001 "System.Numerics" "INumber`1"
+typeref 0x01000014 scope=0x23000001 "System.Collections.Generic" "IEnumerable`1"
+typeref 0x01000015 scope=0x23000001 "System.Collections.Generic" "IEnumerator`1"
+typeref 0x01000016 scope=0x23000001 "System" "IComparable`1"
+typeref 0x01000017 scope=0x23000001 "System.Runtime.CompilerServices" "IsByRefLikeAttribute"
+typeref 0x01000018 scope=0x23000001 "System" "ObsoleteAttribute"
+typeref 0x01000019 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerFeatureRequiredAttribute"
+typeref 0x0100001a scope=0x23000001 "System" "Span`1"
+typeref 0x0100001b scope=0x23000001 "System" "MulticastDelegate"
+typeref 0x0100001c scope=0x23000001 "System" "IAsyncResult"
+typeref 0x0100001d scope=0x23000001 "System" "AsyncCallback"
+typeref 0x0100001e scope=0x23000001 "System" "ParamArrayAttribute"
+typeref 0x0100001f scope=0x23000001 "System.Runtime.CompilerServices" "DefaultInterpolatedStringHandler"
+typeref 0x01000020 scope=0x23000002 "System.Collections.Generic" "Stack`1"
+typeref 0x01000021 scope=0x23000002 "System.Collections.Generic" "Queue`1"
+typeref 0x01000022 scope=0x23000002 "System.Collections.Generic" "HashSet`1"
+typeref 0x01000023 scope=0x23000002 "System.Collections.Generic" "SortedDictionary`2"
+typeref 0x01000024 scope=0x23000002 "System.Collections.Generic" "LinkedList`1"
+typeref 0x01000025 scope=0x23000002 "System.Collections.Generic" "SortedList`2"
+typeref 0x01000026 scope=0x23000002 "System.Collections.Generic" "List`1"
+typeref 0x01000027 scope=0x23000001 "System" "ValueTuple`2"
+typeref 0x01000028 scope=0x23000003 "System.Linq" "ILookup`2"
+typeref 0x01000029 scope=0x23000004 "System.Numerics" "BigInteger"
+typeref 0x0100002a scope=0x23000005 "System.Numerics" "Vector3"
+typeref 0x0100002b scope=0x23000001 "System" "ReadOnlySpan`1"
+typeref 0x0100002c scope=0x23000001 "System" "Exception"
+typeref 0x0100002d scope=0x23000001 "System" "OverflowException"
+typeref 0x0100002e scope=0x23000001 "System" "FormatException"
+typeref 0x0100002f scope=0x23000001 "System.Collections.Generic" "KeyNotFoundException"
+typeref 0x01000030 scope=0x23000001 "System" "NullReferenceException"
+typeref 0x01000031 scope=0x23000001 "System" "IndexOutOfRangeException"
+typeref 0x01000032 scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x01000033 scope=0x23000001 "System" "Func`2"
+typeref 0x01000034 scope=0x23000001 "System" "Action`1"
+typeref 0x01000035 scope=0x23000001 "System" "Comparison`1"
+typeref 0x01000036 scope=0x23000001 "System.Runtime.CompilerServices" "NullableAttribute"
+typeref 0x01000037 scope=0x23000001 "System" "Func`3"
+typeref 0x01000038 scope=0x23000001 "System.Runtime.CompilerServices" "NullableContextAttribute"
+typeref 0x01000039 scope=0x23000001 "System" "String"
+typeref 0x0100003a scope=0x23000001 "System.Numerics" "INumberBase`1"
+typeref 0x0100003b scope=0x23000001 "System.Numerics" "IAdditionOperators`3"
+typeref 0x0100003c scope=0x23000001 "System.Collections" "IEnumerator"
+typeref 0x0100003d scope=0x23000001 "System" "IDisposable"
+typeref 0x0100003e scope=0x23000001 "System" "StringComparison"
+typeref 0x0100003f scope=0x23000003 "System.Linq" "Enumerable"
+typeref 0x01000040 scope=0x23000001 "System" "Double"
+typeref 0x01000041 scope=0x23000001 "System" "Int32"
+typeref 0x01000042 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeHelpers"
+typeref 0x01000043 scope=0x23000001 "System" "Array"
+typeref 0x01000044 scope=0x23000001 "System" "RuntimeFieldHandle"
+typeref 0x01000045 scope=0x23000006 "System" "Console"
+typeref 0x01000046 scope=0x23000001 "System.Collections.Generic" "KeyValuePair`2"
+typeref 0x01000047 scope=0x23000002 "System.Collections.Generic" "LinkedListNode`1"
+typeref 0x01000048 scope=0x23000001 "System.Collections.Generic" "IList`1"
+typeref 0x01000049 scope=0x23000003 "System.Linq" "IOrderedEnumerable`1"
+typeref 0x0100004a scope=0x23000002 "System.Collections.Generic" "PriorityQueue`2"
+typeref 0x0100004b scope=0x23000001 "System" "StringComparer"
+typeref 0x0100004c scope=0x23000001 "System.Collections.Generic" "IComparer`1"
+typeref 0x0100004d scope=0x23000004 "System.Numerics" "Complex"
+typeref 0x0100004e scope=0x23000005 "System.Numerics" "Vector`1"
+typeref 0x0100004f scope=0x23000001 "System" "Tuple"
+typeref 0x01000050 scope=0x23000001 "System" "Tuple`2"
+typeref 0x01000051 scope=0x23000001 "System.Runtime.InteropServices" "InAttribute"
+typeref 0x01000052 scope=0x23000007 "System" "MemoryExtensions"
+typeref 0x01000053 scope=0x23000001 "System" "Boolean"
+typeref 0x01000054 scope=0x23000001 "System" "StringSplitOptions"
+typeref 0x01000055 scope=0x23000001 "System" "Char"
+typeref 0x01000056 scope=0x23000001 "System.Text" "Encoding"
+typeref 0x01000057 scope=0x23000001 "System" "Byte"
+typeref 0x01000058 scope=0x23000001 "System" "Delegate"
+typeref 0x01000059 scope=0x23000001 "System" "Type"
+typeref 0x0100005a scope=0x23000001 "System.Reflection" "MemberInfo"
+typeref 0x0100005b scope=0x23000001 "System" "IComparable"
+typeref 0x0100005c scope=0x23000001 "System" "IFormattable"
+typeref 0x0100005d scope=0x23000001 "System" "IFormatProvider"
+typeref 0x0100005e scope=0x23000002 "System.Collections.Generic" "Dictionary`2"
+typeref 0x0100005f scope=0x23000001 "System" "Convert"
+typeref 0x01000060 scope=0x23000001 "System" "DateTime"
+typeref 0x01000061 scope=0x23000001 "System" "Environment"
+typeref 0x01000062 scope=0x23000001 "System.IO" "TextWriter"
+typeref 0x01000063 scope=0x23000001 "System" "GC"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x1000a0 "" "IShape" extends=0x00000000 outer=0x00000000 layout=-
+  method 0x06000001 flags=0xdc6 impl=0x0 "get_Area" rva=0 sig=[cc=0 this] Double() import=-
+  method 0x06000002 flags=0xcd6 impl=0x0 "get_Kind" rva=0 sig=[cc=0] String() import=-
+  property 0x17000001 flags=0x0 "Area" sig=[cc=0 this] Double() get=0x06000001 set=0x00000000 others=[]
+  property 0x17000002 flags=0x0 "Kind" sig=[cc=0] String() get=0x06000002 set=0x00000000 others=[]
+typedef 0x02000003 flags=0x100108 "" "Sq" extends=0x01000011 outer=0x00000000 layout=-
+  iface 0x02000002
+  impl body=0x06000004 decl=0x06000002
+  field 0x04000001 flags=0x6 "S" sig=Double offset=-1 rva=0
+  method 0x06000003 flags=0x9e6 impl=0x0 "get_Area" rva=8272 sig=[cc=0 this] Double() import=-
+    body code=14 stack=8 init=false locals=[] hash=0c76bb7f eh=[]
+  method 0x06000004 flags=0x896 impl=0x0 "get_Kind" rva=8287 sig=[cc=0] String() import=-
+    body code=6 stack=8 init=false locals=[] hash=f3b622c2 eh=[]
+  property 0x17000003 flags=0x0 "Area" sig=[cc=0 this] Double() get=0x06000003 set=0x00000000 others=[]
+  property 0x17000004 flags=0x0 "Kind" sig=[cc=0] String() get=0x06000004 set=0x00000000 others=[]
+typedef 0x02000004 flags=0x100180 "" "Ext" extends=0x01000012 outer=0x00000000 layout=-
+  method 0x06000005 flags=0x96 impl=0x0 "Twice" rva=8294 sig=[cc=0] String(String) import=-
+    param 0x08000001 seq=1 flags=0x0 "s"
+    body code=8 stack=8 init=false locals=[] hash=a5db1e82 eh=[]
+  method 0x06000006 flags=0x96 impl=0x0 "Sum2" rva=8304 sig=[cc=0 generic=1] !!0(class:0x01000014<!!0>) import=-
+    gparam 0 flags=0x0 "T" constraints=[0x1b000001]
+    param 0x08000002 seq=1 flags=0x0 "xs"
+    body code=64 stack=2 init=true locals=[!!0;class:0x01000015<!!0>;!!0] hash=7dc82983 eh=[finally(try=19+33 handler=52+10)]
+typedef 0x02000005 flags=0x100000 "" "Node`1" extends=0x01000012 outer=0x00000000 layout=-
+  gparam 0 flags=0x0 "T" constraints=[0x1b000002]
+  field 0x04000002 flags=0x6 "Val" sig=!0 offset=-1 rva=0
+  field 0x04000003 flags=0x6 "L" sig=class:0x02000005<!0> offset=-1 rva=0
+  field 0x04000004 flags=0x6 "R" sig=class:0x02000005<!0> offset=-1 rva=0
+  method 0x06000007 flags=0x86 impl=0x0 "Add" rva=8396 sig=[cc=0 this] Void(!0) import=-
+    param 0x08000003 seq=1 flags=0x0 "v"
+    body code=76 stack=4 init=true locals=[] hash=9b1145c2 eh=[]
+  method 0x06000008 flags=0x1886 impl=0x0 ".ctor" rva=8484 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=324645cb eh=[]
+typedef 0x02000006 flags=0x100108 "" "Buf" extends=0x01000011 outer=0x00000000 layout=-
+  field 0x04000005 flags=0x6 "S" sig=valuetype:0x0100001a<Int32> offset=-1 rva=0
+  method 0x06000009 flags=0x1886 impl=0x0 ".ctor" rva=8492 sig=[cc=0 this] Void(valuetype:0x0100001a<Int32>) import=-
+    param 0x08000004 seq=1 flags=0x0 "s"
+    body code=8 stack=8 init=false locals=[] hash=814d80f1 eh=[]
+  method 0x0600000a flags=0x86 impl=0x0 "Total" rva=8504 sig=[cc=0 this] Int32() import=-
+    body code=43 stack=2 init=true locals=[Int32;valuetype:0x0100001a<Int32>;Int32;Int32] hash=c9dfd1db eh=[]
+typedef 0x02000007 flags=0x100000 "" "Animal" extends=0x01000012 outer=0x00000000 layout=-
+  iface 0x1b000003
+  field 0x04000006 flags=0x6 "Name" sig=String offset=-1 rva=0
+  method 0x0600000b flags=0x1e6 impl=0x0 "CompareTo" rva=8559 sig=[cc=0 this] Int32(class:0x02000007) import=-
+    param 0x08000005 seq=1 flags=0x0 "o"
+    body code=19 stack=8 init=false locals=[] hash=07935cf2 eh=[]
+  method 0x0600000c flags=0xc6 impl=0x0 "ToString" rva=8579 sig=[cc=0 this] String() import=-
+    body code=7 stack=8 init=false locals=[] hash=95bb36d0 eh=[]
+  method 0x0600000d flags=0x1886 impl=0x0 ".ctor" rva=8587 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=324645cb eh=[]
+typedef 0x02000008 flags=0x100 "" "Op" extends=0x0100001b outer=0x00000000 layout=-
+  method 0x0600000e flags=0x1886 impl=0x3 ".ctor" rva=0 sig=[cc=0 this] Void(Object,IntPtr) import=-
+    param 0x08000006 seq=1 flags=0x0 "object"
+    param 0x08000007 seq=2 flags=0x0 "method"
+  method 0x0600000f flags=0x1c6 impl=0x3 "Invoke" rva=0 sig=[cc=0 this] Int32(Int32,Int32) import=-
+    param 0x08000008 seq=1 flags=0x0 "a"
+    param 0x08000009 seq=2 flags=0x0 "b"
+  method 0x06000010 flags=0x1c6 impl=0x3 "BeginInvoke" rva=0 sig=[cc=0 this] class:0x0100001c(Int32,Int32,class:0x0100001d,Object) import=-
+    param 0x0800000a seq=1 flags=0x0 "a"
+    param 0x0800000b seq=2 flags=0x0 "b"
+    param 0x0800000c seq=3 flags=0x0 "callback"
+    param 0x0800000d seq=4 flags=0x0 "object"
+  method 0x06000011 flags=0x1c6 impl=0x3 "EndInvoke" rva=0 sig=[cc=0 this] Int32(class:0x0100001c) import=-
+    param 0x0800000e seq=1 flags=0x0 "result"
+typedef 0x02000009 flags=0x100000 "" "P" extends=0x01000012 outer=0x00000000 layout=-
+  method 0x06000012 flags=0x91 impl=0x0 "Sum" rva=8595 sig=[cc=0] Int32(Int32[]) import=-
+    param 0x0800000f seq=1 flags=0x0 "xs"
+    body code=7 stack=8 init=false locals=[] hash=571b29b2 eh=[]
+  method 0x06000013 flags=0x91 impl=0x0 "Opt" rva=8604 sig=[cc=0] String(Int32,Int32,String) import=-
+    param 0x08000010 seq=1 flags=0x0 "a"
+    param 0x08000011 seq=2 flags=0x1010 "b"
+    param 0x08000012 seq=3 flags=0x1010 "c"
+    body code=41 stack=3 init=true locals=[valuetype:0x0100001f] hash=7138386e eh=[]
+  method 0x06000014 flags=0x91 impl=0x0 "Max" rva=8657 sig=[cc=0 generic=1] !!0(!!0,!!0) import=-
+    gparam 0 flags=0x0 "T" constraints=[0x1b000004]
+    param 0x08000013 seq=1 flags=0x0 "a"
+    param 0x08000014 seq=2 flags=0x0 "b"
+    body code=21 stack=8 init=false locals=[] hash=0f994f23 eh=[]
+  method 0x06000015 flags=0x91 impl=0x0 "Kind" rva=8679 sig=[cc=0 generic=1] String() import=-
+    gparam 0 flags=0x0 "T" constraints=[0x02000002]
+    body code=12 stack=8 init=false locals=[] hash=12fc7933 eh=[]
+  method 0x06000016 flags=0x91 impl=0x0 "Main" rva=8692 sig=[cc=0] Void() import=-
+    body code=4202 stack=8 init=true locals=[class:0x01000020<Int32>;class:0x01000021<String>;class:0x01000022<Int32>;class:0x01000023<String,Int32>;class:0x01000024<Int32>;class:0x01000025<Int32,String>;class:0x01000026<class:0x02000007>;valuetype:0x01000027<Int32,String>;valuetype:0x01000027<Int32,String>;valuetype:0x0100001a<Int32>;String;class:0x02000008;class:0x02000008;class:0x01000028<Char,String>;Object;valuetype:0x02000003;Double;Int32;valuetype:0x01000029;valuetype:0x0100002a;valuetype:0x01000027<Int32,String>;valuetype:0x01000027<Int32,String>;valuetype:0x0100002b<Int32>;valuetype:0x02000006;valuetype:0x0100001a<Int32>;Boolean;Char;class:0x0100002c] hash=9bc6f631 eh=[catch(try=3789+10 handler=3799+17 type=0x0100002d) catch(try=3817+17 handler=3834+12 type=0x0100002e) catch(try=3847+18 handler=3865+12 type=0x0100002f) catch(try=3878+17 handler=3895+13 type=0x01000030) catch(try=3909+16 handler=3925+12 type=0x01000031) catch(try=3938+17 handler=3955+38 type=0x0100002c) catch(try=3994+22 handler=4016+17 type=0x0100002e)]
+  method 0x06000017 flags=0x91 impl=0x0 "Index" rva=12996 sig=[cc=0] Int32(Int32) import=-
+    param 0x08000015 seq=1 flags=0x0 "i"
+    body code=2 stack=8 init=false locals=[] hash=626b0cb2 eh=[]
+  method 0x06000018 flags=0x1886 impl=0x0 ".ctor" rva=12999 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=324645cb eh=[]
+typedef 0x0200000a flags=0x100 "" "<PrivateImplementationDetails>" extends=0x01000012 outer=0x00000000 layout=-
+  field 0x04000007 flags=0x133 "4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D" sig=valuetype:0x0200000e offset=-1 rva=25048
+  field 0x04000008 flags=0x133 "4F6ADDC9659D6FB90FE94B6688A79F2A1FA8D36EC43F8F3E1D9B6528C448A384" sig=valuetype:0x02000011 offset=-1 rva=25064
+  field 0x04000009 flags=0x133 "CF97ADEEDB59E05BFD73A2B4C2A8885708C4F4F70C84C64B27120E72AB733B72" sig=valuetype:0x0200000f offset=-1 rva=25088
+  field 0x0400000a flags=0x133 "CF97ADEEDB59E05BFD73A2B4C2A8885708C4F4F70C84C64B27120E72AB733B724" sig=valuetype:0x02000010 offset=-1 rva=25104
+  field 0x0400000b flags=0x133 "DEC2809E6E374A6F8998DEF7721D410CA4D634F5B842BD3989C5CC94ED785DDB" sig=valuetype:0x0200000e offset=-1 rva=25120
+  field 0x0400000c flags=0x133 "EDE8EF26A097F0FD889F9F39F6F5AF921370630B164C4A4FA28EB716B2DF9269" sig=valuetype:0x0200000f offset=-1 rva=25136
+  field 0x0400000d flags=0x133 "FB003DF0FAA8532A94F11949FE74E241D4E826BAC4BCBF6951DC79DDD9099E7F" sig=valuetype:0x0200000e offset=-1 rva=25152
+typedef 0x0200000b flags=0x100183 "" "<>O" extends=0x01000012 outer=0x02000009 layout=-
+  field 0x0400000e flags=0x16 "<0>__IsUpper" sig=class:0x01000033<Char,Boolean> offset=-1 rva=0
+  field 0x0400000f flags=0x16 "<1>__WriteLine" sig=class:0x01000034<String> offset=-1 rva=0
+typedef 0x0200000c flags=0x102103 "" "<>c" extends=0x01000012 outer=0x02000009 layout=-
+  field 0x04000010 flags=0x36 "<>9" sig=class:0x0200000c offset=-1 rva=0
+  field 0x04000011 flags=0x16 "<>9__4_0" sig=class:0x01000033<Int32,Int32> offset=-1 rva=0
+  field 0x04000012 flags=0x16 "<>9__4_1" sig=class:0x01000035<class:0x02000007> offset=-1 rva=0
+  field 0x04000013 flags=0x16 "<>9__4_2" sig=class:0x01000035<Int32> offset=-1 rva=0
+  field 0x04000014 flags=0x16 "<>9__4_3" sig=class:0x01000033<String,String> offset=-1 rva=0
+  field 0x04000015 flags=0x16 "<>9__4_4" sig=class:0x02000008 offset=-1 rva=0
+  field 0x04000016 flags=0x16 "<>9__4_5" sig=class:0x02000008 offset=-1 rva=0
+  field 0x04000017 flags=0x16 "<>9__4_6" sig=class:0x01000033<Int32,class:0x01000033<Int32,Int32>> offset=-1 rva=0
+  field 0x04000018 flags=0x16 "<>9__4_7" sig=class:0x01000033<String,Char> offset=-1 rva=0
+  field 0x04000019 flags=0x16 "<>9__4_8" sig=class:0x01000033<Int32,Boolean> offset=-1 rva=0
+  field 0x0400001a flags=0x16 "<>9__4_9" sig=class:0x01000033<Int32,Int32> offset=-1 rva=0
+  field 0x0400001b flags=0x16 "<>9__4_10" sig=class:0x01000033<Int32,Int32> offset=-1 rva=0
+  field 0x0400001c flags=0x16 "<>9__4_11" sig=class:0x01000033<Int32,class:0x01000014<Int32>> offset=-1 rva=0
+  field 0x0400001d flags=0x16 "<>9__4_12" sig=class:0x01000033<Int32,Boolean> offset=-1 rva=0
+  field 0x0400001e flags=0x16 "<>9__4_13" sig=class:0x01000037<String,Int32,String> offset=-1 rva=0
+  field 0x0400001f flags=0x16 "<>9__4_14" sig=class:0x01000033<Int32,Boolean> offset=-1 rva=0
+  field 0x04000020 flags=0x16 "<>9__4_15" sig=class:0x01000033<Int32,String> offset=-1 rva=0
+  field 0x04000021 flags=0x16 "<>9__4_16" sig=class:0x01000037<String,String,String> offset=-1 rva=0
+  field 0x04000022 flags=0x16 "<>9__4_17" sig=class:0x01000033<Int32,Int32> offset=-1 rva=0
+  field 0x04000023 flags=0x16 "<>9__4_18" sig=class:0x01000033<String,Int32> offset=-1 rva=0
+  field 0x04000024 flags=0x16 "<>9__4_19" sig=class:0x01000033<String,String> offset=-1 rva=0
+  field 0x04000025 flags=0x16 "<>9__4_20" sig=class:0x01000033<Int32,Double> offset=-1 rva=0
+  method 0x06000019 flags=0x1891 impl=0x0 ".cctor" rva=13007 sig=[cc=0] Void() import=-
+    body code=11 stack=8 init=false locals=[] hash=8a787aa5 eh=[]
+  method 0x0600001a flags=0x1886 impl=0x0 ".ctor" rva=13019 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=324645cb eh=[]
+  method 0x0600001b flags=0x83 impl=0x0 "<Main>b__4_0" rva=13027 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000016 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x0600001c flags=0x83 impl=0x0 "<Main>b__4_1" rva=13032 sig=[cc=0 this] Int32(class:0x02000007,class:0x02000007) import=-
+    param 0x08000017 seq=1 flags=0x0 "a"
+    param 0x08000018 seq=2 flags=0x0 "b"
+    body code=31 stack=2 init=true locals=[Int32] hash=09ef7322 eh=[]
+  method 0x0600001d flags=0x83 impl=0x0 "<Main>b__4_2" rva=13075 sig=[cc=0 this] Int32(Int32,Int32) import=-
+    param 0x08000019 seq=1 flags=0x0 "a"
+    param 0x0800001a seq=2 flags=0x0 "b"
+    body code=4 stack=8 init=false locals=[] hash=c4fe7c51 eh=[]
+  method 0x0600001e flags=0x83 impl=0x0 "<Main>b__4_3" rva=13080 sig=[cc=0 this] String(String) import=-
+    param 0x0800001b seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x0600001f flags=0x83 impl=0x0 "<Main>b__4_4" rva=13083 sig=[cc=0 this] Int32(Int32,Int32) import=-
+    param 0x0800001c seq=1 flags=0x0 "a"
+    param 0x0800001d seq=2 flags=0x0 "b"
+    body code=4 stack=8 init=false locals=[] hash=a43b1c48 eh=[]
+  method 0x06000020 flags=0x83 impl=0x0 "<Main>b__4_5" rva=13088 sig=[cc=0 this] Int32(Int32,Int32) import=-
+    param 0x0800001e seq=1 flags=0x0 "a"
+    param 0x0800001f seq=2 flags=0x0 "b"
+    body code=4 stack=8 init=false locals=[] hash=406dfa72 eh=[]
+  method 0x06000021 flags=0x83 impl=0x0 "<Main>b__4_6" rva=13093 sig=[cc=0 this] class:0x01000033<Int32,Int32>(Int32) import=-
+    param 0x08000020 seq=1 flags=0x0 "a"
+    body code=24 stack=8 init=false locals=[] hash=97895fac eh=[]
+  method 0x06000022 flags=0x83 impl=0x0 "<Main>b__4_7" rva=13118 sig=[cc=0 this] Char(String) import=-
+    param 0x08000021 seq=1 flags=0x0 "s"
+    body code=8 stack=8 init=false locals=[] hash=791dba50 eh=[]
+  method 0x06000023 flags=0x83 impl=0x0 "<Main>b__4_8" rva=13127 sig=[cc=0 this] Boolean(Int32) import=-
+    param 0x08000022 seq=1 flags=0x0 "x"
+    body code=7 stack=8 init=false locals=[] hash=4ba2ab9f eh=[]
+  method 0x06000024 flags=0x83 impl=0x0 "<Main>b__4_9" rva=13135 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000023 seq=1 flags=0x0 "x"
+    body code=4 stack=8 init=false locals=[] hash=a3d7cfe6 eh=[]
+  method 0x06000025 flags=0x83 impl=0x0 "<Main>b__4_10" rva=13140 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000024 seq=1 flags=0x0 "x"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x06000026 flags=0x83 impl=0x0 "<Main>b__4_11" rva=13143 sig=[cc=0 this] class:0x01000014<Int32>(Int32) import=-
+    param 0x08000025 seq=1 flags=0x0 "x"
+    body code=15 stack=8 init=false locals=[] hash=748b059d eh=[]
+  method 0x06000027 flags=0x83 impl=0x0 "<Main>b__4_12" rva=13159 sig=[cc=0 this] Boolean(Int32) import=-
+    param 0x08000026 seq=1 flags=0x0 "x"
+    body code=5 stack=8 init=false locals=[] hash=849e7d14 eh=[]
+  method 0x06000028 flags=0x83 impl=0x0 "<Main>b__4_13" rva=13165 sig=[cc=0 this] String(String,Int32) import=-
+    param 0x08000027 seq=1 flags=0x0 "s"
+    param 0x08000028 seq=2 flags=0x0 "n"
+    body code=14 stack=8 init=false locals=[] hash=dd06159b eh=[]
+  method 0x06000029 flags=0x83 impl=0x0 "<Main>b__4_14" rva=13180 sig=[cc=0 this] Boolean(Int32) import=-
+    param 0x08000029 seq=1 flags=0x0 "i"
+    body code=7 stack=8 init=false locals=[] hash=a968d1a8 eh=[]
+  method 0x0600002a flags=0x83 impl=0x0 "<Main>b__4_15" rva=13188 sig=[cc=0 this] String(Int32) import=-
+    param 0x0800002a seq=1 flags=0x0 "i"
+    body code=13 stack=8 init=false locals=[] hash=cf7fa33f eh=[]
+  method 0x0600002b flags=0x83 impl=0x0 "<Main>b__4_16" rva=13202 sig=[cc=0 this] String(String,String) import=-
+    param 0x0800002b seq=1 flags=0x0 "a"
+    param 0x0800002c seq=2 flags=0x0 "b"
+    body code=8 stack=8 init=false locals=[] hash=fc0f24c1 eh=[]
+  method 0x0600002c flags=0x83 impl=0x0 "<Main>b__4_17" rva=13211 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x0800002d seq=1 flags=0x0 "x"
+    body code=3 stack=8 init=false locals=[] hash=8cd2fc2a eh=[]
+  method 0x0600002d flags=0x83 impl=0x0 "<Main>b__4_18" rva=13215 sig=[cc=0 this] Int32(String) import=-
+    param 0x0800002e seq=1 flags=0x0 "s"
+    body code=7 stack=8 init=false locals=[] hash=d8a9d7e0 eh=[]
+  method 0x0600002e flags=0x83 impl=0x0 "<Main>b__4_19" rva=13223 sig=[cc=0 this] String(String) import=-
+    param 0x0800002f seq=1 flags=0x0 "s"
+    body code=2 stack=8 init=false locals=[] hash=95560023 eh=[]
+  method 0x0600002f flags=0x83 impl=0x0 "<Main>b__4_20" rva=13226 sig=[cc=0 this] Double(Int32) import=-
+    param 0x08000030 seq=1 flags=0x0 "x"
+    body code=13 stack=8 init=false locals=[] hash=66de834d eh=[]
+typedef 0x0200000d flags=0x100103 "" "<>c__DisplayClass4_0" extends=0x01000012 outer=0x02000009 layout=-
+  field 0x04000026 flags=0x6 "a" sig=Int32 offset=-1 rva=0
+  method 0x06000030 flags=0x1886 impl=0x0 ".ctor" rva=13240 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=324645cb eh=[]
+  method 0x06000031 flags=0x83 impl=0x0 "<Main>b__21" rva=13248 sig=[cc=0 this] Int32(Int32) import=-
+    param 0x08000031 seq=1 flags=0x0 "b"
+    body code=9 stack=8 init=false locals=[] hash=42fe7996 eh=[]
+typedef 0x0200000e flags=0x115 "" "__StaticArrayInitTypeSize=12" extends=0x01000011 outer=0x0200000a layout=1/12
+typedef 0x0200000f flags=0x115 "" "__StaticArrayInitTypeSize=16" extends=0x01000011 outer=0x0200000a layout=1/16
+typedef 0x02000010 flags=0x115 "" "__StaticArrayInitTypeSize=16_Align=4" extends=0x01000011 outer=0x0200000a layout=4/16
+typedef 0x02000011 flags=0x115 "" "__StaticArrayInitTypeSize=20" extends=0x01000011 outer=0x0200000a layout=1/20
+typespec 0x1b000001 class:0x01000013<!!0>
+typespec 0x1b000002 class:0x01000016<!0>
+typespec 0x1b000003 class:0x01000016<class:0x02000007>
+typespec 0x1b000004 class:0x01000016<!!0>
+typespec 0x1b000005 !!0
+typespec 0x1b000006 class:0x0100003a<!!0>
+typespec 0x1b000007 class:0x01000014<!!0>
+typespec 0x1b000008 class:0x01000015<!!0>
+typespec 0x1b000009 class:0x0100003b<!!0,!!0,!!0>
+typespec 0x1b00000a class:0x02000005<!0>
+typespec 0x1b00000b !0
+typespec 0x1b00000c valuetype:0x0100001a<Int32>
+typespec 0x1b00000d class:0x01000020<Int32>
+typespec 0x1b00000e class:0x01000021<String>
+typespec 0x1b00000f class:0x01000022<Int32>
+typespec 0x1b000010 class:0x01000023<String,Int32>
+typespec 0x1b000011 class:0x01000024<Int32>
+typespec 0x1b000012 class:0x01000025<Int32,String>
+typespec 0x1b000013 class:0x01000047<Int32>
+typespec 0x1b000014 class:0x01000033<Int32,Int32>
+typespec 0x1b000015 class:0x0100004a<String,Int32>
+typespec 0x1b000016 class:0x01000026<class:0x02000007>
+typespec 0x1b000017 class:0x01000035<class:0x02000007>
+typespec 0x1b000018 class:0x01000035<Int32>
+typespec 0x1b000019 class:0x01000033<String,String>
+typespec 0x1b00001a valuetype:0x0100004e<Int32>
+typespec 0x1b00001b valuetype:0x01000027<Int32,String>
+typespec 0x1b00001c class:0x01000050<Int32,Int32>
+typespec 0x1b00001d valuetype:0x0100002b<Int32>
+typespec 0x1b00001e class:0x01000033<Char,Boolean>
+typespec 0x1b00001f class:0x01000033<Int32,class:0x01000033<Int32,Int32>>
+typespec 0x1b000020 class:0x01000034<String>
+typespec 0x1b000021 class:0x01000033<String,Char>
+typespec 0x1b000022 class:0x01000028<Char,String>
+typespec 0x1b000023 class:0x01000033<Int32,Boolean>
+typespec 0x1b000024 class:0x01000033<Int32,class:0x01000014<Int32>>
+typespec 0x1b000025 class:0x01000037<String,Int32,String>
+typespec 0x1b000026 class:0x01000033<Int32,String>
+typespec 0x1b000027 class:0x01000037<String,String,String>
+typespec 0x1b000028 class:0x01000033<String,Int32>
+typespec 0x1b000029 class:0x01000033<Int32,Double>
+typespec 0x1b00002a class:0x0100005e<Int32,Int32>
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000004 parent=0x01000004 ".ctor" method [cc=0 this] Void(valuetype:0x01000005)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000c ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void(valuetype:0x0100000d)
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000e parent=0x01000010 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000f parent=0x01000017 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000010 parent=0x01000018 ".ctor" method [cc=0 this] Void(String,Boolean)
+memberref 0x0a000011 parent=0x01000019 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000012 parent=0x0100001e ".ctor" method [cc=0 this] Void()
+memberref 0x0a000013 parent=0x01000032 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000014 parent=0x01000036 ".ctor" method [cc=0 this] Void(Byte[])
+memberref 0x0a000015 parent=0x01000038 ".ctor" method [cc=0 this] Void(Byte)
+memberref 0x0a000016 parent=0x01000039 "Concat" method [cc=0] String(String,String)
+memberref 0x0a000017 parent=0x1b000006 "get_Zero" method [cc=0] !0()
+memberref 0x0a000018 parent=0x1b000007 "GetEnumerator" method [cc=0 this] class:0x01000015<!0>()
+memberref 0x0a000019 parent=0x1b000008 "get_Current" method [cc=0 this] !0()
+memberref 0x0a00001a parent=0x1b000009 "op_Addition" method [cc=0] !2(!0,!1)
+memberref 0x0a00001b parent=0x0100003c "MoveNext" method [cc=0 this] Boolean()
+memberref 0x0a00001c parent=0x0100003d "Dispose" method [cc=0 this] Void()
+memberref 0x0a00001d parent=0x1b00000a "Val" field !0
+memberref 0x0a00001e parent=0x1b000002 "CompareTo" method [cc=0 this] Int32(!0)
+memberref 0x0a00001f parent=0x1b00000a "L" field class:0x02000005<!0>
+memberref 0x0a000020 parent=0x1b00000a ".ctor" method [cc=0 this] Void()
+memberref 0x0a000021 parent=0x1b00000a "R" field class:0x02000005<!0>
+memberref 0x0a000022 parent=0x01000012 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000023 parent=0x1b00000c "get_Item" method [cc=0 this] !0&(Int32)
+memberref 0x0a000024 parent=0x1b00000c "get_Length" method [cc=0 this] Int32()
+memberref 0x0a000025 parent=0x01000039 "Compare" method [cc=0] Int32(String,String,valuetype:0x0100003e)
+memberref 0x0a000026 parent=0x0100003f "Sum" method [cc=0] Int32(class:0x01000014<Int32>)
+memberref 0x0a000027 parent=0x0100001f ".ctor" method [cc=0 this] Void(Int32,Int32)
+memberref 0x0a000028 parent=0x0100001f "AppendFormatted" method [cc=0 this generic=1] Void(!!0)
+memberref 0x0a000029 parent=0x0100001f "AppendFormatted" method [cc=0 this] Void(String)
+memberref 0x0a00002a parent=0x0100001f "ToStringAndClear" method [cc=0 this] String()
+memberref 0x0a00002b parent=0x1b000004 "CompareTo" method [cc=0 this] Int32(!0)
+memberref 0x0a00002c parent=0x01000040 "ToString" method [cc=0 this] String()
+memberref 0x0a00002d parent=0x01000042 "InitializeArray" method [cc=0] Void(class:0x01000043,valuetype:0x01000044)
+memberref 0x0a00002e parent=0x01000041 "ToString" method [cc=0 this] String()
+memberref 0x0a00002f parent=0x01000039 "Concat" method [cc=0] String(String[])
+memberref 0x0a000030 parent=0x01000045 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000031 parent=0x1b00000d ".ctor" method [cc=0 this] Void()
+memberref 0x0a000032 parent=0x1b00000d "Push" method [cc=0 this] Void(!0)
+memberref 0x0a000033 parent=0x1b00000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a000034 parent=0x1b00000e "Enqueue" method [cc=0 this] Void(!0)
+memberref 0x0a000035 parent=0x1b00000f ".ctor" method [cc=0 this] Void()
+memberref 0x0a000036 parent=0x1b00000f "Add" method [cc=0 this] Boolean(!0)
+memberref 0x0a000037 parent=0x1b000010 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000038 parent=0x1b000010 "set_Item" method [cc=0 this] Void(!0,!1)
+memberref 0x0a000039 parent=0x1b000011 ".ctor" method [cc=0 this] Void(class:0x01000014<!0>)
+memberref 0x0a00003a parent=0x1b000012 ".ctor" method [cc=0 this] Void()
+memberref 0x0a00003b parent=0x1b000012 "set_Item" method [cc=0 this] Void(!0,!1)
+memberref 0x0a00003c parent=0x1b00000d "Pop" method [cc=0 this] !0()
+memberref 0x0a00003d parent=0x1b00000e "Dequeue" method [cc=0 this] !0()
+memberref 0x0a00003e parent=0x1b00000f "get_Count" method [cc=0 this] Int32()
+memberref 0x0a00003f parent=0x01000039 "Join" method [cc=0 generic=1] String(String,class:0x01000014<!!0>)
+memberref 0x0a000040 parent=0x1b000011 "get_Last" method [cc=0 this] class:0x01000047<!0>()
+memberref 0x0a000041 parent=0x1b000013 "get_Value" method [cc=0 this] !0()
+memberref 0x0a000042 parent=0x1b000012 "get_Keys" method [cc=0 this] class:0x01000048<!0>()
+memberref 0x0a000043 parent=0x1b000014 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000044 parent=0x0100003f "OrderBy" method [cc=0 generic=2] class:0x01000049<!!0>(class:0x01000014<!!0>,class:0x01000033<!!0,!!1>)
+memberref 0x0a000045 parent=0x1b000015 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000046 parent=0x1b000015 "Enqueue" method [cc=0 this] Void(!0,!1)
+memberref 0x0a000047 parent=0x1b000015 "Dequeue" method [cc=0 this] !0()
+memberref 0x0a000048 parent=0x1b000016 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000049 parent=0x1b000016 "Add" method [cc=0 this] Void(!0)
+memberref 0x0a00004a parent=0x1b000016 "Sort" method [cc=0 this] Void()
+memberref 0x0a00004b parent=0x1b000017 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00004c parent=0x1b000016 "Sort" method [cc=0 this] Void(class:0x01000035<!0>)
+memberref 0x0a00004d parent=0x1b000018 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00004e parent=0x01000043 "Sort" method [cc=0 generic=1] Void(!!0[],class:0x01000035<!!0>)
+memberref 0x0a00004f parent=0x1b000019 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000050 parent=0x0100004b "get_OrdinalIgnoreCase" method [cc=0] class:0x0100004b()
+memberref 0x0a000051 parent=0x0100003f "OrderBy" method [cc=0 generic=2] class:0x01000049<!!0>(class:0x01000014<!!0>,class:0x01000033<!!0,!!1>,class:0x0100004c<!!1>)
+memberref 0x0a000052 parent=0x01000039 "Join" method [cc=0] String(String,class:0x01000014<String>)
+memberref 0x0a000053 parent=0x01000029 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000054 parent=0x01000029 "op_Implicit" method [cc=0] valuetype:0x01000029(Int32)
+memberref 0x0a000055 parent=0x01000029 "op_Multiply" method [cc=0] valuetype:0x01000029(valuetype:0x01000029,valuetype:0x01000029)
+memberref 0x0a000056 parent=0x01000012 "ToString" method [cc=0 this] String()
+memberref 0x0a000057 parent=0x01000029 "Parse" method [cc=0] valuetype:0x01000029(String)
+memberref 0x0a000058 parent=0x01000029 "op_Modulus" method [cc=0] valuetype:0x01000029(valuetype:0x01000029,valuetype:0x01000029)
+memberref 0x0a000059 parent=0x01000029 "Pow" method [cc=0] valuetype:0x01000029(valuetype:0x01000029,Int32)
+memberref 0x0a00005a parent=0x01000029 "op_Division" method [cc=0] valuetype:0x01000029(valuetype:0x01000029,valuetype:0x01000029)
+memberref 0x0a00005b parent=0x01000029 "get_Sign" method [cc=0 this] Int32()
+memberref 0x0a00005c parent=0x0100004d ".ctor" method [cc=0 this] Void(Double,Double)
+memberref 0x0a00005d parent=0x0100004d "op_Multiply" method [cc=0] valuetype:0x0100004d(valuetype:0x0100004d,valuetype:0x0100004d)
+memberref 0x0a00005e parent=0x01000045 "WriteLine" method [cc=0] Void(Object)
+memberref 0x0a00005f parent=0x0100002a ".ctor" method [cc=0 this] Void(Single,Single,Single)
+memberref 0x0a000060 parent=0x0100002a "Length" method [cc=0 this] Single()
+memberref 0x0a000061 parent=0x01000045 "WriteLine" method [cc=0] Void(Single)
+memberref 0x0a000062 parent=0x1b00001a "get_Count" method [cc=0] Int32()
+memberref 0x0a000063 parent=0x01000045 "WriteLine" method [cc=0] Void(Boolean)
+memberref 0x0a000064 parent=0x1b00001b ".ctor" method [cc=0 this] Void(!0,!1)
+memberref 0x0a000065 parent=0x1b00001b "Item1" field !0
+memberref 0x0a000066 parent=0x1b00001b "Item2" field !1
+memberref 0x0a000067 parent=0x01000039 "op_Equality" method [cc=0] Boolean(String,String)
+memberref 0x0a000068 parent=0x1b00001b "CompareTo" method [cc=0 this] Int32(valuetype:0x01000027<!0,!1>)
+memberref 0x0a000069 parent=0x01000045 "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a00006a parent=0x0100004f "Create" method [cc=0 generic=2] class:0x01000050<!!0,!!1>(!!0,!!1)
+memberref 0x0a00006b parent=0x1b00001c "get_Item2" method [cc=0 this] !1()
+memberref 0x0a00006c parent=0x01000042 "CreateSpan" method [cc=0 generic=1] valuetype:0x0100002b<!!0>(valuetype:0x01000044)
+memberref 0x0a00006d parent=0x1b00001d "get_Item" method [cc=0 this] modreq(0x01000051) !0&(Int32)
+memberref 0x0a00006e parent=0x1b00000c ".ctor" method [cc=0 this] Void(Void*,Int32)
+memberref 0x0a00006f parent=0x1b00000c "Slice" method [cc=0 this] valuetype:0x0100001a<!0>(Int32,Int32)
+memberref 0x0a000070 parent=0x1b00000c "ToArray" method [cc=0 this] !0[]()
+memberref 0x0a000071 parent=0x1b00000c "op_Implicit" method [cc=0] valuetype:0x0100002b<!0>(valuetype:0x0100001a<!0>)
+memberref 0x0a000072 parent=0x01000052 "IndexOf" method [cc=0 generic=1] Int32(valuetype:0x0100002b<!!0>,!!0)
+memberref 0x0a000073 parent=0x01000052 "SequenceEqual" method [cc=0 generic=1] Boolean(valuetype:0x0100002b<!!0>,valuetype:0x0100002b<!!0>)
+memberref 0x0a000074 parent=0x01000053 "ToString" method [cc=0 this] String()
+memberref 0x0a000075 parent=0x01000039 "Split" method [cc=0 this] String[](Char,valuetype:0x01000054)
+memberref 0x0a000076 parent=0x01000039 "Join" method [cc=0] String(String,String[])
+memberref 0x0a000077 parent=0x01000039 "Contains" method [cc=0 this] Boolean(String)
+memberref 0x0a000078 parent=0x01000039 "StartsWith" method [cc=0 this] Boolean(String)
+memberref 0x0a000079 parent=0x01000039 "Substring" method [cc=0 this] String(Int32,Int32)
+memberref 0x0a00007a parent=0x01000039 "LastIndexOf" method [cc=0 this] Int32(Char)
+memberref 0x0a00007b parent=0x01000039 "ToCharArray" method [cc=0 this] Char[]()
+memberref 0x0a00007c parent=0x01000055 "IsUpper" method [cc=0] Boolean(Char)
+memberref 0x0a00007d parent=0x1b00001e ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00007e parent=0x0100003f "Count" method [cc=0 generic=1] Int32(class:0x01000014<!!0>,class:0x01000033<!!0,Boolean>)
+memberref 0x0a00007f parent=0x0100003f "Reverse" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>)
+memberref 0x0a000080 parent=0x01000039 "Concat" method [cc=0 generic=1] String(class:0x01000014<!!0>)
+memberref 0x0a000081 parent=0x01000039 "Normalize" method [cc=0 this] String()
+memberref 0x0a000082 parent=0x01000039 "IsNullOrWhiteSpace" method [cc=0] Boolean(String)
+memberref 0x0a000083 parent=0x01000039 "Replace" method [cc=0 this] String(String,String)
+memberref 0x0a000084 parent=0x01000039 "PadRight" method [cc=0 this] String(Int32,Char)
+memberref 0x0a000085 parent=0x01000039 "get_Chars" method [cc=0 this] Char(Int32)
+memberref 0x0a000086 parent=0x01000055 "ToString" method [cc=0 this] String()
+memberref 0x0a000087 parent=0x01000039 "ToUpperInvariant" method [cc=0 this] String()
+memberref 0x0a000088 parent=0x01000055 "ConvertFromUtf32" method [cc=0] String(Int32)
+memberref 0x0a000089 parent=0x01000039 "get_Length" method [cc=0 this] Int32()
+memberref 0x0a00008a parent=0x01000056 "get_UTF8" method [cc=0] class:0x01000056()
+memberref 0x0a00008b parent=0x01000056 "GetBytes" method [cc=0 this] Byte[](String)
+memberref 0x0a00008c parent=0x01000056 "GetString" method [cc=0 this] String(Byte[])
+memberref 0x0a00008d parent=0x01000058 "Combine" method [cc=0] class:0x01000058(class:0x01000058,class:0x01000058)
+memberref 0x0a00008e parent=0x01000058 "GetInvocationList" method [cc=0 this] class:0x01000058[]()
+memberref 0x0a00008f parent=0x01000039 "Concat" method [cc=0] String(String,String,String)
+memberref 0x0a000090 parent=0x1b00001f ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000091 parent=0x1b00001f "Invoke" method [cc=0 this] !1(!0)
+memberref 0x0a000092 parent=0x1b000014 "Invoke" method [cc=0 this] !1(!0)
+memberref 0x0a000093 parent=0x1b000020 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000094 parent=0x1b000020 "Invoke" method [cc=0 this] Void(!0)
+memberref 0x0a000095 parent=0x1b000021 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a000096 parent=0x0100003f "ToLookup" method [cc=0 generic=2] class:0x01000028<!!1,!!0>(class:0x01000014<!!0>,class:0x01000033<!!0,!!1>)
+memberref 0x0a000097 parent=0x1b000022 "get_Item" method [cc=0 this] class:0x01000014<!1>(!0)
+memberref 0x0a000098 parent=0x0100003f "Count" method [cc=0 generic=1] Int32(class:0x01000014<!!0>)
+memberref 0x0a000099 parent=0x1b000023 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00009a parent=0x0100003f "Where" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>,class:0x01000033<!!0,Boolean>)
+memberref 0x0a00009b parent=0x0100003f "Select" method [cc=0 generic=2] class:0x01000014<!!1>(class:0x01000014<!!0>,class:0x01000033<!!0,!!1>)
+memberref 0x0a00009c parent=0x0100003f "First" method [cc=0 generic=1] !!0(class:0x01000014<!!0>)
+memberref 0x0a00009d parent=0x1b000024 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a00009e parent=0x0100003f "SelectMany" method [cc=0 generic=2] class:0x01000014<!!1>(class:0x01000014<!!0>,class:0x01000033<!!0,class:0x01000014<!!1>>)
+memberref 0x0a00009f parent=0x0100003f "Skip" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>,Int32)
+memberref 0x0a0000a0 parent=0x0100003f "Take" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>,Int32)
+memberref 0x0a0000a1 parent=0x0100003f "Distinct" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>)
+memberref 0x0a0000a2 parent=0x0100003f "Concat" method [cc=0 generic=1] class:0x01000014<!!0>(class:0x01000014<!!0>,class:0x01000014<!!0>)
+memberref 0x0a0000a3 parent=0x0100003f "Contains" method [cc=0 generic=1] Boolean(class:0x01000014<!!0>,!!0)
+memberref 0x0a0000a4 parent=0x0100003f "All" method [cc=0 generic=1] Boolean(class:0x01000014<!!0>,class:0x01000033<!!0,Boolean>)
+memberref 0x0a0000a5 parent=0x1b000025 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a0000a6 parent=0x0100003f "Zip" method [cc=0 generic=3] class:0x01000014<!!2>(class:0x01000014<!!0>,class:0x01000014<!!1>,class:0x01000037<!!0,!!1,!!2>)
+memberref 0x0a0000a7 parent=0x0100003f "Last" method [cc=0 generic=1] !!0(class:0x01000014<!!0>)
+memberref 0x0a0000a8 parent=0x0100003f "Range" method [cc=0] class:0x01000014<Int32>(Int32,Int32)
+memberref 0x0a0000a9 parent=0x1b000026 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a0000aa parent=0x0100003f "Repeat" method [cc=0 generic=1] class:0x01000014<!!0>(!!0,Int32)
+memberref 0x0a0000ab parent=0x1b000027 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a0000ac parent=0x0100003f "Aggregate" method [cc=0 generic=1] !!0(class:0x01000014<!!0>,class:0x01000037<!!0,!!0,!!0>)
+memberref 0x0a0000ad parent=0x0100003f "MaxBy" method [cc=0 generic=2] !!0(class:0x01000014<!!0>,class:0x01000033<!!0,!!1>)
+memberref 0x0a0000ae parent=0x1b000028 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a0000af parent=0x0100003f "ThenBy" method [cc=0 generic=2] class:0x01000049<!!0>(class:0x01000049<!!0>,class:0x01000033<!!0,!!1>)
+memberref 0x0a0000b0 parent=0x1b000029 ".ctor" method [cc=0 this] Void(Object,IntPtr)
+memberref 0x0a0000b1 parent=0x0100003f "Sum" method [cc=0 generic=1] Double(class:0x01000014<!!0>,class:0x01000033<!!0,Double>)
+memberref 0x0a0000b2 parent=0x01000012 "GetType" method [cc=0 this] class:0x01000059()
+memberref 0x0a0000b3 parent=0x0100005a "get_Name" method [cc=0 this] String()
+memberref 0x0a0000b4 parent=0x01000012 "Equals" method [cc=0 this] Boolean(Object)
+memberref 0x0a0000b5 parent=0x0100005c "ToString" method [cc=0 this] String(String,class:0x0100005d)
+memberref 0x0a0000b6 parent=0x0100002c "GetType" method [cc=0 this] class:0x01000059()
+memberref 0x0a0000b7 parent=0x01000041 "Parse" method [cc=0] Int32(String)
+memberref 0x0a0000b8 parent=0x0100002c "get_Message" method [cc=0 this] String()
+memberref 0x0a0000b9 parent=0x1b00002a ".ctor" method [cc=0 this] Void()
+memberref 0x0a0000ba parent=0x1b00002a "get_Item" method [cc=0 this] !1(!0)
+memberref 0x0a0000bb parent=0x0100005f "ToInt32" method [cc=0] Int32(String)
+memberref 0x0a0000bc parent=0x01000060 "Parse" method [cc=0] valuetype:0x01000060(String)
+memberref 0x0a0000bd parent=0x01000061 "GetCommandLineArgs" method [cc=0] String[]()
+memberref 0x0a0000be parent=0x01000061 "GetEnvironmentVariable" method [cc=0] String(String)
+memberref 0x0a0000bf parent=0x01000045 "get_Error" method [cc=0] class:0x01000062()
+memberref 0x0a0000c0 parent=0x01000062 "WriteLine" method [cc=0 this] Void(String)
+memberref 0x0a0000c1 parent=0x01000045 "get_Out" method [cc=0] class:0x01000062()
+memberref 0x0a0000c2 parent=0x01000062 "Flush" method [cc=0 this] Void()
+memberref 0x0a0000c3 parent=0x01000045 "Write" method [cc=0] Void(Char)
+memberref 0x0a0000c4 parent=0x01000045 "Write" method [cc=0] Void(Single)
+memberref 0x0a0000c5 parent=0x01000045 "Write" method [cc=0] Void(Boolean)
+memberref 0x0a0000c6 parent=0x01000045 "WriteLine" method [cc=0] Void()
+memberref 0x0a0000c7 parent=0x01000045 "WriteLine" method [cc=0] Void(String,Object,Object,Object)
+memberref 0x0a0000c8 parent=0x01000063 "Collect" method [cc=0] Void()
+memberref 0x0a0000c9 parent=0x01000063 "GetTotalMemory" method [cc=0] Int64(Boolean)
+memberref 0x0a0000ca parent=0x01000063 "CollectionCount" method [cc=0] Int32(Int32)
+memberref 0x0a0000cb parent=0x01000041 "CompareTo" method [cc=0 this] Int32(Int32)
+memberref 0x0a0000cc parent=0x01000041 "ToString" method [cc=0 this] String(String)
+methodspec 0x2b000001 method=0x0a000028 args=[Int32]
+methodspec 0x2b000002 method=0x06000015 args=[valuetype:0x02000003]
+methodspec 0x2b000003 method=0x06000006 args=[Int32]
+methodspec 0x2b000004 method=0x06000006 args=[Double]
+methodspec 0x2b000005 method=0x06000014 args=[String]
+methodspec 0x2b000006 method=0x06000014 args=[Int32]
+methodspec 0x2b000007 method=0x0a00003f args=[valuetype:0x01000046<String,Int32>]
+methodspec 0x2b000008 method=0x0a00003f args=[Int32]
+methodspec 0x2b000009 method=0x0a000044 args=[Int32;Int32]
+methodspec 0x2b00000a method=0x0a00003f args=[class:0x02000007]
+methodspec 0x2b00000b method=0x0a00004e args=[Int32]
+methodspec 0x2b00000c method=0x0a000051 args=[String;String]
+methodspec 0x2b00000d method=0x0a00006a args=[Int32;Int32]
+methodspec 0x2b00000e method=0x0a00006c args=[Int32]
+methodspec 0x2b00000f method=0x0a000072 args=[Int32]
+methodspec 0x2b000010 method=0x0a000073 args=[Int32]
+methodspec 0x2b000011 method=0x0a00007e args=[Char]
+methodspec 0x2b000012 method=0x0a00007f args=[Char]
+methodspec 0x2b000013 method=0x0a000080 args=[Char]
+methodspec 0x2b000014 method=0x0a000096 args=[String;Char]
+methodspec 0x2b000015 method=0x0a000098 args=[String]
+methodspec 0x2b000016 method=0x0a00009a args=[Int32]
+methodspec 0x2b000017 method=0x0a00009b args=[Int32;Int32]
+methodspec 0x2b000018 method=0x0a00009c args=[Int32]
+methodspec 0x2b000019 method=0x0a00009e args=[Int32;Int32]
+methodspec 0x2b00001a method=0x0a000098 args=[Int32]
+methodspec 0x2b00001b method=0x0a00009f args=[Int32]
+methodspec 0x2b00001c method=0x0a0000a0 args=[Int32]
+methodspec 0x2b00001d method=0x0a00007f args=[Int32]
+methodspec 0x2b00001e method=0x0a0000a1 args=[Int32]
+methodspec 0x2b00001f method=0x0a0000a2 args=[Int32]
+methodspec 0x2b000020 method=0x0a0000a3 args=[Int32]
+methodspec 0x2b000021 method=0x0a0000a4 args=[Int32]
+methodspec 0x2b000022 method=0x0a0000a6 args=[String;Int32;String]
+methodspec 0x2b000023 method=0x0a0000a7 args=[String]
+methodspec 0x2b000024 method=0x0a00009b args=[Int32;String]
+methodspec 0x2b000025 method=0x0a0000a0 args=[String]
+methodspec 0x2b000026 method=0x0a0000aa args=[String]
+methodspec 0x2b000027 method=0x0a0000ac args=[String]
+methodspec 0x2b000028 method=0x0a0000ad args=[Int32;Int32]
+methodspec 0x2b000029 method=0x0a000044 args=[String;Int32]
+methodspec 0x2b00002a method=0x0a0000af args=[String;String]
+methodspec 0x2b00002b method=0x0a0000b1 args=[Int32]
+standalone 0x11000001 locals [!!0;class:0x01000015<!!0>;!!0]
+standalone 0x11000002 locals [Int32;valuetype:0x0100001a<Int32>;Int32;Int32]
+standalone 0x11000003 locals [valuetype:0x0100001f]
+standalone 0x11000004 locals [class:0x01000020<Int32>;class:0x01000021<String>;class:0x01000022<Int32>;class:0x01000023<String,Int32>;class:0x01000024<Int32>;class:0x01000025<Int32,String>;class:0x01000026<class:0x02000007>;valuetype:0x01000027<Int32,String>;valuetype:0x01000027<Int32,String>;valuetype:0x0100001a<Int32>;String;class:0x02000008;class:0x02000008;class:0x01000028<Char,String>;Object;valuetype:0x02000003;Double;Int32;valuetype:0x01000029;valuetype:0x0100002a;valuetype:0x01000027<Int32,String>;valuetype:0x01000027<Int32,String>;valuetype:0x0100002b<Int32>;valuetype:0x02000006;valuetype:0x0100001a<Int32>;Boolean;Char;class:0x0100002c]
+standalone 0x11000005 locals [Int32]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000d fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000e fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[8] named=[]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[2] named=[]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["breadth"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["Release"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["1.0.0+0964c4de364a5589dc6bccab7491a4fd386795b6"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["breadth"] named=[]
+attr 0x0c00000d parent=0x20000001 ctor=0x0a00000b fixed=["breadth"] named=[]
+attr 0x0c00000e parent=0x02000004 ctor=0x0a000001 fixed=[] named=[]
+attr 0x0c00000f parent=0x06000005 ctor=0x0a000001 fixed=[] named=[]
+attr 0x0c000010 parent=0x06000006 ctor=0x0a000001 fixed=[] named=[]
+attr 0x0c000011 parent=0x02000006 ctor=0x0a00000f fixed=[] named=[]
+attr 0x0c000012 parent=0x02000006 ctor=0x0a000010 fixed=["Types with embedded references are not supported in this version of your compiler.",true] named=[]
+attr 0x0c000013 parent=0x02000006 ctor=0x0a000011 fixed=["RefStructs"] named=[]
+attr 0x0c000014 parent=0x0200000a ctor=0x0a000013 fixed=[] named=[]
+attr 0x0c000015 parent=0x0200000b ctor=0x0a000013 fixed=[] named=[]
+attr 0x0c000016 parent=0x0200000c ctor=0x0a000013 fixed=[] named=[]
+attr 0x0c000017 parent=0x0200000d ctor=0x0a000013 fixed=[] named=[]
+attr 0x0c000018 parent=0x0800000f ctor=0x0a000012 fixed=[] named=[]
+attr 0x0c000019 parent=0x0400001c ctor=0x0a000014 fixed=[[0,1]] named=[]
+attr 0x0c00001a parent=0x06000026 ctor=0x0a000015 fixed=[1] named=[]

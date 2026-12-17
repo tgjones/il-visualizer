@@ -241,11 +241,11 @@ milestones:
 
 This is the riskiest milestone. Do it before polishing anything earlier.
 
-- [ ] Startup: set up the minimum state CoreLib expects, without running the real runtime startup
-- [ ] Intrinsics and internal calls for strings, spans, `Unsafe`, `Interlocked`, `Math` and `RuntimeHelpers`
-- [ ] Type objects, `EqualityComparer<T>.Default` and `Comparer<T>.Default`
-- [ ] Real `Console` output and input, over our `SystemNative_*` calls
-- [ ] Run the list, dictionary and LINQ programs, measure, and write the numbers into this plan
+- [x] Startup: set up the minimum state CoreLib expects, without running the real runtime startup
+- [x] Intrinsics and internal calls for strings, spans, `Unsafe`, `Interlocked`, `Math` and `RuntimeHelpers`
+- [x] Type objects, `EqualityComparer<T>.Default` and `Comparer<T>.Default`
+- [x] Real `Console` output and input, over our `SystemNative_*` calls
+- [x] Run the list, dictionary and LINQ programs, measure, and write the numbers into this plan
 
 **Check:** those programs match `dotnet`. Then look at:
 
@@ -256,6 +256,39 @@ This is the riskiest milestone. Do it before polishing anything earlier.
 | Time for a typical LINQ sample at full speed | under 1 s | Faster `int64` and decoded form; then compile hot methods to JavaScript |
 | Number of methods we had to write | under about 150 | Report which areas need them, and decide with the user |
 | Number of those that override real IL | under about 20 | The same |
+
+Done: `hello`, `lists`, `dictionary`, `linq`, `strings` and `input` (standard input through `Console.ReadLine`) match
+`dotnet` in output, standard error and exit code, in Debug and Release (`test/exec.output.test.ts`). `npm run bench`
+measures the gate on this machine (macOS arm64, Node 26):
+
+| Question | Target | Measured |
+|---|---|---|
+| Loaded pack to the first user instruction | under 0.5 s | 35-40 ms, of which about 21 ms is decompressing CoreLib |
+| Extra time for the first `Console.WriteLine` | under 0.1 s | under 12 ms (all of `hello`, 3,685 instructions) |
+| A LINQ sample at full speed | under 1 s | 58 ms (71,697 instructions, 1.2 M instructions/s; the first calls decode their methods) |
+| Methods we had to write | under about 150 | 144 entries, one per method name: 40 natives (internal calls and P/Invokes), 95 intrinsics (60 of them the `Math` and `MathF` one-liners), 9 overrides |
+| Overrides of real IL | under about 20 | 9, each in `src/exec/overrides.md` |
+
+The gate passes, so the design stays. Notes for the next milestones:
+
+- **The type pointer is now a real `MethodTable`** in memory (`src/mem/typetable.ts`, region 0x0180_0000), with the
+  flags, sizes, parent and element type that the libraries read. With it the real IL of `Array.Copy`, `Delegate.Combine`
+  and `Delegate.Remove` works, which removed the two delegate overrides of M3. `GetMethodTable` returns the pointer.
+- **Startup is small:** `Interpreter.start` sets `String.Empty` (the runtime sets it) and calls `AppContext.Setup` with
+  three properties (invariant globalization, predefined cultures only, base directory). Nothing else was needed. The
+  instructions of this set-up are not counted in `steps`.
+- **CoreLib on osx-arm64 has Windows-shaped code in places** (`Environment.GetEnvironmentVariable` calls
+  `kernel32!GetEnvironmentVariableW`), so P/Invokes are found by the name of their entry point (`pinvoke(...)`), not by
+  the managed name, which the generated stubs change.
+- The libraries run unchanged for strings, spans, collections, LINQ and `Console` over `SystemNative_Write`/`Read`.
+  The runtime services written in TypeScript are: hardware support reported false (`*::get_IsSupported`), `Math`,
+  object hash codes (stored in the header word, from a fixed-seed generator), random bytes (the same generator),
+  `GCHandle` and `DependentHandle` (strong until a collector exists), `SZArrayHelper` for `T[]` as `IList<T>`,
+  `String.Ctor` for `new string(...)`, the default comparers, and the `Interop.Sys` calls under `Console`.
+- A struct-returning or struct-taking native is still not supported by `invoke`; no library path needed it.
+- Not done on purpose: exceptions (M5) and the resource strings of exception messages (`SR` uses `ResourceManager`,
+  which needs manifest resources and assemblies; M5 decides how to supply them); `Random`, `DateTime` and number
+  formatting beyond what the programs use (M6).
 
 Stop here and report to the user before going on.
 

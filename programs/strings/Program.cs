@@ -1,0 +1,21 @@
+using System;
+using System.Text;
+
+string s = "Hello, World";
+Console.WriteLine(s.ToUpper() + s.ToLower());
+Console.WriteLine(s.Substring(7) + s.IndexOf("World") + s.Replace("l", "L"));
+Console.WriteLine(s.Contains("lo,") + " " + s.StartsWith("Hell") + " " + s.EndsWith("d"));
+Console.WriteLine(string.Concat("a", "b", "c") + string.Join("-", new[] { "x", "y", "z" }));
+var parts = "a,b,,c".Split(',');
+Console.WriteLine(parts.Length);
+Console.WriteLine("  trim me ".Trim() + "|");
+var sb = new StringBuilder();
+for (int i = 0; i < 5; i++) sb.Append(i).Append(';');
+Console.WriteLine(sb.ToString());
+Console.WriteLine(42 + " " + (-7) + " " + 3.5 + " " + 1234567890123L + " " + true + " " + 'c');
+Console.WriteLine($"interp {s.Length} {parts[3]}");
+ReadOnlySpan<char> span = s.AsSpan(7, 5);
+Console.WriteLine(span.ToString() + span.Length);
+Console.WriteLine(string.Compare("a", "b") + " " + (s == "Hello, World") + " " + s.GetHashCode().Equals(s.GetHashCode()));
+Console.WriteLine(int.Parse("123") + 1);
+return s.Length;

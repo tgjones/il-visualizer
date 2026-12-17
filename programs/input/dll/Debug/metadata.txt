@@ -1,0 +1,64 @@
+module "input.dll"
+rows 00:1 01:18 02:2 06:2 08:1 0a:21 0c:12 11:1 20:1 23:2
+assembly "input" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x0100000d scope=0x23000001 "System.Runtime.CompilerServices" "CompilerGeneratedAttribute"
+typeref 0x0100000e scope=0x23000001 "System" "Object"
+typeref 0x0100000f scope=0x23000001 "System" "Int32"
+typeref 0x01000010 scope=0x23000001 "System" "String"
+typeref 0x01000011 scope=0x23000002 "System" "Console"
+typeref 0x01000012 scope=0x23000001 "System.IO" "TextWriter"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100000 "" "Program" extends=0x0100000e outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "<Main>$" rva=8272 sig=[cc=0] Int32(String[]) import=-
+    param 0x08000001 seq=1 flags=0x0 "args"
+    body code=118 stack=4 init=true locals=[Int32;Int32;String;Int32;Boolean;Boolean] hash=151f386a eh=[]
+  method 0x06000002 flags=0x1886 impl=0x0 ".ctor" rva=8402 sig=[cc=0 this] Void() import=-
+    body code=8 stack=8 init=false locals=[] hash=4a666cf7 eh=[]
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000c ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000c parent=0x0100000d ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f "TryParse" method [cc=0] Boolean(String,Int32&)
+memberref 0x0a00000e parent=0x01000010 "Concat" method [cc=0] String(String,String)
+memberref 0x0a00000f parent=0x01000011 "WriteLine" method [cc=0] Void(String)
+memberref 0x0a000010 parent=0x01000011 "ReadLine" method [cc=0] String()
+memberref 0x0a000011 parent=0x0100000f "ToString" method [cc=0 this] String()
+memberref 0x0a000012 parent=0x01000010 "Concat" method [cc=0] String(String,String,String,String)
+memberref 0x0a000013 parent=0x01000011 "get_Error" method [cc=0] class:0x01000012()
+memberref 0x0a000014 parent=0x01000012 "WriteLine" method [cc=0 this] Void(String)
+memberref 0x0a000015 parent=0x0100000e ".ctor" method [cc=0 this] Void()
+standalone 0x11000001 locals [Int32;Int32;String;Int32;Boolean;Boolean]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000b fixed=[11] named=[]
+attr 0x0c000002 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000005 fixed=["input"] named=[]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+6dfc6ebd9f623833cadfc35eb94f1589420b2510"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000009 fixed=["input"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a00000a fixed=["input"] named=[]
+attr 0x0c00000c parent=0x02000002 ctor=0x0a00000c fixed=[] named=[]

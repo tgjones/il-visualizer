@@ -4,13 +4,16 @@
  * ```
  * 0x0000_0000  never valid (null and the first pages)
  * 0x0001_0000  permanent: statics, never moved
+ * 0x0180_0000  type tables: the `MethodTable` of each type, see `TypeTable`
  * 0x0200_0000  stack: frames, arguments, locals and evaluation stack slots
  * 0x0400_0000  heap: objects, allocated upwards
- * 0x8000_0000  type pointers: not memory, see `TypeSystem.typePointer`
  * ```
  */
 export const FIRST_VALID = 0x10000;
 export const PERM_START = 0x10000;
+/** The type tables: one `MethodTable` for each loaded type that an object or a type object refers to. */
+export const MT_START = 0x0180_0000;
+export const MT_END = 0x0200_0000;
 export const STACK_START = 0x0200_0000;
 export const HEAP_START = 0x0400_0000;
 /** The largest the memory may grow to; type pointers start above it. */

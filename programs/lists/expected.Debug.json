@@ -1,0 +1,5 @@
+{
+  "stdout": "count 20\n0 0 1 1 2 2 3 3 4 5 5 6 6 7 7 8 9 9 10 10 \n10,9,100,9,8,7,7,6,6,5,5,4,3,3,2,2,1,1,0,0\n2\nTrue\napple banana fig pear\nfig pear apple banana\ncb2\nsum 30\nset 7\n1,3,5,9\n3\n",
+  "exitCode": 20,
+  "unhandledException": null
+}

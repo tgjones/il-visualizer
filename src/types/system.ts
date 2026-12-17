@@ -89,16 +89,6 @@ export class TypeSystem implements TypeLoader {
     return i;
   }
 
-  /** The type pointer stored in the header of an object of this type. */
-  typePointer(t: LoadedType): number {
-    return TYPE_PTR_BASE + t.id * 8;
-  }
-  typeFromPointer(ptr: number): LoadedType {
-    const t = this.types[(ptr - TYPE_PTR_BASE) / 8];
-    if (!t) throw new ClrError('TypeLoad', `0x${ptr.toString(16)} is not a type pointer.`);
-    return t;
-  }
-
   // ---- Well-known types ---------------------------------------------------------------------------------------
 
   /** A non-generic type of CoreLib by its namespace and name. */
@@ -697,4 +687,3 @@ export class TypeSystem implements TypeLoader {
 }
 
 /** Type pointers are numbers above the memory of a program, so no reference can be mistaken for one. */
-export const TYPE_PTR_BASE = 0x8000_0000;

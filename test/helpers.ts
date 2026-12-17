@@ -27,9 +27,16 @@ export const packLibrary = (name: string): Uint8Array | undefined => {
 
 export interface Expected {
   stdout: string;
+  stderr?: string;
   exitCode: number;
   unhandledException: string | null;
 }
 
 export const readExpected = (name: string, config: 'Debug' | 'Release'): Expected =>
   JSON.parse(readFileSync(join(root, 'programs', name, `expected.${config}.json`), 'utf8'));
+
+/** The standard input of a program: its `input.txt`, or nothing. */
+export const readInput = (name: string): Uint8Array => {
+  const f = join(root, 'programs', name, 'input.txt');
+  return existsSync(f) ? new Uint8Array(readFileSync(f)) : new Uint8Array(0);
+};

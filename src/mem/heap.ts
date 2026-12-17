@@ -1,6 +1,7 @@
 import type { LoadedType, TypeSystem } from '../types/index.ts';
 import { HandleTable } from './handles.ts';
-import { HEAP_START, Memory, MemoryError, PERM_START, STACK_START } from './memory.ts';
+import { HEAP_START, Memory, MemoryError, MT_START, PERM_START } from './memory.ts';
+import { TypeTable } from './typetable.ts';
 
 const OBJECT_HEADER = 8;
 /** Offset of the length of a string or an array, from the object address. */
@@ -27,6 +28,8 @@ export class Heap {
   readonly mem: Memory;
   readonly types: TypeSystem;
   readonly handles = new HandleTable();
+  /** The type pointers: the `MethodTable` of each type. */
+  readonly typeTable: TypeTable;
   /** Called for every store of a reference into memory; a collector uses it as a write barrier. */
   onWriteRef: ((addr: number, value: number) => void) | null = null;
   /** Called to visit the references that live outside the heap: the interpreter adds its frames here. */
@@ -44,6 +47,7 @@ export class Heap {
   constructor(mem: Memory, types: TypeSystem) {
     this.mem = mem;
     this.types = types;
+    this.typeTable = new TypeTable(mem, types);
   }
 
   // ---- Allocation ---------------------------------------------------------------------------------------------
@@ -57,7 +61,7 @@ export class Heap {
     this.top = block + size;
     this.bytesAllocated += size;
     const addr = block + OBJECT_HEADER;
-    this.mem.writeRefRaw(addr, this.types.typePointer(type));
+    this.mem.writeRefRaw(addr, this.typeTable.pointer(type));
     if (this.count === this.starts.length) {
       const bigger = new Uint32Array(this.starts.length * 2);
       bigger.set(this.starts);
@@ -134,7 +138,7 @@ export class Heap {
   // ---- Reading objects ----------------------------------------------------------------------------------------
 
   typeOf(addr: number): LoadedType {
-    return this.types.typeFromPointer(this.mem.readU32(addr));
+    return this.typeTable.type(this.mem.readU32(addr));
   }
 
   stringLength(addr: number): number {
@@ -204,6 +208,16 @@ export class Heap {
     return this.count;
   }
 
+  /** `size` zeroed bytes in the permanent region, which is never moved or freed. */
+  allocPermanent(size: number): number {
+    const addr = this.permTop;
+    size = align8(Math.max(8, size));
+    if (addr + size > MT_START) throw new MemoryError('Out of permanent memory.');
+    this.mem.ensure(addr + size);
+    this.permTop = addr + size;
+    return addr;
+  }
+
   // ---- Statics ------------------------------------------------------------------------------------------------
 
   /** The address of the block that holds the static fields of a type, created on first use. */
@@ -213,7 +227,7 @@ export class Heap {
     const fields = type.staticFields; // computes the size
     const size = Math.max(8, type.staticSize);
     const addr = this.permTop;
-    if (addr + size > STACK_START) throw new MemoryError('Out of memory for static fields.');
+    if (addr + size > MT_START) throw new MemoryError('Out of memory for static fields.');
     this.mem.ensure(addr + size);
     this.permTop = addr + size;
     this.staticBlocks.set(type.id, { type, addr });
@@ -241,6 +255,13 @@ export class Heap {
   /** Copies a value of a struct type, storing each reference through `writeRef`. */
   copyValue(dst: number, src: number, type: LoadedType): void {
     this.mem.copy(dst, src, type.size);
+    for (const off of type.gc.refOffsets) this.writeRef(dst + off, this.mem.readRef(src + off));
+  }
+
+  /** Copies the fields of a class instance to another instance of the same type (`MemberwiseClone`). */
+  copyObjectFields(dst: number, src: number, type: LoadedType): void {
+    // The object spans `instanceSize` bytes from its header word; the fields follow the type pointer.
+    this.mem.copy(dst + 8, src + 8, type.instanceSize - 16);
     for (const off of type.gc.refOffsets) this.writeRef(dst + off, this.mem.readRef(src + off));
   }
 

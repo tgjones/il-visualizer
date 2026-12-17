@@ -1,0 +1,5 @@
+{
+  "stdout": "HELLO, WORLDhello, world\nWorld7HeLLo, WorLd\nTrue True True\nabcx-y-z\n4\ntrim me|\n0;1;2;3;4;\n42 -7 3.5 1234567890123 True c\ninterp 12 c\nWorld5\n-1 True True\n124\n",
+  "exitCode": 12,
+  "unhandledException": null
+}

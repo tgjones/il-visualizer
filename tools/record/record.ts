@@ -2,7 +2,7 @@
 // records stdout, exit code and unhandled exception type in programs/<name>/expected.<config>.json.
 // The built DLLs go to programs/<name>/dll/<config>/ and are committed with the results.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,7 +41,10 @@ for (const name of names) {
     mkdirSync(dllDir, { recursive: true });
     for (const f of [`${name}.dll`, `${name}.runtimeconfig.json`, `${name}.deps.json`])
       cpSync(join(tmp, f), join(dllDir, f));
+    // `input.txt` beside the program is its standard input.
+    const inputFile = join(dir, 'input.txt');
     const r = spawnSync('dotnet', [join(dllDir, `${name}.dll`)], {
+      input: existsSync(inputFile) ? readFileSync(inputFile) : '',
       encoding: 'utf8',
       env: {
         PATH: process.env.PATH ?? '',
@@ -50,7 +53,12 @@ for (const name of names) {
       },
     });
     const m = /^Unhandled exception\. ([\w.+`]+)/m.exec(r.stderr);
-    const result = { stdout: r.stdout, exitCode: r.status, unhandledException: m ? m[1] : null };
+    const result = {
+      stdout: r.stdout,
+      stderr: r.stderr,
+      exitCode: r.status,
+      unhandledException: m ? m[1] : null,
+    };
     writeFileSync(join(dir, `expected.${config}.json`), JSON.stringify(result, null, 2) + '\n');
     console.log(`${name} ${config}: exit ${r.status}`);
   }

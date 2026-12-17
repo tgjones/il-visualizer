@@ -26,6 +26,31 @@ describe('memory and heap', () => {
     expect(() => mem.check(0x10000, 4)).not.toThrow();
   });
 
+  it('writes a MethodTable for each type, with the flags and sizes that library code reads', () => {
+    const h = fresh();
+    const mt = ts.core('System.Runtime.CompilerServices', 'MethodTable');
+    const off = (n: string): number => mt.instanceFields.find((f) => f.name === n)!.offset;
+    const flags = (t: LoadedType): number => h.mem.readU32(h.typeTable.pointer(t) + off('Flags'));
+    const baseSize = (t: LoadedType): number => h.mem.readU32(h.typeTable.pointer(t) + off('BaseSize'));
+    const ints = ts.arrayOf(ts.primitive('Int32'), 1, true);
+    const strs = ts.arrayOf(ts.string, 1, true);
+    expect(h.typeTable.type(h.typeTable.pointer(ints))).toBe(ints);
+    // IsArray: category bits 0x80000; HasComponentSize: bit 31 with the element size in the low bits.
+    expect(flags(ints) & 0xc0000).toBe(0x80000);
+    expect(flags(ints) >>> 31).toBe(1);
+    expect(flags(ints) & 0xffff).toBe(4);
+    expect(baseSize(ints)).toBe(24); // the size of a one-dimensional array without elements
+    expect(flags(strs) & 0x01000000).not.toBe(0); // contains references
+    expect(flags(ts.primitive('Int32')) & 0xf0000).toBe(0x70000); // a true primitive
+    expect(flags(ts.string) & 0xffff).toBe(2); // the size of a character
+    // The parent and the element type are type pointers too.
+    const parent = h.mem.readU32(h.typeTable.pointer(ts.string) + off('ParentMethodTable'));
+    expect(h.typeTable.type(parent)).toBe(ts.object);
+    const elem = h.mem.readU32(h.typeTable.pointer(strs) + off('ElementType'));
+    expect(h.typeTable.type(elem)).toBe(ts.string);
+    expect(() => h.typeTable.type(0x1234)).toThrow(MemoryError);
+  });
+
   it('allocates objects as CoreCLR does: type pointer at the address, header word before it', () => {
     const h = fresh();
     const mixed = load('Layouts.Mixed');

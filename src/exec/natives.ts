@@ -1,4 +1,4 @@
-import type { LoadedType, MethodInfo } from '../types/index.ts';
+import type { MethodInfo } from '../types/index.ts';
 import { K, kindOf } from './kinds.ts';
 import type { Interpreter } from './interp.ts';
 
@@ -24,13 +24,20 @@ export interface NativeEntry {
   override?: string;
   /** A method that the JIT replaces, such as `Unsafe.Add`: its IL only throws, or is meant to be folded away. */
   intrinsic?: boolean;
+  /** For a name with overloads: which of them this entry is for. The others run their IL. */
+  applies?: (m: MethodInfo) => boolean;
 }
 
 /** Native methods by `Namespace.Type::Method`, without the type arguments of a generic type. */
 export const NATIVES = new Map<string, NativeEntry>();
+/** A method that has no IL: an internal call or a P/Invoke. */
+export const native = (key: string, fn: NativeFn): void => void NATIVES.set(key, { fn });
+/** A P/Invoke, by the name of its entry point in the native library (`SystemNative_Write`). */
+export const pinvoke = (name: string, fn: NativeFn): void => void NATIVES.set(`import:${name}`, { fn });
 export const override = (key: string, reason: string, fn: NativeFn): void =>
   void NATIVES.set(key, { fn, override: reason });
-export const intrinsic = (key: string, fn: NativeFn): void => void NATIVES.set(key, { fn, intrinsic: true });
+export const intrinsic = (key: string, fn: NativeFn, applies?: (m: MethodInfo) => boolean): void =>
+  void NATIVES.set(key, { fn, intrinsic: true, applies });
 
 export const arg = (it: Interpreter, base: number, i: number): number => it.mem.readRef(base + 8 * i);
 
@@ -91,58 +98,3 @@ const interlocked =
 // The generic overloads test typeof(T).IsValueType, which the JIT folds. There is one thread.
 intrinsic('System.Threading.Interlocked::CompareExchange', interlocked(false));
 intrinsic('System.Threading.Interlocked::Exchange', interlocked(true));
-
-// ---- Delegates ------------------------------------------------------------------------------------------------
-// The real `Delegate.CombineImpl` and `RemoveImpl` build the invocation list with spans, `Unsafe` and the method
-// table of the delegate (`RuntimeHelpers.GetMethodTable`, `RuntimeTypeHandle.InternalAlloc`). They are replaced until
-// milestone 4 has those. The result has the layout the real code uses: `_helperObject` is a `Wrapper[]`, `_extraData`
-// the count and `_target` the delegate itself.
-
-const wrapperType = (it: Interpreter): LoadedType => it.ts.loadByName('System.Delegate+Wrapper');
-
-function newMulticast(it: Interpreter, like: number, entries: number[]): number {
-  if (entries.length === 1) return entries[0];
-  const wt = wrapperType(it);
-  const arr = it.heap.allocArray(it.ts.arrayOf(wt, 1, true), entries.length);
-  const d = it.heap.allocObject(it.heap.typeOf(like));
-  entries.forEach((e, i) => it.heap.writeRef(it.heap.elementAddress(arr, i), e));
-  it.heap.writeRef(d + it.delegateField('_helperObject'), arr);
-  it.heap.writeRef(d + it.delegateField('_target'), d);
-  it.writeNat(d + it.delegateField('_extraData'), entries.length);
-  return d;
-}
-
-override(
-  'System.Delegate::CombineImpl',
-  'The real code needs spans and the method table of the delegate.',
-  (it, _m, base) => {
-    const a = arg(it, base, 0);
-    const b = arg(it, base, 1);
-    if (b === 0) return a;
-    if (it.heap.typeOf(a) !== it.heap.typeOf(b))
-      it.raise('System.ArgumentException', 'Delegates must be of the same type.');
-    return newMulticast(it, a, [...it.delegateEntries(a), ...it.delegateEntries(b)]);
-  },
-);
-
-override(
-  'System.Delegate::RemoveImpl',
-  'The real code needs spans and the method table of the delegate.',
-  (it, _m, base) => {
-    const source = arg(it, base, 0);
-    const value = arg(it, base, 1);
-    const same = (x: number, y: number): boolean =>
-      x === y ||
-      (it.mem.readRef(x + it.delegateField('_target')) === it.mem.readRef(y + it.delegateField('_target')) &&
-        it.readNat(x + it.delegateField('_methodPtr')) === it.readNat(y + it.delegateField('_methodPtr')));
-    const list = it.delegateEntries(source);
-    const sub = it.delegateEntries(value);
-    for (let i = list.length - sub.length; i >= 0; i--) {
-      if (sub.every((s, k) => same(list[i + k], s))) {
-        const rest = [...list.slice(0, i), ...list.slice(i + sub.length)];
-        return rest.length === 0 ? 0 : newMulticast(it, source, rest);
-      }
-    }
-    return source;
-  },
-);

@@ -1,0 +1,6 @@
+{
+  "stdout": "text: hello world\ntext: \nlines 5 total 42\n",
+  "stderr": "done\n",
+  "exitCode": 5,
+  "unhandledException": null
+}

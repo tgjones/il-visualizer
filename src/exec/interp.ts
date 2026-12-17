@@ -9,9 +9,14 @@ import {
 } from '../types/index.ts';
 import { decode, type Decoded, type Region } from './decode.ts';
 import { ExecError } from './errors.ts';
+import { MemoryHost, type Host } from './host.ts';
 import { K, KIND_TAG, kindOf, slotsOf, Tag } from './kinds.ts';
-import { NATIVES, PUSHED, type NativeFn } from './natives.ts';
+import { NATIVES, PUSHED, type NativeEntry, type NativeFn } from './natives.ts';
 import './intrinsics.ts';
+import './math.ts';
+import './reflection.ts';
+import './runtime.ts';
+import './sys.ts';
 import { Op, OP_NAMES } from './opcodes.ts';
 import { i64ToF32, satI32, satI64, satRange, satU32, satU64, u64ToF64 } from './num.ts';
 
@@ -92,6 +97,11 @@ export class Interpreter {
   steps = 0;
   status: RunStatus = 'ready';
   exitCode = 0;
+  /** The last error of the operating system layer (`errno`) and the last P/Invoke error of the program. */
+  errno = 0;
+  lastPInvokeError = 0;
+  /** The state of the generator that gives random bytes to the libraries. */
+  randomState = 0x9e3779b9;
 
   // The registers of the current frame.
   frame: Frame | null = null;
@@ -117,8 +127,11 @@ export class Interpreter {
   /** The `RuntimeType` object of each type, by type id. */
   private readonly typeObjects = new Map<number, number>();
 
-  constructor(ts: TypeSystem) {
+  readonly host: Host;
+
+  constructor(ts: TypeSystem, host: Host = new MemoryHost()) {
     this.ts = ts;
+    this.host = host;
     this.mem = new Memory();
     this.heap = new Heap(this.mem, ts);
     this.dv = this.mem.dv;
@@ -142,6 +155,7 @@ export class Interpreter {
     const params = main.signature.params;
     if (params.length > 1) throw new ClrError('BadImage', 'The entry point has too many parameters.');
     this.sp = STACK_START;
+    this.bootstrap();
     if (params.length === 1) {
       const arr = this.heap.allocArray(params[0], args.length);
       args.forEach((a, i) => this.heap.writeRef(this.heap.elementAddress(arr, i), this.heap.newString(a)));
@@ -151,6 +165,38 @@ export class Interpreter {
     this.mainReturnsInt = main.signature.returnType.name === 'System.Int32';
     this.status = 'running';
     this.begin(main);
+  }
+
+  /**
+   * The state that CoreLib expects from the runtime before the program starts: the configuration switches and
+   * properties that `AppContext` holds. Invariant globalization is on, so no culture data is needed.
+   */
+  private bootstrap(): void {
+    // `String.Empty` is set by the runtime: its field has no initializer.
+    const str = this.ts.string;
+    const empty = str.staticFields.find((f) => f.name === 'Empty')!;
+    this.heap.writeRef(this.heap.staticsOf(str) + empty.offset, this.heap.intern(''));
+    const props: [string, string][] = [
+      ['System.Globalization.Invariant', 'true'],
+      ['System.Globalization.PredefinedCulturesOnly', 'true'],
+      ['APP_CONTEXT_BASE_DIRECTORY', '/app/'],
+    ];
+    const utf16 = (str: string): number => {
+      const a = this.heap.allocPermanent(2 * str.length + 2);
+      for (let i = 0; i < str.length; i++) this.mem.writeU16(a + 2 * i, str.charCodeAt(i));
+      return a;
+    };
+    const names = this.heap.allocPermanent(8 * props.length);
+    const values = this.heap.allocPermanent(8 * props.length);
+    props.forEach(([n, v], i) => {
+      this.writeNat(names + 8 * i, utf16(n));
+      this.writeNat(values + 8 * i, utf16(v));
+    });
+    const setup = this.ts.core('System', 'AppContext').methods.find((m) => m.name === 'Setup')!;
+    // The set-up is not part of the program: its instructions are not counted.
+    const steps = this.steps;
+    this.invoke(setup, [names, values, props.length, this.heap.allocPermanent(8)]);
+    this.steps = steps;
   }
 
   /** Runs at most `limit` instructions; stops earlier when `until` (checked after each instruction) is true. */
@@ -664,7 +710,7 @@ export class Interpreter {
       const rt = this.ts.core('System', 'RuntimeType');
       a = this.heap.allocObject(rt);
       const h = rt.instanceFields.find((f) => f.name === 'm_handle')!;
-      this.writeNat(a + h.offset, this.ts.typePointer(t));
+      this.writeNat(a + h.offset, this.heap.typeTable.pointer(t));
       this.typeObjects.set(t.id, a);
     }
     return a;
@@ -673,7 +719,7 @@ export class Interpreter {
   typeOfObject(addr: number): LoadedType {
     const rt = this.ts.core('System', 'RuntimeType');
     const h = rt.instanceFields.find((f) => f.name === 'm_handle')!;
-    return this.ts.typeFromPointer(this.readNat(addr + h.offset));
+    return this.heap.typeTable.type(this.readNat(addr + h.offset));
   }
 
   // ---- Static constructors ------------------------------------------------------------------------------------
@@ -694,6 +740,14 @@ export class Interpreter {
       }
     }
     return false;
+  }
+
+  /** Runs the static constructor of `t` now, from TypeScript, if it has not run. */
+  runStaticConstructor(t: LoadedType): void {
+    if (t.initState !== 0) return;
+    t.initState = 1;
+    const cctor = t.methods.find((m) => m.name === '.cctor' && m.isStatic);
+    if (cctor && cctor.rva !== 0) this.invoke(cctor);
   }
 
   /** Whether a call or `newobj` on a type must first run its static constructor (not for `beforefieldinit`). */
@@ -1796,7 +1850,22 @@ export class Interpreter {
       this.pushObj(d);
       return;
     }
-    if (t === this.ts.string) this.unsupported('Creating a string with newobj (milestone 4)');
+    if (t === this.ts.string) {
+      // `new string(...)` calls the static-like `String.Ctor` with the same parameters, (on a null `this` when it is not static).
+      const params = ctor.signature.params.map((p) => p.name).join(',');
+      const factory = t.methods.find(
+        (m) => m.name === 'Ctor' && m.signature.params.map((p) => p.name).join(',') === params,
+      );
+      if (!factory) this.unsupported(`The string constructor ${ctor}`);
+      if (!factory.isStatic) {
+        this.moveSlots(argBase + 8, argBase, n);
+        this.sp = argBase;
+        this.pushObj(0);
+        this.sp += n * 8;
+      }
+      this.dispatch(factory);
+      return;
+    }
     if (this.precise(t) && this.ensureInit(t)) return;
     if (t.kind === 'struct') {
       const ss = slotsOf(t);
@@ -1855,13 +1924,24 @@ export class Interpreter {
   /** The method that runs when `decl` is called virtually on an object of type `t`. */
   resolveVirtual(t: LoadedType, decl: MethodInfo): MethodInfo {
     if (decl.isStatic || (!decl.isVirtual && !decl.owner.isInterface)) return decl;
-    let impl = this.ts.resolveVirtual(t, decl);
+    let impl = this.ts.resolveVirtual(t, decl.def ?? decl) ?? this.arrayInterfaceMethod(t, decl);
     if (!impl) {
       this.raise('System.EntryPointNotFoundException', `${decl} has no implementation in ${t.name}.`);
     }
     if (decl.typeArgs.length > 0 && impl.typeArgs.length === 0)
       impl = this.ts.instantiateMethod(impl, decl.typeArgs);
     return impl;
+  }
+
+  /**
+   * `T[]` implements `IList<T>` and the interfaces below it through the generic methods of `SZArrayHelper`, which the
+   * runtime picks by name with `T` from the interface.
+   */
+  private arrayInterfaceMethod(t: LoadedType, decl: MethodInfo): MethodInfo | null {
+    if (t.kind !== 'szarray' || !decl.owner.isInterface || decl.owner.typeArgs.length !== 1) return null;
+    const helper = this.ts.core('System', 'SZArrayHelper');
+    const m = helper.methods.find((x) => x.name === decl.name);
+    return m ? this.ts.instantiateMethod(m, [decl.owner.typeArgs[0]]) : null;
   }
 
   private call(m: MethodInfo | ArrayMember, virt: boolean, pc: number): void {
@@ -1873,10 +1953,13 @@ export class Interpreter {
     if (m.isStatic) {
       if (ctok !== 0 && m.owner.isInterface) {
         const ct = this.operand2(pc, () => this.ts.fromToken(this.mc.method.asm, ctok, this.mc.env));
-        const impl = this.ts.resolveInterfaceMethod(ct, m);
+        const impl = this.ts.resolveInterfaceMethod(ct, m.def ?? m);
         if (!impl)
           this.raise('System.EntryPointNotFoundException', `${m} has no implementation in ${ct.name}.`);
-        target = impl;
+        target =
+          m.typeArgs.length > 0 && impl.typeArgs.length === 0
+            ? this.ts.instantiateMethod(impl, m.typeArgs)
+            : impl;
       }
       if (this.precise(target.owner) && this.ensureInit(target.owner)) return;
     } else if (ctok !== 0) {
@@ -1934,7 +2017,13 @@ export class Interpreter {
     if (this.isDelegateType(m.owner) && m.name === 'Invoke') return this.invokeDelegate(m);
     const nat = this.nativeOf(m);
     if (nat) return this.callNative(m, nat);
-    if (m.rva === 0) this.unsupported(`The internal call ${m.owner.name}::${m.name}`);
+    if (m.rva === 0)
+      this.unsupported(
+        `The native method ${m.owner.name}::${m.name} (${this.importName(m) ?? 'internal call'}; ${m.signature.params.map((p) => p.name).join(', ')})`,
+      );
+    // A JIT intrinsic whose body calls itself: running it would never end.
+    if (this.frame?.method === m && this.codeOf(m).dec.count <= 8)
+      this.unsupported(`The JIT intrinsic ${m.owner.name}::${m.name}`);
     this.begin(m);
   }
 
@@ -1943,11 +2032,36 @@ export class Interpreter {
   private nativeOf(m: MethodInfo): NativeFn | null {
     let fn = this.nativeCache.get(m.id);
     if (fn === undefined) {
-      const e = NATIVES.get(nativeKey(m));
-      fn = e && (m.rva === 0 || e.override || e.intrinsic) ? e.fn : null;
+      const e =
+        NATIVES.get(nativeKey(m)) ??
+        (m.asm === this.ts.corelib ? NATIVES.get(`*::${m.name}`) : undefined) ??
+        (m.rva === 0 ? this.importKey(m) : undefined);
+      fn = e && (m.rva === 0 || e.override || e.intrinsic) && (e.applies?.(m) ?? true) ? e.fn : null;
       this.nativeCache.set(m.id, fn);
     }
     return fn;
+  }
+
+  private readonly imports = new Map<Assembly, Map<number, string>>();
+  private importKey(m: MethodInfo): NativeEntry | undefined {
+    const name = this.importName(m);
+    return name === undefined ? undefined : NATIVES.get(`import:${name}`);
+  }
+  /** The name of the entry point of a P/Invoke in its native library: `SystemNative_Write`. */
+  private importName(m: MethodInfo): string | undefined {
+    if ((m.flags & 0x2000) === 0) return undefined;
+    let map = this.imports.get(m.asm);
+    if (!map) {
+      map = new Map();
+      const md = m.asm.md;
+      for (let i = 1; i <= md.rows(Table.ImplMap); i++)
+        map.set(
+          tokenRow(md.token(Table.ImplMap, i, 'MemberForwarded')),
+          md.string(Table.ImplMap, i, 'ImportName'),
+        );
+      this.imports.set(m.asm, map);
+    }
+    return map.get(m.row);
   }
 
   private callNative(m: MethodInfo, fn: NativeFn): void {

@@ -77,3 +77,30 @@ unsafe('BitCast', (it, m, base) => {
   it.pushFrom(base, kindOf(to), to);
   return PUSHED;
 });
+
+const helpers = (name: string, fn: NativeFn): void =>
+  intrinsic(`System.Runtime.CompilerServices.RuntimeHelpers::${name}`, fn);
+
+// The type pointer of an object is its "method table".
+helpers('GetMethodTable', (it, _m, base) => it.mem.readU32(arg(it, base, 0)));
+helpers('IsReferenceOrContainsReferences', (_it, m) => {
+  const t = m.typeArgs[0];
+  return t.isReference || t.hasRefs ? 1 : 0;
+});
+helpers('IsBitwiseEquatable', (_it, m) => {
+  const t = m.typeArgs[0];
+  return t.isPrimitive || (t.isEnum && true) ? 1 : 0;
+});
+
+const marshal = (name: string, fn: NativeFn): void =>
+  intrinsic(`System.Runtime.InteropServices.MemoryMarshal::${name}`, fn);
+marshal('GetArrayDataReference', (it, _m, base) => {
+  const arr = arg(it, base, 0);
+  if (arr === 0) it.raise('System.NullReferenceException');
+  return it.heap.arrayData(arr);
+});
+
+// No hardware support is reported, so the libraries take their plain code paths. `*::` matches any type of CoreLib.
+intrinsic('*::get_IsSupported', () => 0);
+intrinsic('*::get_IsHardwareAccelerated', () => 0);
+intrinsic('System.Threading.Thread::FastPollGC', () => undefined);

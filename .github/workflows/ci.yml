@@ -3,8 +3,9 @@ on: [push, pull_request]
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   unit:
-    # The pack is data: it is built for the pinned platform (tools/pinned.json) on any host.
-    runs-on: ubuntu-latest
+    # arm64 to match the pinned platform (tools/pinned.json): the NaN bits of float results depend on the host CPU.
+    # The pack itself is data and builds on any host.
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

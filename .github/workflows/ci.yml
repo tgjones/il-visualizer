@@ -3,8 +3,8 @@ on: [push, pull_request]
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   unit:
-    # The pinned platform in tools/pinned.json is osx-arm64, so CI runs on it too.
-    runs-on: macos-latest
+    # The pack is data: it is built for the pinned platform (tools/pinned.json) on any host.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

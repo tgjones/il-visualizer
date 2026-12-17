@@ -1,5 +1,6 @@
 import type { Interpreter } from './interp.ts';
 import { arg, native, override } from './natives.ts';
+import { readStringResources } from './resources.ts';
 
 // Methods of the real runtime that have IL which reads the internals of the runtime (the MethodTable, the GC).
 
@@ -13,6 +14,64 @@ override(
   'The real code reads the MethodTable of the object. There are no finalizers.',
   () => undefined,
 );
+
+const strings = new WeakMap<object, Map<string, string>>();
+
+// The text of exception messages and the like. The real `SR` asks a `ResourceManager`, which reads the manifest of the
+// assembly through streams and satellite assemblies; here the table is read from the manifest directly. Each library
+// has its own `SR` class, and this serves them all.
+override(
+  'System.SR::GetResourceString',
+  'The real code goes through ResourceManager, which needs assembly streams and culture lookup.',
+  (it, m, base) => {
+    const key = arg(it, base, 0);
+    if (key === 0) return 0;
+    let table = strings.get(m.asm);
+    if (!table)
+      strings.set(
+        m.asm,
+        (table = readStringResources(m.asm, [
+          `${m.asm.name}.Strings.resources`,
+          `FxResources.${m.asm.name}.SR.resources`,
+        ])),
+      );
+    const text = table.get(it.heap.readString(key));
+    return text === undefined ? key : it.heap.newString(text);
+  },
+  (m) => m.signature.params.length === 1,
+);
+
+// The names of a type. The real code builds them through `RuntimeTypeCache`, which asks the runtime for the module, the
+// metadata token and the name builder. The text is made from the loaded type: a generic type is written with its
+// arguments by their full names but without their assemblies (`List`1[System.Int32]`).
+const typeName = (it: Interpreter, base: number): string =>
+  it
+    .typeOfObject(arg(it, base, 0))
+    .name.replace(/</g, '[')
+    .replace(/>/g, ']');
+const nameReason = 'The real code asks the runtime for the module, the token and the name of the type.';
+override('System.RuntimeType::get_FullName', nameReason, (it, _m, base) =>
+  it.heap.newString(typeName(it, base)),
+);
+override('System.RuntimeType::ToString', nameReason, (it, _m, base) => it.heap.newString(typeName(it, base)));
+/** `System.Collections.Generic.List`1[System.Int32][]` is split into its namespace, its name and what follows it. */
+const splitName = (full: string): { ns: string; name: string; rest: string } => {
+  const generic = /\[[A-Za-z]/.exec(full)?.index ?? -1;
+  const end = generic >= 0 ? generic : full.search(/(\[,*\]|\*|&)*$/);
+  const head = full.slice(0, end);
+  const cut = head.lastIndexOf('+') >= 0 ? head.lastIndexOf('+') : head.lastIndexOf('.');
+  const outer = head.indexOf('+') >= 0 ? head.slice(0, head.indexOf('+')) : head;
+  const dot = outer.lastIndexOf('.');
+  return { ns: dot < 0 ? '' : outer.slice(0, dot), name: head.slice(cut + 1), rest: full.slice(end) };
+};
+override('System.RuntimeType::get_Name', nameReason, (it, _m, base) => {
+  const n = splitName(typeName(it, base));
+  return it.heap.newString(n.name + n.rest);
+});
+override('System.RuntimeType::get_Namespace', nameReason, (it, _m, base) => {
+  const n = splitName(typeName(it, base)).ns;
+  return n ? it.heap.newString(n) : 0;
+});
 
 const rvaData = new WeakMap<object, Map<number, number>>();
 
@@ -167,6 +226,11 @@ native(`${gcHandle}InternalCompareExchange`, (it, _m, base) => {
   if (old === arg(it, base, 2)) it.heap.writeRef(h, arg(it, base, 1));
   return old;
 });
+
+// The runtime keeps a handle to the cache of each `RuntimeType` (`m_cache`). The first argument is a `QCallTypeHandle`,
+// which takes two slots.
+native('System.RuntimeTypeHandle::GetGCHandle', (it) => allocBlock(it, 0));
+native('System.RuntimeTypeHandle::FreeGCHandle', (it, _m, base) => freeBlock(it, arg(it, base, 2)));
 
 // Allocation of an object from a type pointer (delegates and `Activator` use these).
 const allocFromPointer = (it: Interpreter, base: number): number =>

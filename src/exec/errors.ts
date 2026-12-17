@@ -12,3 +12,15 @@ export class ExecError extends Error {
     this.exceptionType = exceptionType;
   }
 }
+
+/**
+ * A managed exception on its way from TypeScript code (the runtime or a native method) to the interpreter loop, which
+ * starts the two passes for it. It is not an `Error`: it never leaves the interpreter, except from `invoke`, which
+ * reports it to the host as an `ExecError`.
+ */
+export class Thrown {
+  readonly exception: number;
+  constructor(exception: number) {
+    this.exception = exception;
+  }
+}

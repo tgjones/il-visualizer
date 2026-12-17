@@ -8,7 +8,7 @@ import {
   type MethodInfo,
 } from '../types/index.ts';
 import { decode, type Decoded, type Region } from './decode.ts';
-import { ExecError } from './errors.ts';
+import { ExecError, Thrown } from './errors.ts';
 import { MemoryHost, type Host } from './host.ts';
 import { K, KIND_TAG, kindOf, slotsOf, Tag } from './kinds.ts';
 import { NATIVES, PUSHED, type NativeEntry, type NativeFn } from './natives.ts';
@@ -26,6 +26,9 @@ export const FIELDPTR_BASE = 0x7100_0000;
 
 /** The size of the stack region, and how much of it one frame may leave unused at the top. */
 const STACK_LIMIT = HEAP_START - 0x1_0000;
+
+/** The most frames a program can have: about what the 8 MB stack of the real runtime holds of small methods. */
+const MAX_FRAMES = 250_000;
 
 export type RunStatus = 'ready' | 'running' | 'exited';
 
@@ -53,22 +56,55 @@ export interface MethodCode {
   retSlots: number;
 }
 
-/** A `leave` that is running the `finally` blocks on its way out. */
-interface PendingLeave {
+/**
+ * A `finally` or `fault` block that is running because of a `leave` (with the blocks still to run, and the target), or
+ * because an exception is unwinding (`unwind`).
+ */
+interface Pending {
   target: number;
   handlers: Region[];
+  unwind: Throw | null;
+  /** The first instruction of the block that is running: it tells which `catch` abandons it. */
+  block: number;
+}
+
+/**
+ * An exception in flight, through its two passes. The first pass looks, from the frame that threw, for a handler:
+ * `fi` is the frame it is looking at and `ri` the next region of that frame. Once it has found one (`hf`, `hr`), the
+ * second pass unwinds to it, running the `finally` and `fault` blocks on the way (`next` is the next region to look
+ * at in the top frame).
+ */
+interface Throw {
+  exc: number;
+  /** For each frame, the index of the instruction that was running (the call, in the frames below the top). */
+  pcs: number[];
+  fi: number;
+  ri: number;
+  hf: number;
+  hr: number;
+  next: number;
 }
 
 export class Frame {
   readonly method: MethodInfo;
   readonly mc: MethodCode;
   pc = 0;
-  /** The address of the first argument. */
+  /** Where the slots of the frame start. */
   readonly base: number;
-  readonly locals: number;
+  /** The address of the first argument: `base`, except in the frame of a filter, which uses those of its method. */
+  argBase: number;
+  locals: number;
   /** Where the evaluation stack starts. `localloc` moves it up. */
   evalBase: number;
-  readonly pending: PendingLeave[] = [];
+  readonly pending: Pending[] = [];
+  /** The exception that each `catch` or filter handler of the frame is handling, by the start of the handler. */
+  readonly caught = new Map<number, number>();
+  /** Set on the frame of a static constructor: the type it initialises. */
+  cctorOf: LoadedType | null = null;
+  /** The instruction of the caller runs again when this frame ends (a static constructor that it started). */
+  retried = false;
+  /** Set on the frame that runs the filter of a region: the exception whose first pass it is part of. */
+  filterOf: Throw | null = null;
   /** A frame without IL, run by TypeScript: what it does when it is resumed. */
   native: ((it: Interpreter, f: Frame) => void) | null = null;
   state = 0;
@@ -76,6 +112,7 @@ export class Frame {
     this.method = mc.method;
     this.mc = mc;
     this.base = base;
+    this.argBase = base;
     this.locals = base + mc.argSlots * 8;
     this.evalBase = this.locals + mc.localsSize;
   }
@@ -115,6 +152,14 @@ export class Interpreter {
   /** A call from the host (`invoke`) is running: the end of its frame is not the end of the program. */
   private hosted = false;
   private mainReturnsInt = false;
+  /** The assembly of the program, once it has started. */
+  private app: Assembly | null = null;
+  /** How many calls of `exec` are running: 0 when the host itself calls `invoke`. */
+  private execDepth = 0;
+  /** The `TypeInitializationException` of each type whose static constructor failed, by type id. */
+  private readonly initFailures = new Map<number, number>();
+  /** The type whose static constructor the next `begin` starts. */
+  private cctorFor: LoadedType | null = null;
 
   readonly dv: DataView;
   readonly tags: Uint8Array;
@@ -139,6 +184,7 @@ export class Interpreter {
     this.tags = new Uint8Array(slots);
     this.tagType = new Int32Array(slots);
     this.heap.rootProviders.add((visit) => this.visitStackRoots(visit));
+    this.heap.rootProviders.add((visit) => this.visitExceptionRoots(visit));
     this.heap.rootProviders.add((visit) => {
       for (const [id, addr] of this.typeObjects) {
         visit({ get: () => addr, set: (v) => this.typeObjects.set(id, v), interior: false });
@@ -151,6 +197,7 @@ export class Interpreter {
   /** Prepares a call of the entry point of `asm` with command line arguments. */
   start(asm: Assembly, args: string[] = []): void {
     asm.checkRunnable();
+    this.app = asm;
     const main = this.ts.resolveMethod(asm, asm.entryPoint);
     const params = main.signature.params;
     if (params.length > 1) throw new ClrError('BadImage', 'The entry point has too many parameters.');
@@ -270,6 +317,8 @@ export class Interpreter {
       this.stopDepth = savedStop;
       this.hosted = savedHosted;
       this.status = savedStatus;
+      // Called by the host itself, there is no interpreted code to take the exception: it is an error of the call.
+      if (e instanceof Thrown && this.execDepth === 0) throw this.describe(e.exception);
       throw e;
     }
     let result: number | bigint | undefined;
@@ -383,12 +432,17 @@ export class Interpreter {
     if (this.frame) this.frame.pc = this.pc;
     const mc = this.codeOf(m);
     const base = this.sp - mc.argSlots * 8;
-    this.enter(new Frame(mc, base));
+    const f = new Frame(mc, base);
+    if (this.cctorFor) {
+      f.cctorOf = this.cctorFor;
+      this.cctorFor = null;
+    }
+    this.enter(f);
   }
 
   private enter(f: Frame): void {
     const mc = f.mc;
-    if (f.evalBase + 0x1_0000 > STACK_LIMIT)
+    if (f.evalBase + 0x1_0000 > STACK_LIMIT || this.frames.length >= MAX_FRAMES)
       throw new ExecError('exception', 'Stack overflow.', 'System.StackOverflowException');
     if (mc.localsSize > 0) {
       this.mem.fill(f.locals, mc.localsSize);
@@ -636,11 +690,64 @@ export class Interpreter {
     }
   }
 
+  /** The exceptions that are caught, unwinding or failing a static constructor. */
+  private visitExceptionRoots(visit: (r: Root) => void): void {
+    const cell = (get: () => number, set: (v: number) => void): void => visit({ get, set, interior: false });
+    const thr = (t: Throw): void =>
+      cell(
+        () => t.exc,
+        (v) => (t.exc = v),
+      );
+    for (const f of this.frames) {
+      for (const k of f.caught.keys())
+        cell(
+          () => f.caught.get(k)!,
+          (v) => f.caught.set(k, v),
+        );
+      for (const p of f.pending) if (p.unwind) thr(p.unwind);
+      if (f.filterOf) thr(f.filterOf);
+    }
+    for (const id of this.initFailures.keys())
+      cell(
+        () => this.initFailures.get(id)!,
+        (v) => this.initFailures.set(id, v),
+      );
+  }
+
   // ---- Raising and unsupported features -----------------------------------------------------------------------
 
-  /** A managed exception raised by the runtime itself. Until exceptions exist (M5) it ends the run. */
+  /**
+   * A managed exception raised by the runtime itself: the interpreter loop catches it and starts its two passes. The
+   * exception is made by its own constructor, so its message is the one the real runtime gives.
+   */
   raise(type: string, message = ''): never {
-    throw new ExecError('exception', `${type}${message ? `: ${message}` : ''}`, type);
+    throw new Thrown(this.makeException(type, message));
+  }
+
+  /** A new exception object of the type `Namespace.Name`, made by its constructor with no argument or a message. */
+  makeException(type: string, message = ''): number {
+    const dot = type.lastIndexOf('.');
+    const t = this.ts.core(type.slice(0, dot), type.slice(dot + 1));
+    const obj = this.heap.allocObject(t);
+    const ctor = t.methods.find(
+      (m) =>
+        m.name === '.ctor' &&
+        !m.isStatic &&
+        (message
+          ? m.signature.params.length === 1 && m.signature.params[0].name === 'System.String'
+          : m.signature.params.length === 0),
+    );
+    if (!ctor) throw new ExecError('internal', `${type} has no constructor for the runtime to use.`);
+    this.invoke(ctor, message ? [obj, this.heap.newString(message)] : [obj]);
+    return obj;
+  }
+
+  /** What the host is told about an exception that nothing handled: its type and message. */
+  private describe(exc: number): ExecError {
+    const t = this.heap.typeOf(exc);
+    const f = this.ts.core('System', 'Exception').instanceFields.find((x) => x.name === '_message')!;
+    const m = this.mem.readRef(exc + f.offset);
+    return new ExecError('exception', `${t.name}${m ? `: ${this.heap.readString(m)}` : ''}`, t.name);
   }
 
   unsupported(what: string): never {
@@ -729,13 +836,16 @@ export class Interpreter {
    * needed it then runs again. A constructor that is running counts as done, as in the CLR for the same thread.
    */
   private ensureInit(t: LoadedType): boolean {
+    if (t.initState === 3) throw new Thrown(this.initFailures.get(t.id)!);
     if (t.initState !== 0) return false;
     t.initState = 1;
     if (t.kind === 'class' || t.kind === 'struct') {
       const cctor = t.methods.find((m) => m.name === '.cctor' && m.isStatic);
       if (cctor && cctor.rva !== 0) {
         this.pc -= 1;
+        this.cctorFor = t;
         this.begin(cctor);
+        this.frame!.retried = true;
         return true;
       }
     }
@@ -744,21 +854,53 @@ export class Interpreter {
 
   /** Runs the static constructor of `t` now, from TypeScript, if it has not run. */
   runStaticConstructor(t: LoadedType): void {
+    if (t.initState === 3) throw new Thrown(this.initFailures.get(t.id)!);
     if (t.initState !== 0) return;
     t.initState = 1;
     const cctor = t.methods.find((m) => m.name === '.cctor' && m.isStatic);
-    if (cctor && cctor.rva !== 0) this.invoke(cctor);
+    if (cctor && cctor.rva !== 0) {
+      this.cctorFor = t;
+      this.invoke(cctor);
+    }
   }
 
   /** Whether a call or `newobj` on a type must first run its static constructor (not for `beforefieldinit`). */
   private precise(t: LoadedType): boolean {
-    return t.initState === 0 && (t.typeFlags & 0x100000) === 0;
+    return (t.initState === 0 || t.initState === 3) && (t.typeFlags & 0x100000) === 0;
   }
 
   // ---- The loop -----------------------------------------------------------------------------------------------
 
-  /** Executes up to `max` instructions, or until the frame count drops to `stopDepth`. */
+  /**
+   * Executes up to `max` instructions, or until the frame count drops to `stopDepth`. An exception that the loop
+   * raises (or that a native raises) starts the two passes here, and the loop goes on in the handler.
+   */
   exec(max: number): void {
+    this.execDepth++;
+    try {
+      while (max > 0) {
+        const before = this.steps;
+        try {
+          this.execLoop(max);
+          return;
+        } catch (e) {
+          max -= this.steps - before;
+          if (e instanceof Thrown) this.beginThrow(e.exception);
+          else if (
+            e instanceof ExecError &&
+            e.exceptionType === 'System.StackOverflowException' &&
+            !this.hosted
+          )
+            this.terminate('Stack overflow.\n');
+          else throw e;
+        }
+      }
+    } finally {
+      this.execDepth--;
+    }
+  }
+
+  private execLoop(max: number): void {
     const dv = this.dv;
     const tags = this.tags;
     let done = 0;
@@ -813,15 +955,15 @@ export class Interpreter {
           // ---- Arguments and locals
           case Op.Ldarg: {
             const i = this.args[pc];
-            this.pushFrom(f.base + this.mc.argOffsets[i], this.mc.argKinds[i], this.mc.argTypes[i]);
+            this.pushFrom(f.argBase + this.mc.argOffsets[i], this.mc.argKinds[i], this.mc.argTypes[i]);
             break;
           }
           case Op.Ldarga:
-            this.pushRef(f.base + this.mc.argOffsets[this.args[pc]]);
+            this.pushRef(f.argBase + this.mc.argOffsets[this.args[pc]]);
             break;
           case Op.Starg: {
             const i = this.args[pc];
-            this.popTo(f.base + this.mc.argOffsets[i], this.mc.argKinds[i], this.mc.argTypes[i]);
+            this.popTo(f.argBase + this.mc.argOffsets[i], this.mc.argKinds[i], this.mc.argTypes[i]);
             break;
           }
           case Op.Ldloc: {
@@ -1202,9 +1344,13 @@ export class Interpreter {
             this.endfinally();
             break;
           case Op.Throw:
+            this.beginThrow(this.popAddress());
+            break;
           case Op.Rethrow:
+            this.rethrow();
+            break;
           case Op.Endfilter:
-            this.unsupported('Throwing exceptions (milestone 5)');
+            this.endfilter();
             break;
 
           case Op.Jmp:
@@ -1796,7 +1942,7 @@ export class Interpreter {
       this.mem.fill(tmp, t.size);
       if (obj !== 0) {
         const inner = t.typeArgs[0];
-        if (this.heap.typeOf(obj) !== inner) this.raise('System.InvalidCastException');
+        if (this.heap.typeOf(obj) !== inner) this.castFailed(this.heap.typeOf(obj), inner);
         this.dv.setUint8(tmp + t.instanceFields.find((f) => f.name === 'hasValue')!.offset, 1);
         this.heap.copyValue(tmp + t.instanceFields.find((f) => f.name === 'value')!.offset, obj + 8, inner);
       }
@@ -1809,11 +1955,18 @@ export class Interpreter {
       ot !== t &&
       !(ot.isValueType && kindOf(ot) === kindOf(t) && (ot.isEnum || t.isEnum) && ot.size === t.size)
     ) {
-      this.raise('System.InvalidCastException');
+      this.castFailed(ot, t);
     }
     this.sp -= 8;
     if (anyKind) this.pushFrom(obj + 8, kindOf(t), t);
     else this.pushRef(obj + 8);
+  }
+
+  private castFailed(from: LoadedType, to: LoadedType): never {
+    this.raise(
+      'System.InvalidCastException',
+      `Unable to cast object of type '${from.name}' to type '${to.name}'.`,
+    );
   }
 
   private castCache = new Map<number, boolean>();
@@ -1829,7 +1982,7 @@ export class Interpreter {
       this.castCache.set(key, ok);
     }
     if (ok) return;
-    if (throwing) this.raise('System.InvalidCastException', `${ot.name} to ${t.name}`);
+    if (throwing) this.castFailed(ot, t);
     this.sp -= 8;
     this.pushObj(0);
   }
@@ -2021,8 +2174,8 @@ export class Interpreter {
       this.unsupported(
         `The native method ${m.owner.name}::${m.name} (${this.importName(m) ?? 'internal call'}; ${m.signature.params.map((p) => p.name).join(', ')})`,
       );
-    // A JIT intrinsic whose body calls itself: running it would never end.
-    if (this.frame?.method === m && this.codeOf(m).dec.count <= 8)
+    // A JIT intrinsic whose body calls itself: running it would never end. The program's own recursion is not one.
+    if (this.frame?.method === m && m.asm !== this.app && this.codeOf(m).dec.count <= 8)
       this.unsupported(`The JIT intrinsic ${m.owner.name}::${m.name}`);
     this.begin(m);
   }
@@ -2256,34 +2409,232 @@ export class Interpreter {
     const f = this.frame!;
     const at = this.pc - 1;
     const regions = this.mc.dec.regions;
-    const handlers = regions.filter(
-      (r) =>
-        r.kind === 'finally' &&
-        r.tryStart <= at &&
-        at < r.tryEnd &&
-        !(r.tryStart <= target && target < r.tryEnd),
-    );
+    const leaving = (r: Region): boolean =>
+      r.tryStart <= at && at < r.tryEnd && !(r.tryStart <= target && target < r.tryEnd);
+    // The catch handlers that this leaves are done with their exceptions.
+    for (const r of regions)
+      if ((r.kind === 'catch' || r.kind === 'filter') && r.handlerStart <= at && at < r.handlerEnd)
+        if (!(r.handlerStart <= target && target < r.handlerEnd)) f.caught.delete(r.handlerStart);
+    const handlers = regions.filter((r) => r.kind === 'finally' && leaving(r));
     this.sp = f.evalBase;
     if (handlers.length === 0) {
       this.pc = target;
       return;
     }
     const first = handlers.shift()!;
-    f.pending.push({ target, handlers });
+    f.pending.push({ target, handlers, unwind: null, block: first.handlerStart });
     this.pc = first.handlerStart;
   }
 
   private endfinally(): void {
     const f = this.frame!;
     const p = f.pending[f.pending.length - 1];
-    if (!p) this.unsupported('endfinally of a finally block entered by an exception (milestone 5)');
+    if (!p) throw new ExecError('internal', 'endfinally outside of a finally block.');
     this.sp = f.evalBase;
+    if (p.unwind) {
+      f.pending.pop();
+      this.unwind(p.unwind);
+      return;
+    }
     const next = p.handlers.shift();
-    if (next) this.pc = next.handlerStart;
-    else {
+    if (next) {
+      p.block = next.handlerStart;
+      this.pc = next.handlerStart;
+    } else {
       f.pending.pop();
       this.pc = p.target;
     }
+  }
+
+  private setRegisters(f: Frame): void {
+    this.frame = f;
+    this.mc = f.mc;
+    this.ops = f.mc.dec.op;
+    this.args = f.mc.dec.arg;
+  }
+
+  /** `rethrow`: raises again the exception that the innermost handler around this instruction is handling. */
+  private rethrow(): void {
+    const f = this.frame!;
+    const at = this.pc - 1;
+    let inner: Region | null = null;
+    for (const r of this.mc.dec.regions)
+      if ((r.kind === 'catch' || r.kind === 'filter') && r.handlerStart <= at && at < r.handlerEnd)
+        if (!inner || r.handlerStart > inner.handlerStart) inner = r;
+    const exc = inner ? f.caught.get(inner.handlerStart) : undefined;
+    if (exc === undefined) this.raise('System.InvalidOperationException');
+    this.beginThrow(exc);
+  }
+
+  /**
+   * Starts an exception, from the instruction that is running. The first pass looks for a handler, from the top frame
+   * down, without changing anything; the second (`unwind`) runs the `finally` blocks up to the handler.
+   */
+  beginThrow(exc: number): void {
+    const pcs = this.frames.map((f, i) => f.pc - (this.frames[i + 1]?.retried ? 0 : 1));
+    pcs[pcs.length - 1] = this.pc - 1;
+    this.search({ exc, pcs, fi: this.frames.length - 1, ri: 0, hf: -1, hr: -1, next: 0 });
+  }
+
+  /** The first pass, from region `t.ri` of frame `t.fi`. A filter suspends it until its `endfilter`. */
+  private search(t: Throw): void {
+    while (t.fi >= this.stopDepth) {
+      const f = this.frames[t.fi];
+      // An exception that leaves a filter is dropped: the filter counts as false, and the first pass goes on.
+      if (f.filterOf) {
+        this.frames.length = t.fi + 1;
+        return this.finishFilter(f.filterOf, false);
+      }
+      const regions = f.mc.dec.regions;
+      const at = t.pcs[t.fi];
+      for (; t.ri < regions.length; t.ri++) {
+        const r = regions[t.ri];
+        if (at < r.tryStart || at >= r.tryEnd) continue;
+        if (r.kind === 'catch') {
+          const ct = this.ts.fromToken(f.method.asm, r.catchToken, f.mc.env);
+          const ot = this.heap.typeOf(t.exc);
+          if (ot === ct || this.ts.isAssignable(ot, ct)) {
+            t.hf = t.fi;
+            t.hr = t.ri;
+            return this.unwind(t);
+          }
+        } else if (r.kind === 'filter') {
+          return this.runFilter(f, r, t);
+        }
+      }
+      // An exception that leaves a static constructor is wrapped, and the type is unusable from then on.
+      if (f.cctorOf) t.exc = this.failInit(f.cctorOf, t.exc);
+      t.fi--;
+      t.ri = 0;
+    }
+    // Nothing in this part of the stack handles it. As in the real runtime, the second pass still runs the `finally`
+    // blocks, all the way out, and then the part above takes the exception (or the program ends).
+    t.hf = -1;
+    this.unwind(t);
+  }
+
+  /** Runs the filter code of region `r` in a new frame on top of the stack, with the exception on its stack. */
+  private runFilter(f: Frame, r: Region, t: Throw): void {
+    const top = this.frames[this.frames.length - 1];
+    const base = Math.max(this.sp, top.evalBase);
+    const ff = new Frame(f.mc, base);
+    ff.argBase = f.argBase;
+    ff.locals = f.locals;
+    ff.evalBase = base;
+    ff.filterOf = t;
+    top.pc = this.pc;
+    this.frames.push(ff);
+    this.setRegisters(ff);
+    this.sp = base;
+    this.pushObj(t.exc);
+    this.pc = r.filterStart;
+  }
+
+  private endfilter(): void {
+    const ff = this.frame!;
+    if (!ff.filterOf) throw new ExecError('internal', 'endfilter outside of a filter.');
+    const result = this.dv.getInt32(this.sp - 8, true);
+    this.finishFilter(ff.filterOf, result !== 0);
+  }
+
+  private finishFilter(t: Throw, accepted: boolean): void {
+    const ff = this.frames.pop()!;
+    this.sp = ff.base;
+    this.resumeCaller();
+    if (accepted) {
+      t.hf = t.fi;
+      t.hr = t.ri;
+      this.unwind(t);
+    } else {
+      t.ri++;
+      this.search(t);
+    }
+  }
+
+  /**
+   * The second pass: discards frames down to the one with the handler. The `finally` and `fault` blocks that cover
+   * the throw point run first, one at a time: each one's `endfinally` comes back here.
+   */
+  private unwind(t: Throw): void {
+    for (;;) {
+      const top = this.frames.length - 1;
+      const f = this.frames[top];
+      const regions = f.mc.dec.regions;
+      const at = t.pcs[top];
+      const end = top === t.hf ? t.hr : regions.length;
+      for (; t.next < end; t.next++) {
+        const r = regions[t.next];
+        if ((r.kind !== 'finally' && r.kind !== 'fault') || at < r.tryStart || at >= r.tryEnd) continue;
+        t.next++;
+        f.pending.push({ target: -1, handlers: [], unwind: t, block: r.handlerStart });
+        this.setRegisters(f);
+        this.sp = f.evalBase;
+        this.pc = r.handlerStart;
+        return;
+      }
+      if (top === t.hf) break;
+      this.frames.pop();
+      t.next = 0;
+      if (this.frames.length === this.stopDepth) {
+        if (this.hosted) throw new Thrown(t.exc);
+        return this.terminate(`Unhandled exception. ${this.exceptionText(t.exc)}\n`);
+      }
+    }
+    const f = this.frames[t.hf];
+    const r = f.mc.dec.regions[t.hr];
+    // The blocks of this frame that the exception leaves are abandoned.
+    for (let i = f.pending.length - 1; i >= 0; i--) {
+      const b = f.pending[i].block;
+      if (r.tryStart <= b && b < r.tryEnd) f.pending.splice(i, 1);
+    }
+    f.caught.set(r.handlerStart, t.exc);
+    this.setRegisters(f);
+    this.sp = f.evalBase;
+    this.pushObj(t.exc);
+    this.pc = r.handlerStart;
+  }
+
+  /** The static constructor of `t` threw `exc`: the type is failed, and what leaves the constructor is this. */
+  private failInit(t: LoadedType, exc: number): number {
+    const ex = this.ts.core('System', 'TypeInitializationException');
+    const ctor = ex.methods.find(
+      (m) =>
+        m.name === '.ctor' &&
+        !m.isStatic &&
+        m.signature.params.length === 2 &&
+        m.signature.params[0].name === 'System.String',
+    )!;
+    const obj = this.heap.allocObject(ex);
+    this.invoke(ctor, [obj, this.heap.newString(t.name), exc]);
+    t.initState = 3;
+    this.initFailures.set(t.id, obj);
+    return obj;
+  }
+
+  /** What `Exception.ToString` says of an exception, without the stack trace the interpreter does not keep. */
+  private exceptionText(exc: number): string {
+    try {
+      const toString = this.ts.core('System', 'Exception').methods.find((m) => m.name === 'ToString')!;
+      const impl = this.resolveVirtual(this.heap.typeOf(exc), toString);
+      return this.heap.readString(this.invoke(impl, [exc]) as number);
+    } catch {
+      return this.describe(exc).message;
+    }
+  }
+
+  /** The program ends with this exit code (`Environment.Exit`): nothing more runs, not even `finally` blocks. */
+  exit(code: number): void {
+    this.frames.length = 0;
+    this.status = 'exited';
+    this.exitCode = code & 0xff;
+  }
+
+  /** The program ends abnormally, as when the real runtime aborts: the text goes to standard error, the code is 134. */
+  private terminate(text: string): void {
+    this.host.write(2, new TextEncoder().encode(text));
+    this.exit(134);
+    this.frame = null;
+    this.sp = STACK_START;
   }
 }
 

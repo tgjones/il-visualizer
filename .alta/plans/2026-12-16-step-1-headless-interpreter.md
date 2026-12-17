@@ -294,15 +294,47 @@ Stop here and report to the user before going on.
 
 ### M5: exceptions
 
-- [ ] Two passes: find the handler, then unwind; `catch`, `filter`, `finally`, `fault`, `rethrow`, nested cases
-- [ ] Exceptions the runtime raises: null reference, index, cast, division, overflow, stack overflow, array type
-- [ ] Failing static constructors; exception messages from resources; unhandled exceptions end the run properly
+- [x] Two passes: find the handler, then unwind; `catch`, `filter`, `finally`, `fault`, `rethrow`, nested cases
+- [x] Exceptions the runtime raises: null reference, index, cast, division, overflow, stack overflow, array type
+- [x] Failing static constructors; exception messages from resources; unhandled exceptions end the run properly
 
 The two passes are separate, observable stages, because step 5 will show them.
 
 **Check:** exception programs match `dotnet`. Compare the type and message of unhandled exceptions, not stack trace text.
 
 `foreach` over a list compiles to `try`/`finally`. Until M5, M4 supports only the normal, no-throw path through it.
+
+Done: `exceptions`, `exceptions2` (about 60 cases between them: filters, rethrow, nested and failing `finally`, `using`,
+iterators, delegates, library exceptions), `unhandled`, `initfail` and `stackoverflow` match `dotnet` in output,
+standard error (up to the stack trace) and exit code, in Debug and Release (`test/exec.output.test.ts`). Notes for the
+next milestones:
+
+- **The two passes are separate functions** in `src/exec/interp.ts`: `beginThrow` and `search` (first pass, which
+  changes nothing) and `unwind` (second pass, which pops frames and runs `finally`/`fault` blocks one at a time). The
+  state of an exception in flight is a `Throw` object (frame and region being looked at, then the handler found).
+  Step 5 can hook these three points.
+- **A filter runs in its own frame** on top of the stack (`Frame.filterOf`), which shares the arguments and locals of
+  its method (`argBase`, `locals`); the first pass waits for its `endfilter`. An exception that leaves a filter is
+  dropped, and the filter counts as false.
+- **The runtime raises through `Interpreter.raise`**, which makes the exception with its real constructor and throws a
+  TypeScript `Thrown`; the interpreter loop catches it and starts the passes. Natives therefore need no special code.
+  `invoke` called by the host (not from interpreted code) reports an exception nobody handles as an `ExecError`.
+- **Messages come from the real resources.** `SR.GetResourceString` is an override (one for all libraries) that reads the
+  `Strings.resources` or `FxResources.<library>.SR.resources` manifest resource (`src/exec/resources.ts`); the
+  `ResourceManager` is never used. A cast message is made by the interpreter, with `LoadedType.name`.
+- **Measured on .NET 11:** an unhandled exception still runs the `finally` blocks of all frames before the program
+  aborts (so the second pass runs to the top), then prints `Unhandled exception. ` and `Exception.ToString()` to standard
+  error and ends with signal `SIGABRT`: exit code 134. The interpreter does the same; `tools/record` records 128 plus the
+  signal. A stack overflow cannot be caught: it prints `Stack overflow.` and exits with 134, at 250,000 frames.
+- **A failing static constructor** marks the type failed (`initState` 3) and wraps the exception in a
+  `TypeInitializationException` at the frame of the constructor, during the first pass; every later use throws the
+  same object. A `retried` frame marks a constructor that the interpreter started by running an instruction again,
+  because the throw point of its caller is then that instruction itself.
+- `Environment.Exit` ends the run at once (no `finally` blocks). The names of a type (`GetType().FullName`, `Name`,
+  `Namespace`, `ToString`) are 4 more overrides, made from the loaded type; a generic type is written without the
+  assemblies of its arguments. 14 overrides now.
+- Not done on purpose: stack traces (`Exception.StackTrace` is empty and `ToString` has no `at` lines);
+  `AppDomain.UnhandledException`; exceptions in finalizers (there are none).
 
 ### M6: breadth
 

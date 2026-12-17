@@ -64,7 +64,7 @@ export class LoadedType {
   layoutDone = false;
   /** How a value of this type is stored and loaded (`K` in exec/kinds.ts); -1 until the interpreter needs it. */
   valueKind = -1;
-  /** Static constructor state: 0 not run, 1 started (or nothing to run). */
+  /** Static constructor state: 0 not run, 1 started (or nothing to run), 3 failed. */
   initState = 0;
 
   // ---- Method table -------------------------------------------------------------------------------------------

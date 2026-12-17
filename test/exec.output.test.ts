@@ -5,7 +5,26 @@ import { Interpreter, MemoryHost } from '../src/exec/index.ts';
 import { packLibrary, readExpected, readInput, readProgramDll } from './helpers.ts';
 
 /** Programs that print through the real `Console`: output and exit code must match `dotnet`. */
-const PROGRAMS = ['hello', 'lists', 'dictionary', 'linq', 'strings', 'input'];
+const PROGRAMS = [
+  'hello',
+  'lists',
+  'dictionary',
+  'linq',
+  'strings',
+  'input',
+  'exceptions',
+  'unhandled',
+  'initfail',
+  'exceptions2',
+  'stackoverflow',
+];
+
+/** The report of an unhandled exception up to its stack trace: the type, the message and the inner exceptions. */
+const errorHead = (text: string): string =>
+  text
+    .split('\n')
+    .filter((l, i, all) => !/^(\s+(at |---)|Repeated |-{5,})/.test(l) && l !== '' && all.indexOf(l) === i)
+    .join('\n');
 
 describe('programs that print', () => {
   for (const name of PROGRAMS) {
@@ -20,7 +39,7 @@ describe('programs that print', () => {
         it.run();
         const expected = readExpected(name, config);
         expect(host.text(1)).toBe(expected.stdout);
-        expect(host.text(2)).toBe(expected.stderr ?? '');
+        expect(errorHead(host.text(2))).toBe(errorHead(expected.stderr ?? ''));
         expect(it.exitCode).toBe(expected.exitCode);
       }, 60_000);
     }

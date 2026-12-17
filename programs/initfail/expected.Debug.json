@@ -1,0 +1,6 @@
+{
+  "stdout": "TypeInitializationException: The type initializer for 'Broken' threw an exception.\nInvalidOperationException: cctor failed\nBroken\nTypeInitializationException: The type initializer for 'Broken' threw an exception.\nInvalidOperationException: cctor failed\nBroken\nLazy cctor\n4\nn=2\n",
+  "stderr": "Unhandled exception. System.TypeInitializationException: The type initializer for 'Broken' threw an exception.\n ---> System.InvalidOperationException: cctor failed\n   at Broken.Compute()\n   at Broken..cctor()\n   at System.Runtime.CompilerServices.InitHelpers.CallClassConstructor(Void* cctor, Void* instantiatingArg, Exception* pException)\n\n   --- End of inner exception stack trace ---\n   at Program.Main()\n",
+  "exitCode": 134,
+  "unhandledException": "System.TypeInitializationException"
+}

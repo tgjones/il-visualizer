@@ -34,8 +34,12 @@ export const NATIVES = new Map<string, NativeEntry>();
 export const native = (key: string, fn: NativeFn): void => void NATIVES.set(key, { fn });
 /** A P/Invoke, by the name of its entry point in the native library (`SystemNative_Write`). */
 export const pinvoke = (name: string, fn: NativeFn): void => void NATIVES.set(`import:${name}`, { fn });
-export const override = (key: string, reason: string, fn: NativeFn): void =>
-  void NATIVES.set(key, { fn, override: reason });
+export const override = (
+  key: string,
+  reason: string,
+  fn: NativeFn,
+  applies?: (m: MethodInfo) => boolean,
+): void => void NATIVES.set(key, { fn, override: reason, applies });
 export const intrinsic = (key: string, fn: NativeFn, applies?: (m: MethodInfo) => boolean): void =>
   void NATIVES.set(key, { fn, intrinsic: true, applies });
 

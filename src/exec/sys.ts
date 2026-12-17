@@ -20,6 +20,9 @@ native('System.Runtime.InteropServices.Marshal::SetLastPInvokeError', (it, _m, b
 });
 native('System.Runtime.InteropServices.Marshal::GetLastPInvokeError', (it) => it.lastPInvokeError);
 
+// `Environment.Exit` ends the program at once, with the exit code of its argument.
+native('System.Environment::_Exit', (it, _m, base) => it.exit(it.dv.getInt32(base, true)));
+
 pinvoke('SystemNative_InitializeTerminalAndSignalHandling', () => 1);
 pinvoke('SystemNative_IsATty', () => 0);
 pinvoke('SystemNative_Write', (it, _m, base) => {

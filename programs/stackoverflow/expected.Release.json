@@ -1,0 +1,6 @@
+{
+  "stdout": "start\n",
+  "stderr": "Stack overflow.\nRepeated 261416 times:\n--------------------------------\n   at Program.Down(Int32)\n--------------------------------\n   at Program.Main()\n",
+  "exitCode": 134,
+  "unhandledException": null
+}

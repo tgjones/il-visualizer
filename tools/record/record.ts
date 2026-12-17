@@ -3,6 +3,7 @@
 // The built DLLs go to programs/<name>/dll/<config>/ and are committed with the results.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { constants } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,10 +57,11 @@ for (const name of names) {
     const result = {
       stdout: r.stdout,
       stderr: r.stderr,
-      exitCode: r.status,
+      // A program that aborts (an unhandled exception) is killed by a signal: its code is 128 plus the signal.
+      exitCode: r.status ?? 128 + (constants.signals[r.signal as keyof typeof constants.signals] ?? 0),
       unhandledException: m ? m[1] : null,
     };
     writeFileSync(join(dir, `expected.${config}.json`), JSON.stringify(result, null, 2) + '\n');
-    console.log(`${name} ${config}: exit ${r.status}`);
+    console.log(`${name} ${config}: exit ${result.exitCode}`);
   }
 }

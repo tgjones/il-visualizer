@@ -1,0 +1,54 @@
+module "stackoverflow.dll"
+rows 00:1 01:15 02:2 06:3 08:1 0a:14 0c:11 20:1 23:2
+assembly "stackoverflow" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x0100000d scope=0x23000001 "System" "Object"
+typeref 0x0100000e scope=0x23000001 "System" "Exception"
+typeref 0x0100000f scope=0x23000002 "System" "Console"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100000 "" "Program" extends=0x0100000d outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "Down" rva=8272 sig=[cc=0] Int32(Int32) import=-
+    param 0x08000001 seq=1 flags=0x0 "n"
+    body code=11 stack=8 init=false locals=[] hash=4b0a7d0a eh=[]
+  method 0x06000002 flags=0x91 impl=0x0 "Main" rva=8284 sig=[cc=0] Void() import=-
+    body code=47 stack=1 init=true locals=[] hash=824addbd eh=[catch(try=10+13 handler=23+13 type=0x0100000e)]
+  method 0x06000003 flags=0x1886 impl=0x0 ".ctor" rva=8360 sig=[cc=0 this] Void() import=-
+    body code=7 stack=8 init=false locals=[] hash=486d57f0 eh=[]
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000c ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000c parent=0x0100000f "WriteLine" method [cc=0] Void(String)
+memberref 0x0a00000d parent=0x0100000f "WriteLine" method [cc=0] Void(Int32)
+memberref 0x0a00000e parent=0x0100000d ".ctor" method [cc=0 this] Void()
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000b fixed=[11] named=[]
+attr 0x0c000002 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000003 fixed=[2] named=[]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000005 fixed=["stackoverflow"] named=[]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000006 fixed=["Release"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+503b44c5ece4a0d93b5a8aa8907d5303e2f36fb7"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000009 fixed=["stackoverflow"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a00000a fixed=["stackoverflow"] named=[]

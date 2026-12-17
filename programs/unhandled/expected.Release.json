@@ -1,0 +1,6 @@
+{
+  "stdout": "before\nfinally 0\nfinally 1\nfinally 2\n",
+  "stderr": "Unhandled exception. Failure: nothing handles this\n   at Program.Work(Int32 n)\n   at Program.Work(Int32 n)\n   at Program.Work(Int32 n)\n   at Program.Main()\n",
+  "exitCode": 134,
+  "unhandledException": "Failure"
+}

@@ -13,15 +13,24 @@
     "record:layout": "node tools/layout/record.ts",
     "disasm": "node tools/il/il.ts",
     "il": "node tools/il/run.ts",
-    "bench": "node tools/bench/bench.ts"
+    "bench": "node tools/bench/bench.ts",
+    "site:prepare": "node tools/site/prepare.ts",
+    "dev": "npm run site:prepare && vite",
+    "build": "npm run typecheck && npm run site:prepare && vite build",
+    "preview": "vite preview",
+    "e2e": "node tools/e2e/web.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "eslint": "^10.16.0",
+    "jsdom": "^31.3.0",
+    "monaco-editor": "^0.58.0",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }

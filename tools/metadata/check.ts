@@ -1,12 +1,12 @@
 // Compares the metadata dump of the TypeScript reader with the dump of System.Reflection.Metadata (needs the .NET SDK
 // and `npm run pack`). Default targets: CoreLib, System.Linq, System.Collections and every program of programs/.
-// usage: node tools/metadata/check.ts [--record] [file.dll | file.dll.br ...]
+// usage: node tools/metadata/check.ts [--record] [file.dll | file.dll.gz ...]
 // --record also writes metadata.txt (the SRM dump) beside each program DLL; test/pe.dump.test.ts compares with it.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { Assembly, EnumIndex } from '../../src/pe/index.ts';
 import { dumpAssembly } from '../../src/pe/dump.ts';
 
@@ -17,14 +17,14 @@ mkdirSync(tmp, { recursive: true });
 
 const load = (path: string): Uint8Array => {
   const b = readFileSync(path);
-  return new Uint8Array(path.endsWith('.br') ? brotliDecompressSync(b) : b);
+  return new Uint8Array(path.endsWith('.gz') ? gunzipSync(b) : b);
 };
 
 const record = process.argv.includes('--record');
 let targets = process.argv.slice(2).filter((a) => a !== '--record');
 if (targets.length === 0) {
   targets = ['System.Private.CoreLib', 'System.Linq', 'System.Collections'].map((n) =>
-    join(packDir, `${n}.dll.br`),
+    join(packDir, `${n}.dll.gz`),
   );
   const programs = join(root, 'programs');
   for (const p of readdirSync(programs)) {
@@ -37,7 +37,7 @@ if (targets.length === 0) {
 
 const enums = new EnumIndex();
 for (const f of readdirSync(packDir)) {
-  if (f.endsWith('.dll.br')) enums.add(new Assembly(load(join(packDir, f))));
+  if (f.endsWith('.dll.gz')) enums.add(new Assembly(load(join(packDir, f))));
 }
 
 execFileSync(

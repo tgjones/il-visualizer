@@ -1,6 +1,6 @@
 // Prints the metadata of an assembly as text, with System.Reflection.Metadata. src/pe/dump.ts prints the same text
 // from the TypeScript reader, and tools/metadata/check.ts compares the two.
-// usage: dump <file.dll|file.dll.br> <enum library dir>
+// usage: dump <file.dll|file.dll.gz> <enum library dir>
 using System.Collections.Immutable;
 using System.Globalization;
 using System.IO.Compression;
@@ -14,15 +14,15 @@ if (args.Length != 2) { Console.Error.WriteLine("usage: dump <file> <pack dir>")
 
 static byte[] ReadLibrary(string path) {
     var bytes = File.ReadAllBytes(path);
-    if (!path.EndsWith(".br")) return bytes;
-    using var z = new BrotliStream(new MemoryStream(bytes), CompressionMode.Decompress);
+    if (!path.EndsWith(".gz")) return bytes;
+    using var z = new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress);
     using var o = new MemoryStream();
     z.CopyTo(o);
     return o.ToArray();
 }
 
 var enums = new Dictionary<string, PrimitiveTypeCode>();
-foreach (var f in Directory.GetFiles(args[1], "*.dll.br")) {
+foreach (var f in Directory.GetFiles(args[1], "*.dll.gz")) {
     using var pe0 = new PEReader(new MemoryStream(ReadLibrary(f)));
     if (!pe0.HasMetadata) continue;
     var r0 = pe0.GetMetadataReader();

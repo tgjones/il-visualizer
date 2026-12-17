@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { Assembly, AssemblyContext, Table, tokenRow, tokenTable } from '../../src/pe/index.ts';
 import { TypeSystem } from '../../src/types/index.ts';
 import { decode, disassemble } from '../../src/exec/decode.ts';
@@ -13,8 +13,8 @@ const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const dll = flags.find((f) => f.startsWith('--dll='))?.slice(6);
 const ctx = new AssemblyContext((n) => {
-  const f = join(root, 'pack', `${n}.dll.br`);
-  return existsSync(f) ? new Uint8Array(brotliDecompressSync(readFileSync(f))) : undefined;
+  const f = join(root, 'pack', `${n}.dll.gz`);
+  return existsSync(f) ? new Uint8Array(gunzipSync(readFileSync(f))) : undefined;
 });
 let app: Assembly | undefined;
 if (dll) {

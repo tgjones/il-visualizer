@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { Assembly, AssemblyContext } from '../../src/pe/index.ts';
 import { TypeSystem } from '../../src/types/index.ts';
 import { Interpreter, systemClock, type Host } from '../../src/exec/index.ts';
@@ -20,8 +20,8 @@ const gcEvery = gcAt >= 0 ? Number(argv.splice(gcAt, 1)[0].slice(5)) : 0;
 const [dll, ...args] = argv;
 const app = new Assembly(new Uint8Array(readFileSync(dll)));
 const ctx = new AssemblyContext((n) => {
-  const f = join(root, 'pack', `${n}.dll.br`);
-  return existsSync(f) ? new Uint8Array(brotliDecompressSync(readFileSync(f))) : undefined;
+  const f = join(root, 'pack', `${n}.dll.gz`);
+  return existsSync(f) ? new Uint8Array(gunzipSync(readFileSync(f))) : undefined;
 });
 ctx.add(app);
 const stdin = (): Uint8Array => {

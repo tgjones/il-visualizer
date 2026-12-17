@@ -23,3 +23,5 @@ jobs:
       - if: steps.pack-cache.outputs.cache-hit != 'true'
         run: npm run pack
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

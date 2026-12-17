@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { Assembly, AssemblyContext } from '../../src/pe/index.ts';
 import { TypeSystem } from '../../src/types/index.ts';
 import { Interpreter, MemoryHost, NATIVES } from '../../src/exec/index.ts';
@@ -15,10 +15,10 @@ const now = (): number => performance.now();
 
 let loadMs = 0;
 const library = (n: string): Uint8Array | undefined => {
-  const f = join(root, 'pack', `${n}.dll.br`);
+  const f = join(root, 'pack', `${n}.dll.gz`);
   if (!existsSync(f)) return undefined;
   const t = now();
-  const b = new Uint8Array(brotliDecompressSync(readFileSync(f)));
+  const b = new Uint8Array(gunzipSync(readFileSync(f)));
   loadMs += now() - t;
   return b;
 };

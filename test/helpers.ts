@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliDecompressSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { Assembly, AssemblyContext } from '../src/pe/index.ts';
 import { TypeSystem } from '../src/types/index.ts';
 import { Interpreter, MemoryHost } from '../src/exec/index.ts';
@@ -9,7 +9,7 @@ import { Interpreter, MemoryHost } from '../src/exec/index.ts';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const packDir = join(root, 'pack');
 // The suite needs the library pack and fails without it, rather than skipping the tests that use it.
-if (!existsSync(join(packDir, 'System.Private.CoreLib.dll.br'))) {
+if (!existsSync(join(packDir, 'System.Private.CoreLib.dll.gz'))) {
   throw new Error(`The library pack is missing at ${packDir}. Run: npm run pack (needs the .NET SDK)`);
 }
 
@@ -24,8 +24,8 @@ export const programNames = (): string[] =>
 
 /** The bytes of a library of the pack (`npm run pack`), by simple name. */
 export const packLibrary = (name: string): Uint8Array | undefined => {
-  const f = join(packDir, `${name}.dll.br`);
-  return existsSync(f) ? new Uint8Array(brotliDecompressSync(readFileSync(f))) : undefined;
+  const f = join(packDir, `${name}.dll.gz`);
+  return existsSync(f) ? new Uint8Array(gunzipSync(readFileSync(f))) : undefined;
 };
 
 export interface Expected {

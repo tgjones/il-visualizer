@@ -1,12 +1,13 @@
 // Builds the library pack: every library of the pinned runtime pack, trimmed of native code only (all libraries
-// rooted, so no managed code is removed), checked against the original, then Brotli-compressed into pack/.
+// rooted, so no managed code is removed), checked against the original, then gzip-compressed into pack/ (browsers decode gzip with `DecompressionStream`).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brotliCompressSync, constants } from 'node:zlib';
+import { gzipSync } from 'node:zlib';
+import { Assembly } from '../../src/pe/index.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -90,16 +91,17 @@ run('dotnet', ['run', '-c', 'Release', '--project', verifyProj, '--', libDir, jo
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const manifest: { dotnet: string; rid: string; libraries: { name: string; size: number; compressed: number; sha256: string }[] } = {
+const manifest: { dotnet: string; rid: string; libraries: { name: string; size: number; compressed: number; sha256: string; references: string[] }[] } = {
   dotnet: pinned.dotnet,
   rid: pinned.rid,
   libraries: [],
 };
 for (const name of libs) {
   const data = readFileSync(join(build, 'publish', `${name}.dll`));
-  const z = brotliCompressSync(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } });
-  writeFileSync(join(out, `${name}.dll.br`), z);
-  manifest.libraries.push({ name, size: data.length, compressed: z.length, sha256: createHash('sha256').update(data).digest('hex') });
+  const z = gzipSync(data, { level: 9 });
+  writeFileSync(join(out, `${name}.dll.gz`), z);
+  const references = [...new Set(new Assembly(new Uint8Array(data)).referencedAssemblies())].sort();
+  manifest.libraries.push({ name, size: data.length, compressed: z.length, sha256: createHash('sha256').update(data).digest('hex'), references });
 }
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 for (const f of ['LICENSE.TXT', 'THIRD-PARTY-NOTICES.TXT']) {

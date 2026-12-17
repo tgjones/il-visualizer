@@ -200,11 +200,11 @@ One commit per milestone, when its checks pass.
 
 ### S0: web shell and pack
 
-- [ ] Vite, Monaco, Playwright and jsdom set up as in assembly-visualizer; `npm run dev`, `build`, `preview`
-- [ ] Pack in gzip with library references in the manifest; tools, tests and the CI cache key follow
-- [ ] Worker fetches the manifest and the closure, caches by hash, and runs an example to the end; output on the page
+- [x] Vite, Monaco, Playwright and jsdom set up as in assembly-visualizer; `npm run dev`, `build`, `preview`
+- [x] Pack in gzip with library references in the manifest; tools, tests and the CI cache key follow
+- [x] Worker fetches the manifest and the closure, caches by hash, and runs an example to the end; output on the page
 
-**Check:** a Playwright test sees `hello`'s output; a second load fetches no library (Cache Storage).
+**Check:** a Playwright test sees `hello`'s output; a second load fetches no library (Cache Storage). Done: `npm run e2e` (also in CI). The `.gz` files are decoded by the browser when a server adds `Content-Encoding: gzip` (vite preview does), so the worker checks the gzip magic bytes before decompressing.
 
 ### S1: stepper and frame views
 

@@ -5,3 +5,4 @@ export * from './kinds.ts';
 export * from './natives.ts';
 export * from './opcodes.ts';
 export * from './host.ts';
+export * from './listing.ts';

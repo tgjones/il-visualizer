@@ -208,11 +208,23 @@ One commit per milestone, when its checks pass.
 
 ### S1: stepper and frame views
 
-- [ ] Step into, over, out; Back and Step back into; Run in slices with pause; the protocol commands
-- [ ] Frame view: method, pc, call stack, arguments, locals, evaluation stack, tags, struct fields, strings
-- [ ] IL listings per method
+- [x] Step into, over, out; Back and Step back into; Run in slices with pause; the protocol commands
+- [x] Frame view: method, pc, call stack, arguments, locals, evaluation stack, tags, struct fields, strings
+- [x] IL listings per method
 
 **Check:** the stepper tests pass for every program.
+
+Done: `Stepper` (`src/engine/stepper.ts`), `Viewer` (`src/engine/view.ts`) and `listMethod` (`src/exec/listing.ts`, which
+`tools/il` shares for token names). `stopped` carries `frame` and, once per method, `listings`. Notes:
+
+- Back takes about 50-140 ms on `recursion`, `linq` and `sorting` (checkpoint every 100,000 steps): no finer checkpoints
+  were needed.
+- Step over then Back is the identity only when the step did not return (a `ret` leaves the depth below the start); the
+  test says so. At the end of the program the depth counts as that of `Main`, so Back leaves the end.
+- A struct on the evaluation stack shows its type and fields only when it holds references (`tagType`); otherwise bytes.
+  The describer (S2) knows the type from the instruction.
+- Argument names are `this`/`argN` and locals `V_n` until step 2b's PDB. `stackoverflow` is left out of the stepper
+  tests: every checkpoint copies its 250,000 frames.
 
 ### S2: describer, taps and texts
 

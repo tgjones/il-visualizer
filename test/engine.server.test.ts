@@ -88,6 +88,38 @@ describe('engine server', () => {
     expect(events[events.length - 1]).toMatchObject({ type: 'rejected', id: 13 });
   }, 60_000);
 
+  it('steps into, over and out, and back, and sends each listing once', async () => {
+    const events: Event[] = [];
+    const server = new EngineServer((e) => events.push(e));
+    const last = (): Stopped => events[events.length - 1] as Stopped;
+    await server.handle(init(1));
+    const main = last().frame!;
+    expect(main.pc).toBe(0);
+    expect(main.calls).toHaveLength(1);
+    expect(Object.keys(last().listings)).toEqual([String(main.method)]);
+
+    // Into: step until a callee is on top of Main; its listing comes once.
+    let id = 2;
+    while (last().frame!.calls.length < 2) await server.handle({ id: id++, type: 'step' });
+    const callee = last().frame!;
+    expect(Object.keys(last().listings)).toEqual([String(callee.method)]);
+    const into = last().steps;
+    await server.handle({ id: id++, type: 'stepOut' });
+    expect(last().frame!.method).toBe(main.method);
+    expect(last().listings).toEqual({});
+    expect(last().steps).toBeGreaterThan(into);
+
+    // Back from here goes to the last step at depth 1: the call, in Main, before the callee.
+    await server.handle({ id: id++, type: 'back' });
+    expect(last().frame!.calls).toHaveLength(1);
+    expect(last().steps).toBeLessThan(into);
+    await server.handle({ id: id++, type: 'stepOver' });
+    expect(last().frame!.calls).toHaveLength(1);
+    // One instruction back is the `ret` of the callee that was stepped over.
+    await server.handle({ id, type: 'stepBack' });
+    expect(last().frame!.calls).toHaveLength(2);
+  }, 60_000);
+
   it('runs in a worker thread', async () => {
     const worker = new Worker(new URL('./worker-node.ts', import.meta.url));
     const next = (): Promise<Event> => new Promise((resolve) => worker.once('message', resolve));

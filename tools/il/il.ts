@@ -4,9 +4,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { Assembly, AssemblyContext, Table, tokenRow, tokenTable } from '../../src/pe/index.ts';
+import { Assembly, AssemblyContext } from '../../src/pe/index.ts';
 import { TypeSystem } from '../../src/types/index.ts';
 import { decode, disassemble } from '../../src/exec/decode.ts';
+import { operandName } from '../../src/exec/listing.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
@@ -30,32 +31,7 @@ for (const m of type.methods) {
   const body = m.asm.methodBody(m.row);
   if (!body) continue;
   const d = decode(body, m.toString());
-  const name = (tok: number): string => {
-    try {
-      switch (tokenTable(tok >>> 0)) {
-        case Table.MethodDef:
-        case Table.MemberRef:
-        case Table.MethodSpec:
-          try {
-            return String(
-              ts.resolveMethod(m.asm, tok >>> 0, { typeArgs: m.owner.typeArgs, methodArgs: m.typeArgs }),
-            );
-          } catch {
-            return `member 0x${(tok >>> 0).toString(16)}`;
-          }
-        case Table.Field:
-          return String(
-            ts.resolveField(m.asm, tok >>> 0, { typeArgs: m.owner.typeArgs, methodArgs: m.typeArgs }).name,
-          );
-        case 0x70:
-          return JSON.stringify(m.asm.md.userString(tokenRow(tok >>> 0)));
-        default:
-          return ts.fromToken(m.asm, tok >>> 0, { typeArgs: m.owner.typeArgs, methodArgs: m.typeArgs }).name;
-      }
-    } catch (e) {
-      return `?${(e as Error).message}`;
-    }
-  };
+  const name = (tok: number): string => operandName(ts, m, tok);
   const tokenOps =
     /^(Call|Callvirt|Newobj|Ldfld|Ldflda|Stfld|Ldsfld|Ldsflda|Stsfld|Castclass|Isinst|Box|UnboxAny|Unbox|Newarr|Ldtoken|Ldftn|Ldvirtftn|Ldstr|Ldobj|Stobj|Initobj|Sizeof|Ldelem|Stelem|Ldelema|Cpobj)$/;
   disassemble(d).forEach((line, i) => {

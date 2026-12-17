@@ -69,19 +69,25 @@ export class Engine {
   }
 
   /**
-   * Executes up to `limit` instructions, or until the program ends, or `paused` (checked between slices of `slice`
-   * instructions) says to stop. Checkpoints are taken on the way.
+   * Executes up to `limit` instructions, or until the program ends, or `until` (checked after each instruction) is
+   * true, or `paused` (checked between slices of `slice` instructions) says to stop. Checkpoints are taken on the way.
    */
-  run(limit = Infinity, paused?: () => boolean, slice = this.interval): StopReason {
+  run(
+    limit = Infinity,
+    paused?: () => boolean,
+    slice = this.interval,
+    until?: (it: Interpreter) => boolean,
+  ): StopReason {
     const last = (): number => this.checkpoints[this.checkpoints.length - 1].step;
     while (limit > 0 && !this.finished) {
       if (paused?.()) return 'paused';
       const boundary = (Math.floor(this.it.steps / this.interval) + 1) * this.interval;
       const n = Math.min(limit, boundary - this.it.steps, slice);
       const before = this.it.steps;
-      this.it.run(undefined, n);
+      this.it.run(until, n);
       limit -= this.it.steps - before;
       if (this.it.steps === boundary && boundary > last() && !this.finished) this.checkpoint();
+      if (until?.(this.it)) break;
     }
     return this.finished ? 'exited' : 'limit';
   }

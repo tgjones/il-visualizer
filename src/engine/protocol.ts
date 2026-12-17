@@ -1,5 +1,6 @@
 import type { RunStatus } from '../exec/index.ts';
 import type { StopReason } from './engine.ts';
+import type { FrameView, ListingView } from './view.ts';
 
 /** What the page sends to the worker. Each command has an `id`, which the answer carries back. */
 export type Command =
@@ -18,7 +19,16 @@ export type Command =
       /** The test collector: collect every this many allocations. */
       gcEvery?: number;
     }
+  /** Step into: `count` instructions (one by default). */
   | { id: number; type: 'step'; count?: number }
+  /** Runs until the frame depth is back to what it was or less; a call is run to its end. */
+  | { id: number; type: 'stepOver' }
+  /** Runs until the current frame has returned or been unwound. */
+  | { id: number; type: 'stepOut' }
+  /** The reverse of step over: the last earlier step at the current frame depth or less. */
+  | { id: number; type: 'back' }
+  /** Exactly one instruction back. */
+  | { id: number; type: 'stepBack' }
   | { id: number; type: 'run'; limit?: number }
   /** Stops a `run` at the end of its slice. It has no answer of its own: the `run` answers with reason `paused`. */
   | { id: number; type: 'pause' }
@@ -41,6 +51,10 @@ export type Event =
       status: RunStatus;
       exitCode: number;
       output: OutputChunks;
+      /** The running frame, or null when the program has ended. */
+      frame: FrameView | null;
+      /** The IL of the method of `frame`, when it has not been sent before (since `init`). */
+      listings: Record<number, ListingView[]>;
       /** Set when the reason is `error`: what stopped the program (an unsupported feature, a failure). */
       error?: string;
     }

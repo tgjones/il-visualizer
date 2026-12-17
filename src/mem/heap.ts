@@ -231,6 +231,23 @@ export class Heap {
     return addr >= start - OBJECT_HEADER && addr < start - OBJECT_HEADER + this.objectSize(start) ? start : 0;
   }
 
+  /**
+   * The place of an object in address order, from 0, or -1 when `addr` is not the start of an object. Without a
+   * collector that moves objects it is the order of allocation.
+   */
+  objectIndex(addr: number): number {
+    let lo = 0;
+    let hi = this.count - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const a = this.starts[mid];
+      if (a === addr) return mid;
+      if (a < addr) lo = mid + 1;
+      else hi = mid - 1;
+    }
+    return -1;
+  }
+
   /** Calls `visit` with the address of every object, in address order. */
   forEachObject(visit: (addr: number) => void): void {
     for (let i = 0; i < this.count; i++) visit(this.starts[i]);

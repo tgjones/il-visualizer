@@ -2,6 +2,8 @@ import { Assembly, AssemblyContext } from '../pe/index.ts';
 import { TypeSystem } from '../types/index.ts';
 import { Interpreter, MemoryHost } from '../exec/index.ts';
 import { Engine, type StopReason } from './engine.ts';
+import { Stepper, type Until } from './stepper.ts';
+import { Viewer, type ListingView } from './view.ts';
 import type { Command, Event, OutputChunks } from './protocol.ts';
 
 /** How many instructions run before the server looks for a `pause`. */
@@ -17,6 +19,10 @@ const yieldToMessages = (): Promise<void> => new Promise((resolve) => setTimeout
 export class EngineServer {
   private readonly post: (e: Event) => void;
   private engine: Engine | null = null;
+  private stepper: Stepper | null = null;
+  private viewer: Viewer | null = null;
+  /** The methods whose IL the page has been sent. */
+  private listed = new Set<number>();
   private host: MemoryHost | null = null;
   private running = false;
   private pauseRequested = false;
@@ -39,6 +45,14 @@ export class EngineServer {
           return this.init(cmd);
         case 'step':
           return this.report(cmd.id, this.need().step(cmd.count ?? 1));
+        case 'stepOver':
+          return await this.run(cmd.id, Infinity, this.stepping().overUntil());
+        case 'stepOut':
+          return await this.run(cmd.id, Infinity, this.stepping().outUntil());
+        case 'back':
+          return this.report(cmd.id, this.stepping().back());
+        case 'stepBack':
+          return this.report(cmd.id, this.stepping().stepBackInto());
         case 'seek':
           return this.report(cmd.id, this.need().seek(cmd.step));
         case 'run':
@@ -56,6 +70,11 @@ export class EngineServer {
     return this.engine;
   }
 
+  private stepping(): Stepper {
+    this.need();
+    return this.stepper!;
+  }
+
   private reject(id: number, message: string): void {
     this.post({ type: 'rejected', id, message });
   }
@@ -68,12 +87,15 @@ export class EngineServer {
     const it = new Interpreter(new TypeSystem(ctx), this.host);
     it.heap.gcEvery = cmd.gcEvery ?? 0;
     this.engine = new Engine(it, { interval: cmd.interval });
+    this.stepper = new Stepper(this.engine);
+    this.viewer = new Viewer(it);
+    this.listed.clear();
     this.sent = [0, 0, 0];
     this.engine.start(app, cmd.args ?? []);
     this.report(cmd.id, 'limit');
   }
 
-  private async run(id: number, limit: number): Promise<void> {
+  private async run(id: number, limit: number, until?: Until): Promise<void> {
     const engine = this.need();
     this.running = true;
     this.pauseRequested = false;
@@ -82,9 +104,9 @@ export class EngineServer {
     try {
       while (limit > 0 && !engine.finished) {
         const before = engine.steps;
-        engine.run(Math.min(limit, SLICE));
+        engine.run(Math.min(limit, SLICE), undefined, SLICE, until);
         limit -= engine.steps - before;
-        if (limit <= 0 || engine.finished) break;
+        if (limit <= 0 || engine.finished || until?.(engine.it)) break;
         await yieldToMessages();
         if (this.pauseRequested) {
           reason = 'paused';
@@ -111,8 +133,17 @@ export class EngineServer {
       status: engine.it.status,
       exitCode: engine.it.exitCode,
       output: this.newOutput(),
+      frame: this.viewer!.frame(),
+      listings: this.newListings(),
       error,
     });
+  }
+
+  private newListings(): Record<number, ListingView[]> {
+    const f = this.engine!.it.status === 'running' ? this.engine!.it.frame : null;
+    if (!f || this.listed.has(f.method.id)) return {};
+    this.listed.add(f.method.id);
+    return { [f.method.id]: this.viewer!.listing(f) };
   }
 
   private newOutput(): OutputChunks {

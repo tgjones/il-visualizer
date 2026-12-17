@@ -2280,9 +2280,18 @@ export class Interpreter {
         return this.pushObj(Number(r));
       case K.Ref:
         return this.pushRef(Number(r));
-      case K.Struct:
-        this.unsupported(`A native method that returns a struct (${m})`);
+      case K.Struct: {
+        // A struct of one 8-byte field without references (`RuntimeMethodHandleInternal`) comes back as its value.
+        if (rt.size !== 8 || rt.hasRefs)
+          this.unsupported(`A native method that returns a struct of ${rt.size} bytes (${m})`);
+        const s = this.sp;
+        this.mem.writeRefRaw(s, Number(r));
+        const i = this.slotIndex(s);
+        this.tags[i] = Tag.Struct;
+        this.tagType[i] = 0;
+        this.sp = s + 8;
         return;
+      }
       default:
         return this.push4(Number(r));
     }

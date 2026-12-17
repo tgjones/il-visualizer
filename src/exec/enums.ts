@@ -1,10 +1,9 @@
-import { Table, makeToken, tokenRow, tokenTable } from '../pe/index.ts';
+import { Table, makeToken, tokenTable } from '../pe/index.ts';
 import type { LoadedType } from '../types/index.ts';
-import { arg, native, override } from './natives.ts';
-import type { Interpreter } from './interp.ts';
+import { arg, native } from './natives.ts';
 
-// Enums and the attributes of types. The real code asks the runtime for the names and values of an enum and for its
-// custom attributes (`CustomAttribute.IsDefined`); here both are read from the metadata of the assembly.
+// Enums. The real code asks the runtime for the names and values of an enum; here they are read from the metadata of
+// the assembly.
 
 const STORAGE: Record<number, string> = { 1: 'Byte', 2: 'UInt16', 4: 'UInt32', 8: 'UInt64' };
 
@@ -55,31 +54,3 @@ native('System.Enum::GetEnumValuesAndNames', (it, _m, base) => {
     it.heap.writeRef(arg(it, base, 3), arr2);
   }
 });
-
-/** The full name of the type that declares an attribute constructor (a `MethodDef` or `MemberRef` token). */
-function attributeTypeName(it: Interpreter, t: LoadedType, ctor: number): string {
-  const asm = t.asm!;
-  const m = asm.md;
-  if (tokenTable(ctor) === Table.MethodDef)
-    return asm.typeName(makeToken(Table.TypeDef, it.ts.index(asm).ownerOfMethod(tokenRow(ctor))));
-  const cls = m.token(Table.MemberRef, tokenRow(ctor), 'Class');
-  return tokenTable(cls) === Table.TypeDef || tokenTable(cls) === Table.TypeRef ? asm.typeName(cls) : '';
-}
-
-override(
-  'System.Reflection.CustomAttribute::IsDefined',
-  'The real code decodes the custom attributes through the runtime.',
-  (it, _m, base) => {
-    const t = it.typeOfObject(arg(it, base, 0));
-    const wanted = it.typeOfObject(arg(it, base, 1)).name;
-    if (!t.asm) return 0;
-    const m = t.asm.md;
-    const owner = makeToken(Table.TypeDef, t.row);
-    for (let c = 1; c <= m.rows(Table.CustomAttribute); c++) {
-      if (m.token(Table.CustomAttribute, c, 'Parent') !== owner) continue;
-      if (attributeTypeName(it, t, m.token(Table.CustomAttribute, c, 'Type')) === wanted) return 1;
-    }
-    return 0;
-  },
-  (m) => m.signature.params[0]?.name === 'System.RuntimeType' && m.signature.params.length === 3,
-);

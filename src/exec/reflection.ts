@@ -1,7 +1,9 @@
-import { Table, makeToken } from '../pe/index.ts';
+import { Table, makeToken, tokenRow, tokenTable } from '../pe/index.ts';
+import { decodeAttribute } from '../pe/attributes.ts';
+import type { PrimitiveName } from '../pe/signature.ts';
 import type { Assembly } from '../pe/index.ts';
-import type { LoadedType } from '../types/index.ts';
-import { arg, native, override, pinvoke } from './natives.ts';
+import { NO_ENV, type LoadedType } from '../types/index.ts';
+import { arg, native, override, pinvoke, type NativeFn } from './natives.ts';
 import type { Interpreter } from './interp.ts';
 
 // Reflection over `RuntimeType` objects, only as far as the supported libraries need it. A type object stands for a
@@ -305,6 +307,11 @@ native('System.RuntimeTypeHandle::GetModuleIfExists', (it, _m, base) =>
   runtimeModule(it, assemblyOfType(it, it.typeOfObject(arg(it, base, 0)))),
 );
 
+// `RuntimeTypeHandle.GetAssemblyIfExists(RuntimeType)`: the assembly object of the assembly that defines the type.
+native('System.RuntimeTypeHandle::GetAssemblyIfExists', (it, _m, base) =>
+  runtimeAssembly(it, assemblyOfType(it, it.typeOfObject(arg(it, base, 0)))),
+);
+
 // `RuntimeTypeHandle.GetToken(RuntimeType)`: the TypeDef token of the type.
 native('System.RuntimeTypeHandle::GetToken', (it, _m, base) => {
   let t = it.typeOfObject(arg(it, base, 0));
@@ -323,6 +330,19 @@ native('System.Reflection.MetadataImport::GetMetadataImport', (it, _m, base) => 
   return it.readNat(module + t.instanceFields.find((x) => x.name === 'm_pData')!.offset);
 });
 
+/** Bytes copied once into permanent memory (with a null terminator when asked), by key. */
+function permanentBytes(it: Interpreter, key: string, bytes: Uint8Array, terminate = false): number {
+  const s = scopes(it);
+  let p = s.strings.get(key);
+  if (p === undefined) {
+    p = it.heap.allocPermanent(bytes.length + 1);
+    it.mem.u8.set(bytes, p);
+    if (terminate) it.mem.dv.setUint8(p + bytes.length, 0);
+    s.strings.set(key, p);
+  }
+  return p;
+}
+
 // `MetadataImport.GetNamespace(IntPtr scope, int token, out byte* name)`: the namespace of a TypeDef, as a pointer to
 // null-terminated UTF-8 bytes. The result is an HRESULT.
 native('System.Reflection.MetadataImport::GetNamespace', (it, _m, base) => {
@@ -330,16 +350,235 @@ native('System.Reflection.MetadataImport::GetNamespace', (it, _m, base) => {
   const token = it.dv.getInt32(base + 8, true);
   const out = it.readNat(base + 16);
   const ns = asm.md.string(Table.TypeDef, token & 0xffffff, 'Namespace');
-  const s = scopes(it);
-  const key = `${asm.name}\0${ns}`;
-  let p = s.strings.get(key);
-  if (p === undefined) {
-    const bytes = new TextEncoder().encode(ns);
-    p = it.heap.allocPermanent(bytes.length + 1);
-    new Uint8Array(it.mem.dv.buffer, p, bytes.length).set(bytes);
-    it.mem.dv.setUint8(p + bytes.length, 0);
-    s.strings.set(key, p);
-  }
+  const p = permanentBytes(it, `${asm.name}\0ns\0${ns}`, new TextEncoder().encode(ns), true);
   it.writeNat(out, p);
+  return 0;
+});
+
+// `RuntimeAssembly.GetTokenInternal(RuntimeAssembly)`: the token of the assembly row, which holds its attributes.
+native('System.Reflection.RuntimeAssembly::GetTokenInternal', () => makeToken(Table.Assembly, 1));
+
+// `RuntimeAssembly.GetManifestModule(RuntimeAssembly)`: the one module of the assembly.
+native('System.Reflection.RuntimeAssembly::GetManifestModule', (it, _m, base) => {
+  const t = it.ts.core('System.Reflection', 'RuntimeAssembly');
+  const scope = it.readNat(arg(it, base, 0) + t.instanceFields.find((x) => x.name === 'm_assembly')!.offset);
+  return runtimeModule(it, assemblyOfScope(it, scope));
+});
+
+// The QCall `MetadataImport.Enum(IntPtr scope, MetadataTokenType type, int parent, int* length, int* shortResult,
+// ObjectHandleOnStack longResult)`: the tokens of the rows of a table that belong to `parent`. Only custom attributes
+// are supported. `length` holds the room of `shortResult` and gets the count; a longer list goes into an `int[]`.
+const TOKEN_CUSTOM_ATTRIBUTE = 0x0c000000;
+pinvoke('MetadataImport_Enum', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base));
+  const type = it.dv.getInt32(base + 8, true);
+  const parent = it.dv.getInt32(base + 16, true);
+  const length = it.readNat(base + 24);
+  const short = it.readNat(base + 32);
+  const long = it.readNat(base + 40);
+  if (type !== TOKEN_CUSTOM_ATTRIBUTE)
+    it.raise('System.NotSupportedException', `Metadata enumeration of ${type}`);
+  const m = asm.md;
+  const found: number[] = [];
+  for (let c = 1; c <= m.rows(Table.CustomAttribute); c++)
+    if (m.token(Table.CustomAttribute, c, 'Parent') === parent)
+      found.push(makeToken(Table.CustomAttribute, c));
+  const room = it.dv.getInt32(length, true);
+  it.dv.setInt32(length, found.length, true);
+  if (found.length <= room) found.forEach((tok, i) => it.dv.setInt32(short + 4 * i, tok, true));
+  else {
+    const arr = it.heap.allocArray(it.ts.arrayOf(it.ts.core('System', 'Int32'), 1, true), found.length);
+    found.forEach((tok, i) => it.dv.setInt32(it.heap.elementAddress(arr, i), tok, true));
+    it.heap.writeRef(long, arr);
+  }
+  return 0;
+});
+
+// `MetadataImport.GetCustomAttributeProps(IntPtr scope, int token, out int ctorToken, out ConstArray blob)`: the
+// constructor and the encoded arguments of a custom attribute.
+native('System.Reflection.MetadataImport::GetCustomAttributeProps', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base));
+  const row = it.dv.getInt32(base + 8, true) & 0xffffff;
+  const ctor = it.readNat(base + 16);
+  const blobAt = it.readNat(base + 24);
+  const blob = asm.md.blob(Table.CustomAttribute, row, 'Value');
+  it.dv.setInt32(ctor, asm.md.token(Table.CustomAttribute, row, 'Type'), true);
+  it.dv.setInt32(blobAt, blob.length, true);
+  it.writeNat(blobAt + 8, permanentBytes(it, `${asm.name}\0ca\0${row}`, blob));
+  return 0;
+});
+
+// `MetadataImport.GetParentToken(IntPtr scope, int token, out int parent)`: the type that declares a method or a
+// member reference.
+native('System.Reflection.MetadataImport::GetParentToken', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base));
+  const token = it.dv.getInt32(base + 8, true);
+  const row = tokenRow(token);
+  let parent = 0;
+  switch (tokenTable(token)) {
+    case Table.MethodDef:
+      parent = makeToken(Table.TypeDef, it.ts.index(asm).ownerOfMethod(row));
+      break;
+    case Table.MemberRef:
+      parent = asm.md.token(Table.MemberRef, row, 'Class');
+      break;
+    default:
+      it.raise('System.NotSupportedException', `The parent of token 0x${token.toString(16)}`);
+  }
+  it.dv.setInt32(it.readNat(base + 16), parent, true);
+  return 0;
+});
+
+// The QCall `ModuleHandle.ResolveType(QCallModule, int token, IntPtr* typeArgs, int typeArgCount, IntPtr* methodArgs,
+// int methodArgCount, ObjectHandleOnStack result)`: the type of a TypeDef, TypeRef or TypeSpec token.
+pinvoke('ModuleHandle_ResolveType', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base + 8));
+  const token = it.dv.getInt32(base + 16, true);
+  if (it.dv.getInt32(base + 32, true) !== 0 || it.dv.getInt32(base + 48, true) !== 0)
+    it.raise('System.NotSupportedException', 'Resolving a type in a generic context');
+  it.heap.writeRef(arg(it, base, 7), it.typeObject(it.ts.fromToken(asm, token, NO_ENV)));
+  return 0;
+});
+
+// `MetadataImport.GetSigOfMethodDef(IntPtr scope, int token, out ConstArray signature)` and `GetMemberRefProps`: the
+// signature blob of a method definition or a member reference.
+function methodSignature(table: number): NativeFn {
+  return (it, _m, base) => {
+    const asm = assemblyOfScope(it, it.readNat(base));
+    const token = it.dv.getInt32(base + 8, true);
+    const out = it.readNat(base + 16);
+    if (tokenTable(token) !== table)
+      it.raise('System.BadImageFormatException', `Token 0x${token.toString(16)}`);
+    const blob = asm.md.blob(table, tokenRow(token), 'Signature');
+    it.dv.setInt32(out, blob.length, true);
+    it.writeNat(out + 8, permanentBytes(it, `${asm.name}\0sig\0${token}`, blob));
+    return 0;
+  };
+}
+native('System.Reflection.MetadataImport::GetSigOfMethodDef', methodSignature(Table.MethodDef));
+native('System.Reflection.MetadataImport::GetMemberRefProps', methodSignature(Table.MemberRef));
+
+// The QCall `ModuleHandle.ResolveMethod(QCallModule, int token, IntPtr* typeArgs, int typeArgCount, IntPtr* methodArgs,
+// int methodArgCount)`: the method pointer of a MethodDef or MemberRef token.
+pinvoke('ModuleHandle_ResolveMethod', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base + 8));
+  const token = it.dv.getInt32(base + 16, true);
+  if (it.dv.getInt32(base + 32, true) !== 0 || it.dv.getInt32(base + 48, true) !== 0)
+    it.raise('System.NotSupportedException', 'Resolving a method in a generic context');
+  return it.functionPointer(it.ts.resolveMethod(asm, token));
+});
+
+// `RuntimeMethodHandle.GetLoaderAllocatorInternal(RuntimeMethodHandleInternal)`: no type is collectible, so there are no
+// loader allocators.
+native('System.RuntimeMethodHandle::GetLoaderAllocatorInternal', () => 0);
+
+// The QCall `RuntimeMethodHandle.IsCAVisibleFromDecoratedType(QCallTypeHandle attributeType, RuntimeMethodHandleInternal
+// ctor, QCallTypeHandle decoratedType, QCallModule decoratedModule)`: whether code of the decorated type could call
+// the constructor (or only see the type, when the handle is empty). A public constructor of a public type is visible
+// everywhere; inside the same assembly, anything but a private constructor is.
+pinvoke('RuntimeMethodHandle_IsCAVisibleFromDecoratedType', (it, _m, base) => {
+  const attr = it.heap.typeTable.type(it.readNat(base + 8));
+  const handle = it.readNat(base + 16);
+  const sameAssembly = attr.asm === assemblyOfScope(it, it.readNat(base + 48));
+  // Without a constructor (the empty handle), only the type counts.
+  const access = handle === 0 ? 6 : it.methodOfPointer(handle).flags & 7;
+  const typeVisible = (attr.typeFlags & 7) === 1 || (attr.typeFlags & 7) === 2;
+  if (access === 6 && (typeVisible || sameAssembly)) return 1;
+  return sameAssembly && (access === 3 || access === 5 || access === 4 || access === 2) ? 1 : 0;
+});
+
+// `RuntimeTypeHandle.GetAttributes(RuntimeType)`: the TypeAttributes. An array is public and sealed.
+native('System.RuntimeTypeHandle::GetAttributes', (it, _m, base) => {
+  const t = it.typeOfObject(arg(it, base, 0));
+  return t.asm && !t.element ? t.typeFlags : 0x101;
+});
+
+// The QCall `CustomAttribute.CreateCustomAttributeInstance(QCallModule, ObjectHandleOnStack attributeType,
+// ObjectHandleOnStack ctor, IntPtr* blob, IntPtr blobEnd, int* namedArgs, ObjectHandleOnStack result)`: decodes the
+// fixed arguments of an attribute blob and runs the constructor. The named arguments are left to the managed code,
+// which reads them from the rest of the blob, after `blob` and `namedArgs` have moved past the fixed ones; only
+// attributes without any are supported.
+pinvoke('CustomAttribute_CreateCustomAttributeInstance', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base + 8));
+  const attrType = it.typeOfObject(it.mem.readRef(arg(it, base, 2)));
+  const ctorObj = it.mem.readRef(arg(it, base, 3));
+  const ctorType = it.ts.core('System.Reflection', 'RuntimeConstructorInfo');
+  const ctor = it.methodOfPointer(
+    it.readNat(ctorObj + ctorType.instanceFields.find((f) => f.name === 'm_handle')!.offset),
+  );
+  // The arguments are read first: running the constructor reuses their stack slots.
+  const blobSlot = arg(it, base, 4);
+  const namedCount = arg(it, base, 6);
+  const result = arg(it, base, 7);
+  const start = it.readNat(blobSlot);
+  const end = arg(it, base, 5);
+  const decoded = decodeAttribute(it.mem.u8.slice(start, end), ctor.sig, {
+    typeName: (token) => asm.typeName(token),
+    enumUnderlying: (name) => {
+      const e = it.ts.loadByName(name, [asm, it.ts.corelib]);
+      return e.instanceFields[0].shape.name.replace(/^System\./, '') as PrimitiveName;
+    },
+  });
+  if (decoded.named.length > 0)
+    it.raise('System.NotSupportedException', 'A custom attribute with named arguments');
+  const args = decoded.fixed.map((v) => {
+    if (typeof v === 'string') return it.heap.newString(v);
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'number' || typeof v === 'bigint') return v;
+    return it.raise('System.NotSupportedException', 'A custom attribute argument of this kind');
+  });
+  const obj = it.heap.allocObject(attrType);
+  it.invoke(ctor, [obj, ...args]);
+  it.writeNat(blobSlot, end); // what is left is the count of named arguments, which is 0
+  it.dv.setInt32(namedCount, 0, true);
+  it.heap.writeRef(result, obj);
+  return 0;
+});
+
+// The QCall `Array.InternalCreate(QCallTypeHandle elementType, int rank, int* lengths, int* lowerBounds, bool
+// fromArrayType, ObjectHandleOnStack result)`: a new array. Lower bounds other than 0 are not supported.
+pinvoke('Array_CreateInstance', (it, _m, base) => {
+  const elem = it.heap.typeTable.type(it.readNat(base + 8));
+  const rank = it.dv.getInt32(base + 16, true);
+  const lengths = it.readNat(base + 24);
+  const bounds = it.readNat(base + 32);
+  const result = arg(it, base, 6);
+  const lens = Array.from({ length: rank }, (_, i) => it.dv.getInt32(lengths + 4 * i, true));
+  if (
+    bounds !== 0 &&
+    Array.from({ length: rank }, (_, i) => it.dv.getInt32(bounds + 4 * i, true)).some((b) => b !== 0)
+  )
+    it.raise('System.NotSupportedException', 'An array with a lower bound other than 0');
+  it.heap.writeRef(
+    result,
+    rank === 1 && bounds === 0
+      ? it.heap.allocArray(it.ts.arrayOf(elem, 1, true), lens[0])
+      : it.heap.allocMdArray(it.ts.arrayOf(elem, rank, false), lens),
+  );
+  return 0;
+});
+
+// The QCall `RuntimeAssembly.GetResource(QCallAssembly, char* name, uint* length)`: the bytes of an embedded manifest
+// resource, or null.
+pinvoke('AssemblyNative_GetResource', (it, _m, base) => {
+  const asm = assemblyOfScope(it, it.readNat(base + 8));
+  const namePtr = it.readNat(base + 16);
+  const length = it.readNat(base + 24);
+  let name = '';
+  for (let at = namePtr; it.dv.getUint16(at, true) !== 0; at += 2)
+    name += String.fromCharCode(it.dv.getUint16(at, true));
+  const md = asm.md;
+  for (let r = 1; r <= md.rows(Table.ManifestResource); r++) {
+    if (
+      md.string(Table.ManifestResource, r, 'Name') !== name ||
+      md.get(Table.ManifestResource, r, 'Implementation') !== 0
+    )
+      continue;
+    const image = asm.image;
+    const start = image.rvaToOffset(image.resourcesRva) + md.get(Table.ManifestResource, r, 'Offset');
+    const size = new DataView(image.bytes.buffer, image.bytes.byteOffset + start, 4).getUint32(0, true);
+    it.mem.writeU32(length, size);
+    return permanentBytes(it, `${asm.name}\0res\0${name}`, image.bytes.subarray(start + 4, start + 4 + size));
+  }
   return 0;
 });

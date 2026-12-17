@@ -1,34 +1,7 @@
 import type { Interpreter } from './interp.ts';
-import { arg, native, override, pinvoke } from './natives.ts';
-import { readStringResources } from './resources.ts';
+import { arg, native, pinvoke } from './natives.ts';
 
 // Methods of the real runtime that have IL which reads the internals of the runtime (the MethodTable, the GC).
-
-const strings = new WeakMap<object, Map<string, string>>();
-
-// The text of exception messages and the like. The real `SR` asks a `ResourceManager`, which reads the manifest of the
-// assembly through streams and satellite assemblies; here the table is read from the manifest directly. Each library
-// has its own `SR` class, and this serves them all.
-override(
-  'System.SR::GetResourceString',
-  'The real code goes through ResourceManager, which needs assembly streams and culture lookup.',
-  (it, m, base) => {
-    const key = arg(it, base, 0);
-    if (key === 0) return 0;
-    let table = strings.get(m.asm);
-    if (!table)
-      strings.set(
-        m.asm,
-        (table = readStringResources(m.asm, [
-          `${m.asm.name}.Strings.resources`,
-          `FxResources.${m.asm.name}.SR.resources`,
-        ])),
-      );
-    const text = table.get(it.heap.readString(key));
-    return text === undefined ? key : it.heap.newString(text);
-  },
-  (m) => m.signature.params.length === 1,
-);
 
 const rvaData = new WeakMap<object, Map<number, number>>();
 

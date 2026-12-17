@@ -376,11 +376,12 @@ code, in Debug and Release (`test/exec.output.test.ts`). `unsupported` takes the
   `CreateInstanceForAnotherGenericParameter`, `Thread.SleepInternal` (the one `Thread` object, `LowLevelMonitor` that
   times out, a few thread natives), `TryGetLocalTzFile` (the file calls say "no such file"), and the intrinsics of
   `Math.Abs`, `CopySign`, `IEEERemainder`, `Round`, `Truncate` (over `ModF`) and `ConvertToInteger`. `FullName` of a
-  generic type now matches `dotnet` (the type arguments carry their assemblies). Kept, each with its reason: the intrinsics
-  whose IL calls itself, and 9 overrides (`overrides.md`): `InitializeArray` and `GetSpanDataFrom` (they read the field
-  info of the runtime), `CanCastTo` (the interface maps of the method tables), the two default comparers (they need
-  `typeof(IEquatable<>)`, an open generic type), `get_Namespace` and `RuntimeTypeCache..ctor` (the module and its
-  metadata import), `SR.GetResourceString` (`ResourceManager`) and `CustomAttribute.IsDefined`.
+  generic type now matches `dotnet` (the type arguments carry their assemblies). Kept: the intrinsics whose IL
+  calls itself, and 2 overrides (`overrides.md`): the default comparers, which need `typeof(IEquatable<>)`, an open
+  generic type (task `8k6k`). The module layer (`RuntimeModule` and `RuntimeAssembly` objects, the `MetadataImport`
+  calls, `GetResource`, `CreateCustomAttributeInstance`, the field-info stubs and the cast cache) lets the real IL of
+  `InitializeArray`, `CanCastTo`, `Namespace`, `SR.GetResourceString` (through `ResourceManager`) and
+  `CustomAttribute.IsDefined` run. Custom attributes with named arguments are not supported yet.
 - **Value types as keys:** `ValueType.GetHashCode` and `Equals` ask the runtime (`CanCompareBitsOrUseFastGetHashCode`,
   `GetHashCodeStrategy`), which are now answered, so a plain struct works as a dictionary key. `Equals` of a struct with
   a reference, a float or padding still reaches reflection and stops (`ValueType.Equals` compares the fields through

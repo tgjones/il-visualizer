@@ -86,7 +86,8 @@ describe('the engine', () => {
   });
 
   it('stops with the name of an exception that the runtime raises', () => {
-    const { ts, interp, type } = setup('ops');
+    const { app, ts, interp, type } = setup('ops');
+    interp.start(app, []); // the runtime state that the exception messages need
     const raised = (name: string, args: number[]): string | null => {
       try {
         interp.invoke(ts.findMethod(type(), name), args);
@@ -102,7 +103,8 @@ describe('the engine', () => {
   });
 
   it('reports a null array as a NullReferenceException', () => {
-    const { ts, interp, type } = setup('ops');
+    const { app, ts, interp, type } = setup('ops');
+    interp.start(app, []);
     expect(() => interp.invoke(ts.findMethod(type(), 'Negate'), [0])).toThrowError(/NullReferenceException/);
   });
 

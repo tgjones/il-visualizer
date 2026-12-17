@@ -364,12 +364,13 @@ code, in Debug and Release (`test/exec.output.test.ts`). `unsupported` takes the
   P/Invoke of the program, and reflection over members (`GetMethods` and the like). The message names the feature and
   the call of the program: `Threads are not supported: the program called System.Threading.Thread::.ctor (in P::Main).`
   Anything else without an implementation still stops with "The native method ... is not supported yet".
-- **Known difference: `Math` in the last bit.** JavaScript's `Math.sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`,
-  `cosh`, `tanh`, `exp`, `log`, `log10`, `cbrt`, `asinh`, `acosh`, `atanh` and `atan2` differ from the macOS C library
-  in the last bit for 0.3% to 35% of arguments (measured over 3,000 arguments each). `sqrt`, `pow` and `log2` nearly
-  always agree (`pow(x, 0.5)` does not), and rounding, `fmod` and the conversions are exact. `mathfn` covers
-  only the exact ones. Making the rest match needs a port of the libm routines (or correctly rounded functions, if libm
-  is); it is a task of its own.
+- **`Math` in the last bit: JavaScript's functions on purpose.** `Math` and `MathF` call JavaScript's `Math.*`. Its
+  `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `exp`, `log`, `log10`, `cbrt`, `asinh`, `acosh`,
+  `atanh` and `atan2` differ from the macOS C library in the last bit for 0.3% to 35% of arguments (measured over 4,000
+  arguments each; the C library is not correctly rounded either for `tan`, `acos` and the inverse hyperbolic ones), and
+  .NET itself differs between ARM64 and x64, so we do not chase bit equality. `sqrt`, `pow`, `log2`, rounding, `fmod`
+  and the conversions are exact. `mathfn` checks the exact ones bit by bit and the others to 10 significant digits
+  (4 for `MathF`).
 - **An audit of the replacements** tried each one against the real IL. Gone, because their IL runs once the runtime
   call under them exists: the overrides of `Object.GetType` (now `GetRuntimeTypeFromHandleSlow`), `MemberwiseClone`
   (`AllocateUninitializedClone`), `GC.SuppressFinalize` and `ReRegisterForFinalize`, the type names (`ConstructName`),

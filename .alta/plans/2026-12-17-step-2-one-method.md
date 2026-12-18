@@ -221,8 +221,8 @@ Done: `Stepper` (`src/engine/stepper.ts`), `Viewer` (`src/engine/view.ts`) and `
   were needed.
 - Step over then Back is the identity only when the step did not return (a `ret` leaves the depth below the start); the
   test says so. At the end of the program the depth counts as that of `Main`, so Back leaves the end.
-- A struct on the evaluation stack shows its type and fields only when it holds references (`tagType`); otherwise bytes.
-  The describer (S2) knows the type from the instruction.
+- A struct on the evaluation stack shows its type and fields when a load or a call pushed it (`tagType`, which the
+  collector reads too, holds the type of every such struct); only a value of an unknown type shows as bytes.
 - Argument names are `this`/`argN` and locals `V_n` until step 2b's PDB. `stackoverflow` is left out of the stepper
   tests: every checkpoint copies its 250,000 frames.
 
@@ -295,6 +295,13 @@ speeds 0.5×, 1×, 2×, 4× and instant (700 ms a phase at 1×; reduced motion m
 - `test/web.choreo.test.ts` (jsdom) plays 400 steps of twelve programs: every place is found, the stack shows the
   result before the reconcile, a cancelled play reconciles. `npm run e2e` runs all 30 examples to their end at instant,
   100 animated steps at 4× against the same at instant, Pause and the keys (about 90 s).
+
+Later, after S5 (animation without pops): a flying chip is the value as it looks at both ends, with only a halo and a
+shadow (no border or padding) to lift it; it flies corner to corner between the real boxes, and a new stack row has its
+final height and its stack-type label from the start. When the two ends show different text, a box holds both and
+crossfades them while it resizes. `npm run audit` lists what the reconcile at the end of a play still changes (popped
+rows vanishing, rows below sliding, a local's declared type replacing the stack's `int32`); `e2e` checks that the chip of
+`ldloc` of a struct starts and ends at the right corners and keeps its size.
 
 ### S5: examples, links and deploy
 

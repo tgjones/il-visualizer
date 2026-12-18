@@ -19,7 +19,8 @@
     "build": "npm run typecheck && npm run site:prepare && vite build",
     "preview": "vite preview",
     "e2e": "node tools/e2e/web.ts",
-    "screens": "node tools/screens/screens.ts"
+    "screens": "node tools/screens/screens.ts",
+    "audit": "node tools/audit/reconcile.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

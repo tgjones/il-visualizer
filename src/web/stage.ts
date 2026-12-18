@@ -27,6 +27,17 @@ function kind(v: ValueView & { stackType?: string }): string {
   return 'r';
 }
 
+/** The IL stack type that a value has once it is on the evaluation stack (the label of its row). */
+export function stackTypeOf(v: ValueView): string {
+  if (v.fields) return 'struct';
+  if (v.tag !== undefined || v.text === 'null' || v.str !== undefined) return 'O';
+  if (v.type === 'ref') return '&';
+  if (/^float/.test(v.type)) return 'F';
+  if (v.type === 'int64' || v.type === 'uint64') return 'int64';
+  if (v.type === 'native int' || v.type === 'native uint') return 'native int';
+  return 'int32';
+}
+
 /** A value: its type, its text, the text of a string behind a tag, and the fields of a struct below it. */
 export function valueEl(v: ValueView & { stackType?: string }): HTMLElement {
   const box = el('span', `val ${kind(v)}`);

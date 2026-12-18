@@ -39,8 +39,16 @@ const choreo = new Choreographer(parts, $('overlay'), {
   branch: (il) => void pane.flash(il),
 });
 
-/** Milliseconds of one phase at 1×; 0 is instant. With reduced motion everything is instant. */
-const BASE_MS = 700;
+// `?audit` collects, for each play, what the reconcile at its end changed on screen (`npm run audit`).
+if (new URLSearchParams(location.search).has('audit')) {
+  const log: { op: string; step: number; changes: string[] }[] = [];
+  (window as unknown as { __audit: typeof log }).__audit = log;
+  choreo.audit = (trace, changes) =>
+    log.push({ op: trace.name, step: Number($('count').textContent?.slice(5)), changes });
+}
+
+/** Milliseconds of one phase at 1×; 0 is instant. With reduced motion everything is instant. `?ms=` is for tools. */
+const BASE_MS = Number(new URLSearchParams(location.search).get('ms')) || 700;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phaseMs = (): number => {
   const f = Number($<HTMLSelectElement>('speed').value);

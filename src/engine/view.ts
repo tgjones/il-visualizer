@@ -207,7 +207,7 @@ export class Viewer {
           addr: it.heap.readRef(addr),
         };
       default: {
-        // A struct: its type is known only when it holds references; otherwise it shows as bytes.
+        // A struct: its type is known when a load or a call pushed it; a value of an unknown type shows as bytes.
         const id = it.tagType[(addr - STACK_START) >> 3];
         const t = id > 0 ? it.ts.types[id - 1] : undefined;
         if (t) return { ...this.read(addr, t), stackType: 'struct', slots: n };

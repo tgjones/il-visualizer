@@ -105,6 +105,72 @@ try {
   if (JSON.stringify(await screen()) !== JSON.stringify(linked))
     fail('The shared link does not open at the same screen as stepping there.');
 
+  // A chip leaves where the value was, arrives where it will stay, and keeps its shape on the way: `ldloc` of a struct.
+  await page.selectOption('#speed', '0');
+  await page.selectOption('#example', 'points');
+  await ready();
+  // Into the program until the next instruction loads the struct local V_0 with two references on the stack.
+  const loadsStruct = (): Promise<boolean> =>
+    page.evaluate(
+      () =>
+        document.getElementById('stripTitle')!.textContent === 'Load a local' &&
+        document.querySelectorAll('#stack li[data-slot]').length === 2 &&
+        /Point/.test(document.querySelector('#locals tr[data-n="0"]')!.textContent!) &&
+        /X: 1/.test(document.querySelector('#locals tr[data-n="0"]')!.textContent!),
+    );
+  for (let i = 0; i < 40 && !(await loadsStruct()); i++) {
+    const before = await page.textContent('#count');
+    await page.click('#into');
+    await page.waitForFunction((b) => document.getElementById('count')!.textContent !== b, before);
+  }
+  if (!(await loadsStruct())) fail('Never reached the load of the struct in points.');
+  const stepBefore = Number((await page.textContent('#count'))!.slice(5));
+  const flown = await page.evaluate(async (n) => {
+    const rect = (e: Element | null): number[] => {
+      const r = e!.getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map(Math.round);
+    };
+    const source = rect(document.querySelector('#locals tr[data-n="0"] td:last-child > .val'));
+    const samples: number[][] = [];
+    (document.getElementById('speed') as HTMLSelectElement).value = '2';
+    let done = false;
+    const tick = (): void => {
+      const f = document.querySelector('#overlay .flying');
+      if (f) samples.push(rect(f));
+      if (!done) requestAnimationFrame(tick);
+    };
+    tick();
+    document.getElementById('into')!.click();
+    const deadline = Date.now() + 15_000;
+    await new Promise<void>((resolve, reject) => {
+      const wait = (): void => {
+        if (Date.now() > deadline)
+          reject(new Error(`stuck at ${document.getElementById('count')!.textContent}`));
+        else if (
+          document.getElementById('count')!.textContent === `step ${n}` &&
+          !document.querySelector('#overlay .flying')
+        )
+          resolve();
+        else requestAnimationFrame(wait);
+      };
+      wait();
+    });
+    done = true;
+    const landed = rect(document.querySelector('#stack li[data-slot="2"] .val'));
+    return { source, landed, samples };
+  }, stepBefore + 1);
+  const near = (a: number[], b: number[], tol: number): boolean =>
+    a.every((v, k) => Math.abs(v - b[k]) <= tol);
+  if (flown.samples.length < 5) fail('The chip was not seen flying.');
+  // The value in a table cell spans the cell, so only its corner is compared.
+  if (!near(flown.samples[0].slice(0, 2), flown.source.slice(0, 2), 12))
+    fail(`The chip starts at ${flown.samples[0]}, the value is at ${flown.source}.`);
+  const last = flown.samples[flown.samples.length - 1];
+  if (!near(last, flown.landed, 12)) fail(`The chip ends at ${last}, the value stays at ${flown.landed}.`);
+  for (const s of flown.samples)
+    if (Math.abs(s[2] - flown.landed[2]) > 1 || Math.abs(s[3] - flown.landed[3]) > 1)
+      fail(`The chip changed shape in flight: ${s} (it lands as ${flown.landed}).`);
+
   // A hundred animated steps against the same steps at instant speed.
   const STEPS = 100;
   const walk = async (speed: string): Promise<string[]> => {

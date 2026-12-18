@@ -12,6 +12,7 @@ aims to match the output and exit code of `dotnet app.dll`. Step 1 of the roadma
 | `npm run check:metadata` | Compares the TypeScript metadata reader with `System.Reflection.Metadata` line by line, for CoreLib, Linq, Collections and every program (or the files you name). `-- --record` rewrites the dumps in `programs/*/dll/*/metadata.txt`. Needs the .NET SDK and the pack. |
 | `npm run disasm -- <Type> [method]` | Prints the decoded IL of a library type (or `--dll=app.dll`), with the names its tokens stand for. Needs the pack. |
 | `npm run il -- app.dll [args]` | Runs a console program and prints what `dotnet app.dll` prints, with the same exit code. When the interpreter has to stop (a feature it does not have), it says why on standard error, with the frames of its stack, and exits with 1. `--stats` adds the instruction count and time; `--gc=<n>` runs the test collector after every `n` allocations. Needs the pack. |
+| `npm run audit -- [example ...]` | Plays steps of the examples in Chromium and lists what the redraw at the end of each play changes on screen (`src/web/audit.ts`): every line is something that popped instead of animating. Prints the kinds with counts and writes the whole list to `out/audit.txt`. |
 | `npm test` | Unit tests. They need the pack (`npm run pack`) and fail without it; they need no .NET SDK themselves. |
 
 The pinned .NET version and platform are in `tools/pinned.json`.

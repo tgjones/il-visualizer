@@ -1,9 +1,10 @@
 // The choreographer: plays the `Trace` of one step as flights of value chips between the places of the stage, then
 // makes the stage agree with the state after the step (`reconcile`), whatever happened on the way. Adapted from
 // assembly-visualizer's, with the places of IL (evaluation stack, arguments, locals, object cards) instead of registers.
-import type { FrameView, ObjectView } from '../engine/index.ts';
+import type { FrameView, ObjectView, ValueView } from '../engine/index.ts';
 import type { Effect, Place, Trace } from '../describe/index.ts';
-import { drawCards, el, valueEl, varTable, type StageParts } from './stage.ts';
+import { changes, snapshot } from './audit.ts';
+import { drawCards, el, stackTypeOf, valueEl, varTable, type StageParts } from './stage.ts';
 
 type Move = Extract<Effect, { t: 'move' }>;
 type Thrown = Extract<Effect, { t: 'throw' }>;
@@ -25,17 +26,27 @@ export interface After {
 /** Length of the lead-in, in phases. */
 const LEAD = 0.8;
 
-/** Where a chip will sit once it lands: measured in place, so that it does not jump at the end. */
+/** Where a chip will sit once it lands: measured in place (where `land` puts it), so that it does not jump at the end. */
 function landingRect(dst: HTMLElement, chip: HTMLElement): DOMRect {
   const old = dst.querySelector<HTMLElement>(':scope > .val');
   const probe = chip.cloneNode(true) as HTMLElement;
   probe.style.visibility = 'hidden';
   if (old) old.style.display = 'none';
-  dst.appendChild(probe);
+  dst.insertBefore(probe, dst.querySelector(':scope > .st'));
   const r = probe.getBoundingClientRect();
   probe.remove();
   if (old) old.style.display = '';
   return r;
+}
+
+/** The label of a stack row: the stack type that the view gave the value, or what it has to be. */
+const stackLabel = (v: ValueView): string => (v as { stackType?: string }).stackType ?? stackTypeOf(v);
+
+/** A copy of a value as it is on the stage, without the marks of a play. */
+function cloneValue(v: HTMLElement): HTMLElement {
+  const c = v.cloneNode(true) as HTMLElement;
+  c.classList.remove('gone', 'hit', 'pending', 'rest', 'born');
+  return c;
 }
 
 /** A place in a frame below the one on screen (a reference that a caller passed down): the stage shows no row for it. */
@@ -68,6 +79,8 @@ export class Choreographer {
   private text: HTMLElement | null = null;
   private note: HTMLElement | null = null;
   private arrows: SVGSVGElement | null = null;
+  /** Told what the reconcile of each play changed on screen (`npm run audit`). */
+  audit?: (trace: Trace, changes: string[]) => void;
   /** The places that a play could not find on the stage, for tests. */
   readonly unresolved: string[] = [];
 
@@ -122,7 +135,9 @@ export class Choreographer {
       }
     } finally {
       this.clear();
+      const drawn = this.audit ? snapshot(this.parts) : null;
       reconcile();
+      if (drawn) this.audit?.(trace, changes(drawn, snapshot(this.parts)));
     }
   }
 
@@ -268,7 +283,7 @@ export class Choreographer {
         if (e.at && (inCaller(e.at) || ('path' in e.at && e.at.path))) return host.classList.add('hit');
         const v = valueEl(e.val);
         if (ms) v.classList.add('born');
-        this.land(host, v);
+        this.land(host, v, e.val);
         if (ms) await this.sleep(ms * 0.5);
         return;
       }
@@ -294,7 +309,7 @@ export class Choreographer {
         // The reference itself is the value that the instruction pushed.
         const pushed = e.from.k === 'stack' && !inCaller(e.from) ? after.frame?.stack[e.from.i] : undefined;
         const at = pushed ? this.host(e.from, trace) : null;
-        if (at && pushed) this.land(at, valueEl(pushed));
+        if (at && pushed) this.land(at, valueEl(pushed), pushed);
         this.arrow(at, this.host(e.to, trace), ms);
         if (ms) await this.sleep(ms * 0.5);
         return;
@@ -336,7 +351,9 @@ export class Choreographer {
   }
 
   /** Puts `chip` at the host, replacing the value that was there. */
-  private land(host: HTMLElement, chip: HTMLElement): void {
+  private land(host: HTMLElement, chip: HTMLElement, val?: ValueView): void {
+    const label = host.querySelector(':scope > .st');
+    if (val && label) label.textContent = stackLabel(val); // a stack row names the type of what it holds now
     const old = host.querySelector<HTMLElement>(':scope > .val');
     if (old) old.replaceWith(chip);
     else host.insertBefore(chip, host.querySelector(':scope > .st'));
@@ -348,58 +365,102 @@ export class Choreographer {
     const dst = this.host(e.to, trace);
     if (!dst) return;
     const src = e.from.k === 'imm' ? null : this.host(e.from, trace);
-    const from =
-      e.from.k === 'imm'
-        ? this.hooks.imm()
-        : ((src?.querySelector(':scope > .val') ?? src)?.getBoundingClientRect() ?? null);
+    const srcVal = src?.querySelector<HTMLElement>(':scope > .val') ?? null;
+    const from = e.from.k === 'imm' ? this.hooks.imm() : ((srcVal ?? src)?.getBoundingClientRect() ?? null);
     // The value of a field of a struct is not a place of its own on the stage: only the whole host flashes.
     const whole = inCaller(e.to) || ('path' in e.to && !!e.to.path);
-    const clone = valueEl(e.val);
-    if (!e.copy) src?.querySelector(':scope > .val')?.classList.add('gone');
-    else src?.querySelector(':scope > .val')?.classList.add('hit');
+    const chip = valueEl(e.val);
+    // The value looks different at the destination (an `int32` on the stack for a `bool` local): the two crossfade.
+    const before = srcVal && !whole && srcVal.textContent !== chip.textContent ? cloneValue(srcVal) : null;
+    if (!e.copy) srcVal?.classList.add('gone');
+    else srcVal?.classList.add('hit');
 
     const land = (): void => {
-      clone.classList.remove('flying');
-      clone.style.transform = '';
+      chip.classList.remove('flying');
+      chip.style.transform = '';
       if (whole) {
-        clone.remove();
+        chip.remove();
         dst.classList.add('hit');
         return;
       }
-      this.land(dst, clone);
-      if (!ms) clone.classList.add('rest');
+      this.land(dst, chip, e.val);
+      if (!ms) chip.classList.add('rest');
     };
     if (!ms) return land();
 
     dst.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    const start = from ?? dst.getBoundingClientRect();
-    const to = landingRect(dst, clone);
-    clone.classList.add('flying');
-    this.overlay.appendChild(clone);
-    const w = clone.getBoundingClientRect();
-    const x0 = start.left + start.width / 2 - w.width / 2;
-    const y0 = start.top + start.height / 2 - w.height / 2;
-    const x1 = to.left + to.width / 2 - w.width / 2;
-    const y1 = to.top + to.height / 2 - w.height / 2;
-    const anim = clone.animate?.(
-      [{ transform: `translate(${x0}px, ${y0}px)` }, { transform: `translate(${x1}px, ${y1}px)` }],
+    // A new row is as tall as it will be from the start, so that landing moves nothing.
+    if (dst.classList.contains('ghost') && !whole) {
+      const holder = chip.cloneNode(true) as HTMLElement;
+      holder.classList.add('pending');
+      const label = dst.querySelector(':scope > .st');
+      if (label) label.textContent = stackLabel(e.val);
+      dst.insertBefore(holder, dst.querySelector(':scope > .st'));
+    }
+    const to = landingRect(dst, chip);
+    // What flies is the chip itself, or a box that holds the old look and the new one while it changes size.
+    const flyer = before ? el('span', 'morph', before, chip) : chip;
+    flyer.classList.add('flying');
+    this.overlay.appendChild(flyer);
+    const own = flyer.getBoundingClientRect();
+    const start = from ?? to;
+    // From a value to a value the corners meet; from anything else (an operand, a whole row) the centres do.
+    const corner = !!srcVal && e.from.k !== 'imm';
+    const at = (r: DOMRect): { x: number; y: number } =>
+      corner
+        ? { x: r.left, y: r.top }
+        : { x: r.left + r.width / 2 - own.width / 2, y: r.top + r.height / 2 - own.height / 2 };
+    const p0 = at(start);
+    const p1 = at(to);
+    const timing: KeyframeAnimationOptions = {
+      duration: ms * 0.85,
+      delay: Math.min(index, 8) * ms * 0.04,
+      fill: 'both',
+    };
+    // Nothing about the chip but its place changes at takeoff and landing: the lift (a halo and a shadow, which take no
+    // room) fades in and out, and the crossfade and the resize run in between.
+    const halo = (a: number): Keyframe => ({
+      backgroundColor: `rgba(27, 38, 54, ${a})`,
+      boxShadow: `0 0 0 ${3 * a}px rgba(27, 38, 54, ${a}), 0 ${4 * a}px ${12 * a}px rgba(0, 0, 0, ${0.5 * a})`,
+    });
+    const anims: Animation[] = [];
+    const run = (keys: Keyframe[], opts: KeyframeAnimationOptions, target: HTMLElement = flyer): void => {
+      const a = target.animate?.(keys, { ...timing, ...opts });
+      if (a) anims.push(a);
+    };
+    run(
+      [{ transform: `translate(${p0.x}px, ${p0.y}px)` }, { transform: `translate(${p1.x}px, ${p1.y}px)` }],
       {
-        duration: ms * 0.85,
-        delay: Math.min(index, 8) * ms * 0.04,
         easing: 'cubic-bezier(.4,0,.2,1)',
-        fill: 'both',
       },
     );
-    if (anim) {
-      this.anims.add(anim);
+    run([halo(0), { ...halo(1), offset: 0.2 }, { ...halo(1), offset: 0.8 }, halo(0)], { easing: 'linear' });
+    if (before) {
+      run(
+        [
+          { width: `${start.width}px`, height: `${start.height}px` },
+          { width: `${to.width}px`, height: `${to.height}px` },
+        ],
+        {
+          easing: 'cubic-bezier(.4,0,.2,1)',
+        },
+      );
+      run([{ opacity: 1 }, { opacity: 0 }], { easing: 'ease-in-out' }, before);
+      run([{ opacity: 0 }, { opacity: 1 }], { easing: 'ease-in-out' }, chip);
+    }
+    if (anims.length) {
+      for (const a of anims) this.anims.add(a);
       try {
-        await anim.finished;
+        await Promise.all(anims.map((a) => a.finished));
       } catch {
         /* cancelled */
       }
-      this.anims.delete(anim);
-      anim.cancel?.(); // fill: 'both' would otherwise keep the transform after landing
+      for (const a of anims) {
+        this.anims.delete(a);
+        a.cancel?.(); // fill: 'both' would otherwise keep the last keyframe after landing
+      }
     } else await this.sleep(ms * 0.85);
+    if (before) flyer.replaceWith(chip); // out of the box, to land alone
     land();
   }
 

@@ -231,7 +231,7 @@ export class Interpreter {
 
   readonly dv: DataView;
   readonly tags: Uint8Array;
-  /** For slots tagged `Struct`: the id of the struct type plus one, when it holds references; otherwise 0. */
+  /** For slots tagged `Struct`: the id of the struct type plus one, when known (the collector and the stage use it); otherwise 0. */
   readonly tagType: Int32Array;
 
   private readonly codes = new Map<number, MethodCode>();
@@ -755,7 +755,7 @@ export class Interpreter {
     this.mem.copy(s, from, t.size);
     const i = (s - STACK_START) >> 3;
     this.tags[i] = Tag.Struct;
-    this.tagType[i] = t.tracked ? t.id + 1 : 0;
+    this.tagType[i] = t.id + 1;
     for (let k = 1; k < n; k++) this.tags[i + k] = Tag.Cont;
     this.sp = s + n * 8;
   }
@@ -2259,7 +2259,7 @@ export class Interpreter {
       this.mem.fill(argBase, ss * 8);
       const i = this.slotIndex(argBase);
       this.tags[i] = Tag.Struct;
-      this.tagType[i] = t.tracked ? t.id + 1 : 0;
+      this.tagType[i] = t.id + 1;
       for (let k = 1; k < ss; k++) this.tags[i + k] = Tag.Cont;
       this.sp = argBase + ss * 8;
       this.pushRef(argBase);
@@ -2617,7 +2617,7 @@ export class Interpreter {
       this.mem.writeRefRaw(s, value);
       const i = this.slotIndex(s);
       this.tags[i] = Tag.Struct;
-      this.tagType[i] = t.tracked ? t.id + 1 : 0;
+      this.tagType[i] = t.id + 1;
       this.sp = s + 8;
     };
     switch (tokenTable(tok)) {

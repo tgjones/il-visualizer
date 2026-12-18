@@ -210,7 +210,7 @@ h2 {
   flex-direction: column-reverse;
   gap: 4px;
 }
-.stack li {
+.stack > li {
   display: flex;
   gap: 8px;
   align-items: baseline;
@@ -219,17 +219,17 @@ h2 {
   border-radius: 5px;
   background: #0f151d;
 }
-.stack li .idx {
+.stack > li .idx {
   color: var(--muted);
   font: 11px var(--mono);
   min-width: 1.6em;
 }
-.stack li .st {
+.stack > li .st {
   color: var(--muted);
   font: 11px var(--mono);
   margin-left: auto;
 }
-.stack li.top {
+.stack > li.top {
   border-color: var(--accent);
 }
 .empty {
@@ -365,16 +365,21 @@ ol.stack .empty {
   pointer-events: none;
   z-index: 10;
 }
-#overlay .val.flying {
+/* A flying chip looks like the value at both ends; only a halo and a shadow (which take no room) lift it. */
+#overlay .flying {
   position: fixed;
   left: 0;
   top: 0;
-  background: #1b2636;
-  border: 1px solid var(--accent);
   border-radius: 5px;
-  padding: 2px 6px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
+}
+#overlay .morph {
+  display: block;
+}
+#overlay .morph > .val {
+  position: absolute;
+  left: 0;
+  top: 0;
 }
 #overlay .arrows {
   position: fixed;
@@ -435,7 +440,7 @@ ol.stack .empty {
 .hit {
   background: rgba(95, 179, 255, 0.14);
 }
-.stack li.ghost {
+.stack > li.ghost {
   border-style: dashed;
 }
 .card.unborn {

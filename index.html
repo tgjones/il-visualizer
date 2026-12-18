@@ -1,27 +1,68 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>IL Visualizer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  body { margin: 0; font: 14px system-ui, sans-serif; background: #0c1016; color: #d6deeb; display: flex; flex-direction: column; height: 100vh; }
-  header { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #243040; }
-  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-  #il { min-height: 0; }
-  #out { margin: 0; padding: 8px 12px; overflow: auto; font: 13px ui-monospace, monospace; white-space: pre-wrap; }
-</style>
-</head>
-<body>
-<header>
-  <strong>IL Visualizer</strong>
-  <select id="example"></select>
-  <span id="status">loading</span>
-</header>
-<main>
-  <div id="il"></div>
-  <pre id="out"></pre>
-</main>
-<script type="module" src="/src/web/main.ts"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>IL Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand">IL Visualizer</strong>
+      <select id="example" aria-label="Example"></select>
+      <div class="controls">
+        <button id="into" title="Step into (→)">Step into</button>
+        <button id="over" title="Step over">Step over</button>
+        <button id="stepOut" title="Step out">Step out</button>
+        <button id="back" title="Back (←)">Back</button>
+        <button id="backInto" title="Step back into">Step back into</button>
+        <button id="run" title="Run to the end">Run</button>
+        <button id="reset" title="Reset (R)">Reset</button>
+      </div>
+      <span id="count" class="muted"></span>
+      <span id="status" class="muted">loading</span>
+    </header>
+    <main>
+      <section id="code">
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <div id="il"></div>
+      </section>
+      <section id="middle">
+        <div class="panel" id="stackPanel">
+          <h2>Evaluation stack</h2>
+          <ol id="stack" class="stack"></ol>
+        </div>
+        <div class="panel" id="cardsPanel">
+          <h2>Objects</h2>
+          <div id="cards" class="cards"></div>
+        </div>
+      </section>
+      <section id="side">
+        <div class="panel">
+          <h2>Arguments</h2>
+          <table id="args" class="vars"></table>
+        </div>
+        <div class="panel">
+          <h2>Locals</h2>
+          <table id="locals" class="vars"></table>
+        </div>
+      </section>
+      <section id="strip" class="panel">
+        <div class="strip-head">
+          <span id="stripTitle" class="strip-title"></span><code id="stripPseudo"></code>
+        </div>
+        <p id="stripText"></p>
+      </section>
+      <section id="console" class="panel">
+        <div class="console-out">
+          <h2>Console</h2>
+          <pre id="out"></pre>
+        </div>
+        <div class="console-in">
+          <h2>Standard input</h2>
+          <textarea id="stdin" spellcheck="false" aria-label="Standard input"></textarea>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
 </html>

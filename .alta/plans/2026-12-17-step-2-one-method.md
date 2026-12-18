@@ -255,11 +255,22 @@ unwind and `ensureInit`. `stopped` carries `trace` for a `step` of one instructi
 
 ### S3: static stage
 
-- [ ] Layout, Monaco IL model with the current instruction, breadcrumb, stack, arguments and locals, strip, console,
+- [x] Layout, Monaco IL model with the current instruction, breadcrumb, stack, arguments and locals, strip, console,
       standard input
-- [ ] Transient object cards drawn from the after view
+- [x] Transient object cards drawn from the after view
 
-**Check:** screenshots at the three sizes for a few steps of each example.
+**Check:** screenshots at the three sizes for a few steps of each example (`npm run screens`, into `out/screens/`).
+
+Done: `index.html` and `src/web/style.css` (layout), `stage.ts` (draws `FrameView`, cards and strip), `il.ts` (the IL
+pane: one Monaco model per method, current line as a decoration), `main.ts` (the controller). Notes:
+
+- `stopped` carries `objects`: `ObjectView`s (type, fields, first 16 elements, string text) of the tags a trace names,
+  read after the step (`Viewer.object`, `touchedTags`). `FrameView.next` is the opcode that runs next, for the strip.
+- The page has plain Step into, Step over, Step out, Back, Step back into, Run (to the end, instant) and Reset; S4 adds
+  speeds, animation, pause and keys. Cards show only after a forward step of one instruction.
+- Standard input is a text box filled from the example and sent on every start, so Reset uses an edited input.
+  `OpenCommand` now carries `stdin` bytes, not a URL.
+- `npm run e2e` clicks Run before it reads the console.
 
 ### S4: choreographer
 

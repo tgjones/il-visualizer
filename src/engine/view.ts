@@ -25,6 +25,18 @@ export interface StackView extends ValueView {
   slots: number;
 }
 
+/** An object as a card of the stage. */
+export interface ObjectView {
+  tag: number;
+  type: string;
+  /** For a string: its whole text. */
+  str?: string;
+  fields: { name: string; value: ValueView }[];
+  /** For an array: its length and its first elements. */
+  length?: number;
+  elems?: ValueView[];
+}
+
 export interface NamedValue {
   name: string;
   value: ValueView;
@@ -44,6 +56,8 @@ export interface FrameView {
   /** The index of the instruction that runs next, and its IL offset. */
   pc: number;
   il: number;
+  /** The canonical opcode (`Op`) of the instruction that runs next, or -1 in a native frame. */
+  next: number;
   /** The method names of the call stack, from the first call to this frame. */
   calls: string[];
   args: NamedValue[];
@@ -76,6 +90,7 @@ const SHORT: Record<string, string> = {
 export const typeName = (t: LoadedType): string => SHORT[t.name] ?? t.name;
 
 const STRING_LIMIT = 40;
+const ELEM_LIMIT = 16;
 const MAX_DEPTH = 4;
 
 const hex = (n: number): string => `0x${n.toString(16)}`;
@@ -237,11 +252,39 @@ export class Viewer {
       name: f.method.toString(),
       pc: it.pc,
       il: mc.dec.count > it.pc ? mc.dec.il[it.pc] : -1,
+      next: mc.dec.count > it.pc ? mc.dec.op[it.pc] : -1,
       calls: frames.map((x) => `${x.method.owner.name.split('.').pop()}.${x.method.name}`),
       args,
       locals,
       stack: this.stack(f.evalBase, it.sp),
     };
+  }
+
+  /** The object with tag `tag` as a card: its type and its fields or its first elements. Null for an unknown tag. */
+  object(tag: number): ObjectView | null {
+    const heap = this.it.heap;
+    if (tag < 1 || tag > heap.objectCount) return null;
+    const addr = heap.objectAt(tag - 1);
+    const t = heap.typeOf(addr);
+    const card: ObjectView = { tag, type: typeName(t), fields: [] };
+    if (t === heap.types.string) {
+      card.str = heap.readString(addr);
+      card.fields.push({ name: 'Length', value: { type: 'int32', text: String(card.str.length) } });
+    } else if (t.kind === 'szarray' || t.kind === 'array') {
+      const n = heap.arrayLength(addr);
+      card.length = n;
+      card.fields.push({ name: 'Length', value: { type: 'int32', text: String(n) } });
+      card.elems = [];
+      for (let i = 0; i < Math.min(n, ELEM_LIMIT); i++)
+        card.elems.push(this.read(heap.elementAddress(addr, i), t.element!));
+    } else if (t.isValueType) {
+      // A box: the value sits after the header.
+      card.fields.push({ name: '$value', value: this.read(addr + 8, t) });
+    } else {
+      for (const f of t.instanceFields)
+        card.fields.push({ name: f.name, value: this.read(addr + f.offset, f.shape) });
+    }
+    return card;
   }
 
   /** The IL of a method, to be sent once. */

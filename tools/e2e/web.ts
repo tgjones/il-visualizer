@@ -32,6 +32,10 @@ try {
     let requests = 0;
     page.on('request', (r) => r.url().endsWith('.dll.gz') && requests++);
     await page.goto(url);
+    await page.waitForFunction(() => document.getElementById('status')!.textContent === 'paused', null, {
+      timeout: 60_000,
+    });
+    await page.click('#run');
     await page.waitForFunction(
       () => /exit code/.test(document.getElementById('status')!.textContent ?? ''),
       null,

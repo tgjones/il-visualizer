@@ -3,9 +3,10 @@ import { TypeSystem } from '../types/index.ts';
 import { Interpreter, MemoryHost } from '../exec/index.ts';
 import { Engine, type StopReason } from './engine.ts';
 import { Stepper, type Until } from './stepper.ts';
-import { Viewer, type ListingView } from './view.ts';
+import type { ValueView } from './view.ts';
+import { Viewer, type ListingView, type ObjectView } from './view.ts';
 import type { Command, Event, OutputChunks } from './protocol.ts';
-import { Describer, type Trace } from '../describe/index.ts';
+import { Describer, type Place, type Trace } from '../describe/index.ts';
 
 /** How many instructions run before the server looks for a `pause`. */
 const SLICE = 50_000;
@@ -156,9 +157,15 @@ export class EngineServer {
       output: this.newOutput(),
       frame: this.viewer!.frame(),
       trace,
+      objects: trace ? this.cards(trace) : [],
       listings: this.newListings(),
       error,
     });
+  }
+
+  private cards(trace: Trace): ObjectView[] {
+    const tags = touchedTags(trace);
+    return [...tags].flatMap((t) => this.viewer!.object(t) ?? []);
   }
 
   private newListings(): Record<number, ListingView[]> {
@@ -179,4 +186,45 @@ export class EngineServer {
     }
     return { reset, chunks };
   }
+}
+
+/** The tags of the objects that a trace names: allocated, read or written, pointed to or thrown. */
+export function touchedTags(trace: Trace): Set<number> {
+  const tags = new Set<number>(trace.allocated);
+  const place = (p: Place): void => {
+    if (p.k === 'field' || p.k === 'elem') tags.add(p.obj);
+  };
+  const val = (v: ValueView): void => {
+    if (v.tag) tags.add(v.tag);
+  };
+  for (const e of trace.phases.flat()) {
+    switch (e.t) {
+      case 'move':
+        place(e.from);
+        place(e.to);
+        val(e.val);
+        break;
+      case 'produce':
+        val(e.val);
+        if (e.at) place(e.at);
+        break;
+      case 'alloc':
+        tags.add(e.obj);
+        break;
+      case 'ref':
+      case 'copy':
+        place(e.from);
+        place(e.to);
+        break;
+      case 'zero':
+        place(e.at);
+        break;
+      case 'throw':
+        tags.add(e.exc);
+        break;
+    }
+  }
+  tags.delete(0);
+  tags.delete(-1);
+  return tags;
 }

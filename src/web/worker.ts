@@ -5,7 +5,7 @@ import { EngineServer } from '../engine/index.ts';
 import { closure, loadLibraries, type Manifest, type PackStats } from './pack.ts';
 
 /** What the page sends besides the engine's commands: start an example. */
-export type OpenCommand = { id: number; type: 'open'; base: string; dll: string; input?: string };
+export type OpenCommand = { id: number; type: 'open'; base: string; dll: string; stdin?: Uint8Array };
 export type WebCommand = Command | OpenCommand;
 /** What the page gets besides the engine's events: the libraries are in. */
 export type WebEvent = Event | { type: 'loaded'; id: number; stats: PackStats; libraries: string[] };
@@ -28,11 +28,11 @@ async function open(cmd: OpenCommand): Promise<void> {
     const manifest = (await (
       await fetch(`${cmd.base}pack/manifest.json`, { cache: 'no-store' })
     ).json()) as Manifest;
-    const [app, stdin] = await Promise.all([bytes(cmd.dll), cmd.input ? bytes(cmd.input) : undefined]);
+    const app = await bytes(cmd.dll);
     const names = closure(manifest, new Assembly(app).referencedAssemblies());
     const { libraries, stats } = await loadLibraries(cmd.base, manifest, names);
     scope.postMessage({ type: 'loaded', id: cmd.id, stats, libraries: names });
-    await server.handle({ id: cmd.id, type: 'init', app, libraries, stdin });
+    await server.handle({ id: cmd.id, type: 'init', app, libraries, stdin: cmd.stdin });
   } catch (e) {
     scope.postMessage({ type: 'rejected', id: cmd.id, message: e instanceof Error ? e.message : String(e) });
   }

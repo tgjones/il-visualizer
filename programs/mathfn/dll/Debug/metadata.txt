@@ -1,5 +1,5 @@
 module "mathfn.dll"
-rows 00:1 01:37 02:11 04:48 06:15 08:10 0a:103 0c:15 0e:1 0f:6 11:2 1b:6 1d:9 20:1 23:3 29:8
+rows 00:1 01:37 02:11 04:46 06:13 08:8 0a:103 0c:15 0e:1 0f:6 11:2 1b:6 1d:9 20:1 23:3 29:8
 assembly "mathfn" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
 asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
 asmref 0x23000002 "System.Collections" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
@@ -56,21 +56,21 @@ typedef 0x02000002 flags=0x100000 "" "P" extends=0x01000010 outer=0x00000000 lay
     param 0x08000004 seq=1 flags=0x0 "d"
     body code=7 stack=8 init=false locals=[] hash=89cb3b97 eh=[]
   method 0x06000005 flags=0x91 impl=0x0 "Main" rva=8312 sig=[cc=0] Void() import=-
-    body code=1912 stack=6 init=true locals=[class:0x01000011;class:0x01000012<String>;class:0x01000012<class:0x01000013<Double,Double>>;String[];Single;Double;Int64;class:0x01000012<class:0x01000013<Double,Double>>;Int32;Int32;Int64;Int32;Double;Double;Boolean;Boolean;Boolean;Single;Double;Int32;Boolean;Int32;Int64;UInt32;Byte;UInt64] hash=284fa86e eh=[]
-  method 0x06000006 flags=0x91 impl=0x0 "Transcendental" rva=10236 sig=[cc=0] Void() import=-
-    body code=2352 stack=8 init=true locals=[Double[];Double[];valuetype:0x01000014<String,class:0x01000013<Double,Double>,Double[]>[];Single[];Single[];valuetype:0x01000014<String,class:0x01000013<Single,Single>,Single[]>[];valuetype:0x01000014<String,class:0x01000013<Double,Double>,Double[]>[];Int32;String;class:0x01000013<Double,Double>;Double[];String;Double[];Int32;Double;valuetype:0x01000014<String,class:0x01000013<Single,Single>,Single[]>[];Int32;String;class:0x01000013<Single,Single>;Single[];String;Single[];Int32;Single] hash=6e43e31b eh=[]
-  method 0x06000007 flags=0x1886 impl=0x0 ".ctor" rva=12600 sig=[cc=0 this] Void() import=-
+    body code=1818 stack=6 init=true locals=[class:0x01000011;class:0x01000012<String>;class:0x01000012<class:0x01000013<Double,Double>>;String[];Single;Double;Int64;class:0x01000012<class:0x01000013<Double,Double>>;Int32;Int32;Int64;Int32;Double;Double;Boolean;Boolean;Boolean;Single;Double;Int32;Boolean;Int32;Int64;UInt32;Byte;UInt64] hash=d13b589e eh=[]
+  method 0x06000006 flags=0x91 impl=0x0 "Transcendental" rva=10144 sig=[cc=0] Void() import=-
+    body code=2503 stack=8 init=true locals=[Double[];Double[];valuetype:0x01000014<String,class:0x01000013<Double,Double>,Double[]>[];Single[];Single[];valuetype:0x01000014<String,class:0x01000013<Single,Single>,Single[]>[];valuetype:0x01000014<String,class:0x01000013<Double,Double>,Double[]>[];Int32;String;class:0x01000013<Double,Double>;Double[];String;Double[];Int32;Double;valuetype:0x01000014<String,class:0x01000013<Single,Single>,Single[]>[];Int32;String;class:0x01000013<Single,Single>;Single[];String;Single[];Int32;Single] hash=9749d13e eh=[]
+  method 0x06000007 flags=0x1886 impl=0x0 ".ctor" rva=12659 sig=[cc=0 this] Void() import=-
     body code=8 stack=8 init=false locals=[] hash=341258b8 eh=[]
 typedef 0x02000003 flags=0x100 "" "<PrivateImplementationDetails>" extends=0x01000010 outer=0x00000000 layout=-
-  field 0x04000001 flags=0x133 "25C823B783708EC35907E5DAD4468A0306E9C3929C3C30E51DDDDA7DE20FE3D0" sig=valuetype:0x02000006 offset=-1 rva=18792
-  field 0x04000002 flags=0x133 "3EDFA67F4FFFE76C975EA924483C34A2A6B382A1AAB27368D35DE6EA901472C2" sig=valuetype:0x0200000a offset=-1 rva=18808
-  field 0x04000003 flags=0x133 "3FA31C44FE6029D62465FEB1CECEB1CAFCB4748C8190B5EA595FF74528F61CC6" sig=valuetype:0x02000007 offset=-1 rva=18848
-  field 0x04000004 flags=0x133 "52CD03E11110AFFEC709C5DFD85E6EB8640E568CCB224997A4E7E07039738DB0" sig=valuetype:0x02000008 offset=-1 rva=18864
-  field 0x04000005 flags=0x133 "7416823EE9553F04D86E963EB3551E9B2E01FFA796A8974567117B0FB9C153D5" sig=valuetype:0x02000009 offset=-1 rva=18888
-  field 0x04000006 flags=0x133 "87A3CCEB273C29349CBEDD2C8386F34699BB41EF4B643A55DF12A6E2716A167B" sig=valuetype:0x0200000b offset=-1 rva=18920
-  field 0x04000007 flags=0x133 "A09C5456D02BE3CD0710DD54A434D50BAD44413C6ECBBD450BC3C59CCD1C0F75" sig=valuetype:0x02000006 offset=-1 rva=18976
-  field 0x04000008 flags=0x133 "A122E0A55025CAB0C0D1C68CC3F56D9B124D544D1BC3FC3EFE06D49FE258B9C9" sig=valuetype:0x02000009 offset=-1 rva=18992
-  field 0x04000009 flags=0x133 "BE1F8BB75C1E6C218D7C89CBBA0F19DA24FD26BF65AD63A4AF0CF03FC7829522" sig=valuetype:0x02000009 offset=-1 rva=19024
+  field 0x04000001 flags=0x133 "25C823B783708EC35907E5DAD4468A0306E9C3929C3C30E51DDDDA7DE20FE3D0" sig=valuetype:0x02000006 offset=-1 rva=18696
+  field 0x04000002 flags=0x133 "3EDFA67F4FFFE76C975EA924483C34A2A6B382A1AAB27368D35DE6EA901472C2" sig=valuetype:0x0200000a offset=-1 rva=18712
+  field 0x04000003 flags=0x133 "3FA31C44FE6029D62465FEB1CECEB1CAFCB4748C8190B5EA595FF74528F61CC6" sig=valuetype:0x02000007 offset=-1 rva=18752
+  field 0x04000004 flags=0x133 "52CD03E11110AFFEC709C5DFD85E6EB8640E568CCB224997A4E7E07039738DB0" sig=valuetype:0x02000008 offset=-1 rva=18768
+  field 0x04000005 flags=0x133 "7416823EE9553F04D86E963EB3551E9B2E01FFA796A8974567117B0FB9C153D5" sig=valuetype:0x02000009 offset=-1 rva=18792
+  field 0x04000006 flags=0x133 "87A3CCEB273C29349CBEDD2C8386F34699BB41EF4B643A55DF12A6E2716A167B" sig=valuetype:0x0200000b offset=-1 rva=18824
+  field 0x04000007 flags=0x133 "A09C5456D02BE3CD0710DD54A434D50BAD44413C6ECBBD450BC3C59CCD1C0F75" sig=valuetype:0x02000006 offset=-1 rva=18880
+  field 0x04000008 flags=0x133 "A122E0A55025CAB0C0D1C68CC3F56D9B124D544D1BC3FC3EFE06D49FE258B9C9" sig=valuetype:0x02000009 offset=-1 rva=18896
+  field 0x04000009 flags=0x133 "BE1F8BB75C1E6C218D7C89CBBA0F19DA24FD26BF65AD63A4AF0CF03FC7829522" sig=valuetype:0x02000009 offset=-1 rva=18928
 typedef 0x02000004 flags=0x100183 "" "<>O" extends=0x01000010 outer=0x02000002 layout=-
   field 0x0400000a flags=0x16 "<0>__Sqrt" sig=class:0x01000013<Double,Double> offset=-1 rva=0
   field 0x0400000b flags=0x16 "<1>__Sin" sig=class:0x01000013<Double,Double> offset=-1 rva=0
@@ -110,29 +110,21 @@ typedef 0x02000005 flags=0x102103 "" "<>c" extends=0x01000010 outer=0x02000002 l
   field 0x0400002c flags=0x16 "<>9__4_1" sig=class:0x01000013<Double,Double> offset=-1 rva=0
   field 0x0400002d flags=0x16 "<>9__4_2" sig=class:0x01000013<Double,Double> offset=-1 rva=0
   field 0x0400002e flags=0x16 "<>9__4_3" sig=class:0x01000013<Double,Double> offset=-1 rva=0
-  field 0x0400002f flags=0x16 "<>9__4_4" sig=class:0x01000013<Double,Double> offset=-1 rva=0
-  field 0x04000030 flags=0x16 "<>9__4_5" sig=class:0x01000013<Double,Double> offset=-1 rva=0
-  method 0x06000008 flags=0x1891 impl=0x0 ".cctor" rva=12609 sig=[cc=0] Void() import=-
+  method 0x06000008 flags=0x1891 impl=0x0 ".cctor" rva=12668 sig=[cc=0] Void() import=-
     body code=11 stack=8 init=false locals=[] hash=074dffbf eh=[]
-  method 0x06000009 flags=0x1886 impl=0x0 ".ctor" rva=12621 sig=[cc=0 this] Void() import=-
+  method 0x06000009 flags=0x1886 impl=0x0 ".ctor" rva=12680 sig=[cc=0 this] Void() import=-
     body code=8 stack=8 init=false locals=[] hash=341258b8 eh=[]
-  method 0x0600000a flags=0x83 impl=0x0 "<Main>b__4_0" rva=12630 sig=[cc=0 this] Double(Double) import=-
+  method 0x0600000a flags=0x83 impl=0x0 "<Main>b__4_0" rva=12689 sig=[cc=0 this] Double(Double) import=-
     param 0x08000005 seq=1 flags=0x0 "x"
-    body code=16 stack=8 init=false locals=[] hash=3bdf7411 eh=[]
-  method 0x0600000b flags=0x83 impl=0x0 "<Main>b__4_1" rva=12647 sig=[cc=0 this] Double(Double) import=-
-    param 0x08000006 seq=1 flags=0x0 "x"
-    body code=16 stack=8 init=false locals=[] hash=9335e2b9 eh=[]
-  method 0x0600000c flags=0x83 impl=0x0 "<Main>b__4_2" rva=12664 sig=[cc=0 this] Double(Double) import=-
-    param 0x08000007 seq=1 flags=0x0 "x"
     body code=27 stack=8 init=false locals=[] hash=df99a739 eh=[]
-  method 0x0600000d flags=0x83 impl=0x0 "<Main>b__4_3" rva=12692 sig=[cc=0 this] Double(Double) import=-
-    param 0x08000008 seq=1 flags=0x0 "x"
+  method 0x0600000b flags=0x83 impl=0x0 "<Main>b__4_1" rva=12717 sig=[cc=0 this] Double(Double) import=-
+    param 0x08000006 seq=1 flags=0x0 "x"
     body code=41 stack=8 init=false locals=[] hash=73322dfa eh=[]
-  method 0x0600000e flags=0x83 impl=0x0 "<Main>b__4_4" rva=12734 sig=[cc=0 this] Double(Double) import=-
-    param 0x08000009 seq=1 flags=0x0 "x"
+  method 0x0600000c flags=0x83 impl=0x0 "<Main>b__4_2" rva=12759 sig=[cc=0 this] Double(Double) import=-
+    param 0x08000007 seq=1 flags=0x0 "x"
     body code=12 stack=8 init=false locals=[] hash=a3987aa0 eh=[]
-  method 0x0600000f flags=0x83 impl=0x0 "<Main>b__4_5" rva=12747 sig=[cc=0 this] Double(Double) import=-
-    param 0x0800000a seq=1 flags=0x0 "x"
+  method 0x0600000d flags=0x83 impl=0x0 "<Main>b__4_3" rva=12772 sig=[cc=0 this] Double(Double) import=-
+    param 0x08000008 seq=1 flags=0x0 "x"
     body code=7 stack=8 init=false locals=[] hash=7df8a2e4 eh=[]
 typedef 0x02000006 flags=0x115 "" "__StaticArrayInitTypeSize=12" extends=0x01000016 outer=0x02000003 layout=1/12
 typedef 0x02000007 flags=0x115 "" "__StaticArrayInitTypeSize=16" extends=0x01000016 outer=0x02000003 layout=1/16
@@ -260,7 +252,7 @@ attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v1
 attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["mathfn"] named=[]
 attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
 attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
-attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+19c0329b724749842bd90fdb0485b40f60c6c81b"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+fabb45f2fded506dd66d9192cc66aaa0a6c6f585"] named=[]
 attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["mathfn"] named=[]
 attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["mathfn"] named=[]
 attr 0x0c00000d parent=0x02000003 ctor=0x0a00000e fixed=[] named=[]

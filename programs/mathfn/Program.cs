@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 
 // Math functions over many arguments, checked bit by bit. This part covers only the functions on which JavaScript's
-// Math.* and the C library agree exactly: sqrt, pow, rounding and fmod. The trigonometric, hyperbolic, exponential and
-// logarithmic functions are computed with JavaScript's Math.* on purpose: they differ from the C library in the last
+// Math.* and the C library agree exactly: sqrt, rounding and fmod. The trigonometric, hyperbolic, exponential and
+// logarithmic functions, and pow, are computed with JavaScript's Math.* on purpose: they differ from the C library in the last
 // bit or two for some arguments, and .NET itself gives different last bits on ARM64 and x64. They are checked at the
 // end, to 10 significant digits (4 for MathF), see Approx.
 class P
@@ -19,8 +19,8 @@ class P
     {
         var r = new Random(7);
         var names = new List<string>();
-        var fns = new List<Func<double, double>> { Math.Sqrt, x => Math.Pow(x, 1.7), x => Math.Pow(2, x), x => Math.Round(x * 100) / 100, x => Math.Floor(x * 3) + Math.Ceiling(x / 7) + Math.Truncate(x), x => x % 0.7, x => Math.Abs(x) };
-        string[] n = { "sqrt", "pow1.7", "pow2", "round", "floor", "fmod", "abs" };
+        var fns = new List<Func<double, double>> { Math.Sqrt, x => Math.Round(x * 100) / 100, x => Math.Floor(x * 3) + Math.Ceiling(x / 7) + Math.Truncate(x), x => x % 0.7, x => Math.Abs(x) };
+        string[] n = { "sqrt", "round", "floor", "fmod", "abs" };
         for (int f = 0; f < fns.Count; f++)
         {
             int diffs = 0; long acc = 0;
@@ -64,7 +64,7 @@ class P
             Console.WriteLine(line);
         }
         Console.WriteLine("Math.Atan2 " + Approx(Math.Atan2(D(1), D(2))) + " " + Approx(Math.Atan2(D(-3.5), D(0.25))) + " " + Approx(Math.Atan2(D(0.5), D(-4))));
-        Console.WriteLine("Math.Pow " + Approx(Math.Pow(D(2.5), D(3.7))) + " " + Approx(Math.Pow(D(10), D(-2.2))) + " " + Approx(Math.Pow(D(0.3), D(0.5))));
+        Console.WriteLine("Math.Pow " + Approx(Math.Pow(D(2.5), D(3.7))) + " " + Approx(Math.Pow(D(10), D(-2.2))) + " " + Approx(Math.Pow(D(0.3), D(0.5))) + " " + Approx(Math.Pow(D(1.3235), D(1.7))) + " " + Approx(Math.Pow(D(2), D(4.3569))) + " " + Approx(Math.Pow(D(2), D(-0.0022))));
 
         float[] fx = { 0.3f, 1f, 2.5f, -0.7f, 10.25f };
         float[] fu = { 0.3f, -0.7f, 0.95f };

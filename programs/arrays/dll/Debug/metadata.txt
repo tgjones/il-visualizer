@@ -1,0 +1,54 @@
+module "arrays.dll"
+rows 00:1 01:18 02:2 06:1 0a:14 0c:12 0e:1 11:1 20:1 23:2
+assembly "arrays" 1.0.0.0 flags=0x0 culture="" key= hashalg=0x8004
+asmref 0x23000001 "System.Runtime" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+asmref 0x23000002 "System.Console" 11.0.0.0 flags=0x0 culture="" key=b03f5f7f11d50a3a hash=
+typeref 0x01000001 scope=0x23000001 "System.Runtime.CompilerServices" "CompilationRelaxationsAttribute"
+typeref 0x01000002 scope=0x23000001 "System.Runtime.CompilerServices" "RuntimeCompatibilityAttribute"
+typeref 0x01000003 scope=0x23000001 "System.Diagnostics" "DebuggableAttribute"
+typeref 0x01000004 scope=0x01000003 "" "DebuggingModes"
+typeref 0x01000005 scope=0x23000001 "System.Runtime.Versioning" "TargetFrameworkAttribute"
+typeref 0x01000006 scope=0x23000001 "System.Reflection" "AssemblyCompanyAttribute"
+typeref 0x01000007 scope=0x23000001 "System.Reflection" "AssemblyConfigurationAttribute"
+typeref 0x01000008 scope=0x23000001 "System.Reflection" "AssemblyFileVersionAttribute"
+typeref 0x01000009 scope=0x23000001 "System.Reflection" "AssemblyInformationalVersionAttribute"
+typeref 0x0100000a scope=0x23000001 "System.Reflection" "AssemblyProductAttribute"
+typeref 0x0100000b scope=0x23000001 "System.Reflection" "AssemblyTitleAttribute"
+typeref 0x0100000c scope=0x23000001 "System.Security.Permissions" "SecurityAction"
+typeref 0x0100000d scope=0x23000001 "System.Security.Permissions" "SecurityPermissionAttribute"
+typeref 0x0100000e scope=0x23000001 "System.Security" "UnverifiableCodeAttribute"
+typeref 0x0100000f scope=0x23000001 "System.Runtime.CompilerServices" "RefSafetyRulesAttribute"
+typeref 0x01000010 scope=0x23000001 "System" "Object"
+typeref 0x01000011 scope=0x23000001 "System" "Int32"
+typeref 0x01000012 scope=0x23000002 "System" "Console"
+typedef 0x02000001 flags=0x0 "" "<Module>" extends=0x00000000 outer=0x00000000 layout=-
+typedef 0x02000002 flags=0x100180 "" "Program" extends=0x01000010 outer=0x00000000 layout=-
+  method 0x06000001 flags=0x91 impl=0x0 "Main" rva=8272 sig=[cc=0] Int32() import=-
+    body code=101 stack=4 init=true locals=[Int32[];Int32&;Int32;Int32;Boolean;Int32[];Int32;Int32;Int32] hash=7ee06c39 eh=[]
+memberref 0x0a000001 parent=0x01000001 ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a000002 parent=0x01000002 ".ctor" method [cc=0 this] Void()
+memberref 0x0a000003 parent=0x01000003 ".ctor" method [cc=0 this] Void(valuetype:0x01000004)
+memberref 0x0a000004 parent=0x01000005 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000005 parent=0x01000006 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000006 parent=0x01000007 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000007 parent=0x01000008 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000008 parent=0x01000009 ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a000009 parent=0x0100000a ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000a parent=0x0100000b ".ctor" method [cc=0 this] Void(String)
+memberref 0x0a00000b parent=0x0100000d ".ctor" method [cc=0 this] Void(valuetype:0x0100000c)
+memberref 0x0a00000c parent=0x0100000e ".ctor" method [cc=0 this] Void()
+memberref 0x0a00000d parent=0x0100000f ".ctor" method [cc=0 this] Void(Int32)
+memberref 0x0a00000e parent=0x01000012 "WriteLine" method [cc=0] Void(Int32)
+standalone 0x11000001 locals [Int32[];Int32&;Int32;Int32;Boolean;Int32[];Int32;Int32;Int32]
+attr 0x0c000001 parent=0x00000001 ctor=0x0a00000c fixed=[] named=[]
+attr 0x0c000002 parent=0x00000001 ctor=0x0a00000d fixed=[11] named=[]
+attr 0x0c000003 parent=0x20000001 ctor=0x0a000001 fixed=[8] named=[]
+attr 0x0c000004 parent=0x20000001 ctor=0x0a000002 fixed=[] named=[P:WrapNonExceptionThrows=true]
+attr 0x0c000005 parent=0x20000001 ctor=0x0a000003 fixed=[263] named=[]
+attr 0x0c000006 parent=0x20000001 ctor=0x0a000004 fixed=[".NETCoreApp,Version=v11.0"] named=[P:FrameworkDisplayName=".NET 11.0"]
+attr 0x0c000007 parent=0x20000001 ctor=0x0a000005 fixed=["arrays"] named=[]
+attr 0x0c000008 parent=0x20000001 ctor=0x0a000006 fixed=["Debug"] named=[]
+attr 0x0c000009 parent=0x20000001 ctor=0x0a000007 fixed=["1.0.0.0"] named=[]
+attr 0x0c00000a parent=0x20000001 ctor=0x0a000008 fixed=["1.0.0+19b2e5df4e53d67854d454b0a1d5e378c7cc4b7d"] named=[]
+attr 0x0c00000b parent=0x20000001 ctor=0x0a000009 fixed=["arrays"] named=[]
+attr 0x0c00000c parent=0x20000001 ctor=0x0a00000a fixed=["arrays"] named=[]

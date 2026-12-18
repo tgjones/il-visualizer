@@ -1,0 +1,6 @@
+{
+  "stdout": "divided\ndivided\ncaught DivideByZeroException\n",
+  "stderr": "",
+  "exitCode": 1,
+  "unhandledException": null
+}

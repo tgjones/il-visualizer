@@ -111,6 +111,7 @@ function draw(e: Stopped): void {
     });
   }
   $('count').textContent = `step ${e.steps}`;
+  history.replaceState(null, '', link(example, e.steps));
   status.textContent =
     e.reason === 'error' ? `error: ${e.error}` : ended ? `${e.status}, exit code ${e.exitCode}` : 'paused';
 }
@@ -207,6 +208,19 @@ async function start(id: string, fresh: boolean): Promise<void> {
   setBusy(false);
 }
 
+/** The address of an example at an engine step; that is all a share link holds. */
+function link(id: string, step: number): string {
+  const url = new URL(location.href);
+  url.hash = step > 0 ? `${id}@${step}` : id;
+  return url.href;
+}
+
+/** `#example@step` (or `#example`) from the address; the example must be in the list. */
+function fromHash(ids: string[]): { id: string; step: number } | undefined {
+  const m = /^#([\w.-]+?)(?:@(\d+))?$/.exec(location.hash);
+  return m && ids.includes(m[1]) ? { id: m[1], step: Number(m[2] ?? 0) } : undefined;
+}
+
 const actions: Record<string, () => void> = {
   into: () => void command({ type: 'step' }, true),
   over: () => void command({ type: 'stepOver' }, true),
@@ -215,6 +229,11 @@ const actions: Record<string, () => void> = {
   backInto: () => void command({ type: 'stepBack' }),
   run: () => void run(),
   reset: () => void start(example, false),
+  share: () => {
+    const text = link(example, Number($('count').textContent?.replace('step ', '') ?? 0));
+    void navigator.clipboard?.writeText(text).catch(() => undefined);
+    status.textContent = 'link copied';
+  },
 };
 for (const [id, action] of Object.entries(actions)) $(id).onclick = action;
 
@@ -245,4 +264,8 @@ const examples = (await (await fetch(`${base}examples/examples.json`)).json()) a
 const picker = $<HTMLSelectElement>('example');
 for (const e of examples) picker.add(new Option(e.title, e.id));
 picker.onchange = () => void start(picker.value, true);
-void start(picker.value, true);
+const shared = fromHash(examples.map((e) => e.id));
+if (shared) picker.value = shared.id;
+await start(picker.value, true);
+// A shared link opens at the same engine step: the engine seeks there, and nothing is animated.
+if (shared && shared.step > 0 && !ended) await command({ type: 'seek', step: shared.step });

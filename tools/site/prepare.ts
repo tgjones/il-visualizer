@@ -1,5 +1,5 @@
 // Fills `public/` for the site: the library pack, and the examples (Debug DLLs and their standard input).
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,13 +11,15 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'examples'), { recursive: true });
 cpSync(join(root, 'pack'), join(out, 'pack'), { recursive: true });
 
-// Every recorded program for now; step 2's S5 picks the teaching examples.
-const examples = readdirSync(join(root, 'programs'), { withFileTypes: true })
-  .filter(
-    (d) => d.isDirectory() && existsSync(join(root, 'programs', d.name, 'dll', 'Debug', `${d.name}.dll`)),
-  )
-  .map((d) => d.name)
-  .sort((a, b) => (a === 'hello' ? -1 : b === 'hello' ? 1 : a.localeCompare(b)));
+// The teaching examples, in the order of the picker; the first is the default.
+const list = JSON.parse(readFileSync(join(root, 'programs', 'examples.json'), 'utf8')) as {
+  id: string;
+  title: string;
+}[];
+const examples = list.map((e) => e.id);
+for (const name of examples)
+  if (!existsSync(join(root, 'programs', name, 'dll', 'Debug', `${name}.dll`)))
+    throw new Error(`Example ${name} is not recorded. Run: npm run record -- ${name}`);
 for (const name of examples) {
   const dir = join(root, 'programs', name);
   cpSync(join(dir, 'dll', 'Debug', `${name}.dll`), join(out, 'examples', `${name}.dll`));
@@ -27,6 +29,6 @@ for (const name of examples) {
 }
 writeFileSync(
   join(out, 'examples', 'examples.json'),
-  JSON.stringify(examples.map((id) => ({ id, title: id }))) + '\n',
+  JSON.stringify(list) + '\n',
 );
 console.log(`site: ${examples.length} examples`);

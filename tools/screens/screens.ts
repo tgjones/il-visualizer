@@ -1,6 +1,6 @@
 // Screenshots of the stage (`npm run screens`; the browser comes from `npx playwright install chromium`): a few steps
 // of each example at 1280x720, 1440x800 and 1920x1080, in `out/screens/`.
-//   npm run screens -- [example ...]     (default: hello recursion structs objects)
+//   npm run screens -- [example ...]     (default: hello fib points boxing)
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -9,7 +9,7 @@ const port = 4174;
 const url = `http://localhost:${port}/`;
 const examples = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ['hello', 'recursion', 'structs', 'objects'];
+  : ['hello', 'fib', 'points', 'boxing'];
 const sizes = [
   [1280, 720],
   [1440, 800],

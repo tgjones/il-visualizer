@@ -298,12 +298,21 @@ speeds 0.5×, 1×, 2×, 4× and instant (700 ms a phase at 1×; reduced motion m
 
 ### S5: examples, links and deploy
 
-- [ ] The teaching examples in `programs/`, recorded; the picker
-- [ ] Share links (example and step); README section on the page and on adding an animation
-- [ ] GitHub Pages: a deploy job in CI that `needs` the test job, builds the pack (from the cache) and the site, and
+- [x] The teaching examples in `programs/`, recorded; the picker
+- [x] Share links (example and step); README section on the page and on adding an animation
+- [x] GitHub Pages: a deploy job in CI that `needs` the test job, builds the pack (from the cache) and the site, and
       publishes on `main` only
 
 **Check:** a shared link opens at the same step; the deploy job runs only after the tests passed.
+
+Done: seven new programs (`locals`, `loops`, `fib`, `points`, `boxing`, `arrays`, `tryfinally`), and
+`programs/examples.json`, the ordered list of the picker (nine examples; `site:prepare` builds only those). The share
+link is `#<example>@<step>`; the address follows every step and `e2e` checks that `#fib@40` shows the screen that 40
+steps give. The `deploy` job is in `ci.yml` (`needs: unit`, `main` pushes only); it is untested until the first push, and
+Pages must be enabled once with the source "GitHub Actions". Notes:
+
+- `e2e` now runs the nine examples to their end, not all 30 programs.
+- The corpus test still lists the opcodes it never executes; the new programs were not used to shrink it.
 
 ## Risks
 

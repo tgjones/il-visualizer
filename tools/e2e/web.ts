@@ -82,17 +82,34 @@ try {
     );
   }
 
-  // A hundred animated steps against the same steps at instant speed.
-  const STEPS = 100;
   const screen = (): Promise<string[]> =>
     page.evaluate(() =>
       ['stack', 'args', 'locals', 'cards', 'stripTitle', 'count'].map(
         (id) => document.getElementById(id)!.innerHTML,
       ),
     );
+  // A share link opens at the same engine step, and the page keeps its address current.
+  await page.goto(`${url}#fib@40`);
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('count')!.textContent === 'step 40', null, {
+    timeout: 60_000,
+  });
+  const linked = await screen();
+  await page.click('#share');
+  if (!page.url().endsWith('#fib@40')) fail(`The address is ${page.url()}.`);
+  await page.selectOption('#speed', '0');
+  await page.click('#reset');
+  await page.waitForFunction(() => document.getElementById('count')!.textContent === 'step 0');
+  for (let i = 0; i < 40; i++) await page.click('#into');
+  await page.waitForFunction(() => document.getElementById('count')!.textContent === 'step 40');
+  if (JSON.stringify(await screen()) !== JSON.stringify(linked))
+    fail('The shared link does not open at the same screen as stepping there.');
+
+  // A hundred animated steps against the same steps at instant speed.
+  const STEPS = 100;
   const walk = async (speed: string): Promise<string[]> => {
     await page.selectOption('#speed', '0');
-    await page.selectOption('#example', 'recursion');
+    await page.selectOption('#example', 'fib');
     await ready();
     await page.selectOption('#speed', speed);
     for (let i = 1; i <= STEPS; i++) {
@@ -114,7 +131,7 @@ try {
 
   // Run at 4x animates Step over; Pause stops it; the keys step.
   await page.selectOption('#speed', '0');
-  await page.selectOption('#example', 'recursion');
+  await page.selectOption('#example', 'fib');
   await ready();
   await page.selectOption('#speed', '4');
   await page.click('#run');

@@ -1,0 +1,11 @@
+[
+  { "id": "hello", "title": "Hello, world" },
+  { "id": "locals", "title": "Arithmetic and locals" },
+  { "id": "loops", "title": "Loops and branches" },
+  { "id": "fib", "title": "Recursion" },
+  { "id": "points", "title": "Structs and objects" },
+  { "id": "boxing", "title": "Boxing and casts" },
+  { "id": "arrays", "title": "Arrays and refs" },
+  { "id": "tryfinally", "title": "Exceptions: finally and catch" },
+  { "id": "input", "title": "Standard input" }
+]

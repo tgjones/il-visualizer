@@ -2,6 +2,7 @@ import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
 import type { Event, ListingView } from '../engine/index.ts';
 import type { WebCommand, WebEvent } from './worker.ts';
 import { ILPane } from './il.ts';
+import { Choreographer } from './choreo.ts';
 import { drawFrame, drawStrip, el, textOf, type StageParts } from './stage.ts';
 import './style.css';
 
@@ -27,9 +28,23 @@ const parts: StageParts = {
   locals: $('locals'),
   cards: $('cards'),
   breadcrumb: $('breadcrumb'),
+  formula: $('formula'),
   title: $('stripTitle'),
   pseudo: $('stripPseudo'),
   text: $('stripText'),
+};
+
+const choreo = new Choreographer(parts, $('overlay'), {
+  imm: () => pane.operandRect(),
+  branch: (il) => void pane.flash(il),
+});
+
+/** Milliseconds of one phase at 1×; 0 is instant. With reduced motion everything is instant. */
+const BASE_MS = 700;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const phaseMs = (): number => {
+  const f = Number($<HTMLSelectElement>('speed').value);
+  return f && !reduced.matches ? BASE_MS / f : 0;
 };
 
 // ---- The worker ---------------------------------------------------------------------------------------------------
@@ -73,12 +88,17 @@ function drawConsole(): void {
   out.replaceChildren(...console_.map((c) => (c.fd === 2 ? el('span', 'err', c.text) : c.text)));
 }
 
-function show(e: Stopped): void {
+/** Takes in what a stop brings besides the frame: output and listings. */
+function absorb(e: Stopped): void {
   if (e.output.reset) console_ = [];
   for (const c of e.output.chunks) console_.push({ fd: c.fd, text: decoder.decode(c.bytes) });
   drawConsole();
   for (const [id, l] of Object.entries(e.listings)) listings.set(Number(id), l);
   ended = e.frame === null;
+}
+
+/** Draws the state after a stop: the stage, the IL pane, the strip and the status. */
+function draw(e: Stopped): void {
   drawFrame(parts, e.frame, e.objects);
   if (e.frame) {
     pane.show(e.frame.method, listings.get(e.frame.method), e.frame.pc);
@@ -95,18 +115,77 @@ function show(e: Stopped): void {
     e.reason === 'error' ? `error: ${e.error}` : ended ? `${e.status}, exit code ${e.exitCode}` : 'paused';
 }
 
-async function command(cmd: Without<WebCommand>): Promise<void> {
+/** Shows a stop; a forward step with a trace is played first when the speed is not instant. */
+async function show(e: Stopped, animate: boolean): Promise<void> {
+  absorb(e);
+  const ms = phaseMs();
+  if (animate && ms > 0 && e.trace) {
+    status.textContent = 'playing';
+    await choreo.play(e.trace, { frame: e.frame, objects: e.objects }, ms, () => draw(e), true);
+  } else draw(e);
+}
+
+/** A command that the user gave: whatever plays is cut short first, so that the page agrees with the engine. */
+async function command(cmd: Without<WebCommand>, animate = false): Promise<void> {
+  if (running) return;
+  await choreo.cancel();
   setBusy(true);
+  let e: WebEvent;
   try {
-    const e = await send(cmd);
-    if (e.type === 'rejected') status.textContent = `failed: ${e.message}`;
-    else if (e.type === 'stopped') show(e);
+    e = await send(cmd);
   } finally {
+    setBusy(false);
+  }
+  if (e.type === 'rejected') status.textContent = `failed: ${e.message}`;
+  else if (e.type === 'stopped') await show(e, animate);
+}
+
+// ---- Run: Step over again and again, or in slices to the end when instant -----------------------------------------
+
+let running = false;
+let paused = false;
+const runButton = $<HTMLButtonElement>('run');
+
+async function run(): Promise<void> {
+  if (running) {
+    // The button is Pause: stop the slices in the engine, or the loop of steps.
+    paused = true;
+    void choreo.cancel();
+    worker.postMessage({ id: nextId++, type: 'pause' } satisfies WebCommand);
+    return;
+  }
+  await choreo.cancel();
+  running = true;
+  paused = false;
+  runButton.textContent = 'Pause';
+  setBusy(true);
+  runButton.disabled = false;
+  $<HTMLButtonElement>('reset').disabled = false;
+  try {
+    while (!paused && !ended) {
+      const ms = phaseMs();
+      const e = await send(ms > 0 ? { type: 'stepOver' } : { type: 'run' });
+      if (e.type === 'rejected') {
+        status.textContent = `failed: ${e.message}`;
+        break;
+      }
+      if (e.type !== 'stopped') break;
+      await show(e, true);
+      if (e.reason === 'error' || e.reason === 'exited' || e.reason === 'paused') break;
+      if (ms === 0 && e.reason !== 'limit') break;
+    }
+  } finally {
+    running = false;
+    runButton.textContent = 'Run';
     setBusy(false);
   }
 }
 
 async function start(id: string, fresh: boolean): Promise<void> {
+  paused = true;
+  if (running) worker.postMessage({ id: nextId++, type: 'pause' } satisfies WebCommand);
+  while (running) await new Promise((r) => setTimeout(r, 10));
+  await choreo.cancel();
   example = id;
   status.textContent = 'loading';
   setBusy(true);
@@ -124,17 +203,43 @@ async function start(id: string, fresh: boolean): Promise<void> {
     status.textContent = `failed: ${opened.message}`;
     return setBusy(false);
   }
-  if (opened.type === 'stopped') show(opened);
+  if (opened.type === 'stopped') await show(opened, false);
   setBusy(false);
 }
 
-$('into').onclick = () => void command({ type: 'step' });
-$('over').onclick = () => void command({ type: 'stepOver' });
-$('stepOut').onclick = () => void command({ type: 'stepOut' });
-$('back').onclick = () => void command({ type: 'back' });
-$('backInto').onclick = () => void command({ type: 'stepBack' });
-$('run').onclick = () => void command({ type: 'run' });
-$('reset').onclick = () => void start(example, false);
+const actions: Record<string, () => void> = {
+  into: () => void command({ type: 'step' }, true),
+  over: () => void command({ type: 'stepOver' }, true),
+  stepOut: () => void command({ type: 'stepOut' }),
+  back: () => void command({ type: 'back' }),
+  backInto: () => void command({ type: 'stepBack' }),
+  run: () => void run(),
+  reset: () => void start(example, false),
+};
+for (const [id, action] of Object.entries(actions)) $(id).onclick = action;
+
+const KEYS: Record<string, string> = {
+  ArrowRight: 'into',
+  ArrowDown: 'over',
+  ArrowUp: 'stepOut',
+  ArrowLeft: 'back',
+  ' ': 'run',
+  r: 'reset',
+  R: 'reset',
+};
+document.addEventListener(
+  'keydown',
+  (ev) => {
+    const target = ev.target as HTMLElement;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || /^(TEXTAREA|INPUT|SELECT)$/.test(target.tagName)) return;
+    const id = ev.shiftKey && ev.key === 'ArrowLeft' ? 'backInto' : KEYS[ev.key];
+    if (!id) return;
+    ev.preventDefault();
+    const button = $<HTMLButtonElement>(id);
+    if (!button.disabled) button.click();
+  },
+  true,
+);
 
 const examples = (await (await fetch(`${base}examples/examples.json`)).json()) as Example[];
 const picker = $<HTMLSelectElement>('example');

@@ -52,18 +52,27 @@ const stackItem = (v: StackView, i: number, top: boolean): HTMLElement => {
   return li;
 };
 
-function varTable(table: HTMLElement, vars: { name: string; value: ValueView }[], none: string): void {
+/** The arguments or locals of a frame, as table rows `data-n`; `pending` hides the values until a flight lands. */
+export function varTable(
+  table: HTMLElement,
+  vars: { name: string; value: ValueView }[],
+  none: string,
+  pending = false,
+): void {
   table.replaceChildren();
   if (!vars.length) {
     table.append(el('caption', 'empty', none));
     return;
   }
-  for (const v of vars) {
+  vars.forEach((v, n) => {
     const row = el('tr');
     row.dataset.name = v.name;
-    row.append(el('td', 'n', v.name), el('td', undefined, valueEl(v.value)));
+    row.dataset.n = String(n);
+    const val = valueEl(v.value);
+    if (pending) val.classList.add('pending');
+    row.append(el('td', 'n', v.name), el('td', undefined, val));
     table.append(row);
-  }
+  });
 }
 
 export function cardEl(o: ObjectView): HTMLElement {
@@ -74,13 +83,20 @@ export function cardEl(o: ObjectView): HTMLElement {
   if (o.elems) rows.splice(0, rows.length, ...o.fields);
   if (rows.length) {
     const table = el('table');
-    for (const f of rows)
-      table.append(el('tr', undefined, el('td', 'n', f.name), el('td', undefined, valueEl(f.value))));
+    for (const f of rows) {
+      const row = el('tr', undefined, el('td', 'n', f.name), el('td', undefined, valueEl(f.value)));
+      row.dataset.field = f.name;
+      table.append(row);
+    }
     card.append(table);
   }
   if (o.elems) {
     const list = el('div', 'elems');
-    o.elems.forEach((e, i) => list.append(el('span', kind(e), el('small', undefined, String(i)), e.text)));
+    o.elems.forEach((e, i) => {
+      const cell = el('span', kind(e), el('small', undefined, String(i)), e.text);
+      cell.dataset.i = String(i);
+      list.append(cell);
+    });
     if (o.length! > o.elems.length) list.append(el('span', 'muted', `… ${o.length! - o.elems.length} more`));
     card.append(list);
   }
@@ -94,6 +110,8 @@ export interface StageParts {
   locals: HTMLElement;
   cards: HTMLElement;
   breadcrumb: HTMLElement;
+  /** The operation area: slots for the operands, the formula and the notes of checks. */
+  formula: HTMLElement;
   title: HTMLElement;
   pseudo: HTMLElement;
   text: HTMLElement;
@@ -102,8 +120,9 @@ export interface StageParts {
 /** Draws the state after a step. `frame` is null once the program has ended. */
 export function drawFrame(p: StageParts, frame: FrameView | null, objects: ObjectView[]): void {
   p.stack.replaceChildren();
-  p.cards.replaceChildren();
+  p.formula.replaceChildren();
   if (!frame) {
+    drawCards(p, []);
     varTable(p.args, [], 'none');
     varTable(p.locals, [], 'none');
     p.breadcrumb.replaceChildren();
@@ -120,7 +139,21 @@ export function drawFrame(p: StageParts, frame: FrameView | null, objects: Objec
     if (i) p.breadcrumb.append(' › ');
     p.breadcrumb.append(i === frame.calls.length - 1 ? el('b', undefined, c) : c);
   });
-  for (const o of objects) p.cards.append(cardEl(o));
+  drawCards(p, objects);
+}
+
+/** The transient cards; the tags in `unborn` stay hidden until an `alloc` effect shows them. */
+export function drawCards(
+  p: StageParts,
+  objects: ObjectView[],
+  unborn: ReadonlySet<number> = new Set(),
+): void {
+  p.cards.replaceChildren();
+  for (const o of objects) {
+    const card = cardEl(o);
+    if (unborn.has(o.tag)) card.classList.add('unborn');
+    p.cards.append(card);
+  }
   if (!objects.length) p.cards.append(el('span', 'empty', 'no object touched'));
 }
 

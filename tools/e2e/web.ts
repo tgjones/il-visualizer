@@ -2,6 +2,9 @@
 // `npx playwright install chromium`).
 //   - the page runs `hello` and shows its output
 //   - a second load fetches no library: Cache Storage has them all
+//   - every example runs to its end at "instant" (one Run, in slices)
+//   - a hundred animated steps at 4x end on the same screen as the same steps at "instant"
+//   - Run at 4x can be paused, and the keys work
 import { spawn, execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
@@ -35,6 +38,7 @@ try {
     await page.waitForFunction(() => document.getElementById('status')!.textContent === 'paused', null, {
       timeout: 60_000,
     });
+    await page.selectOption('#speed', '0');
     await page.click('#run');
     await page.waitForFunction(
       () => /exit code/.test(document.getElementById('status')!.textContent ?? ''),
@@ -55,6 +59,89 @@ try {
   if (second.text !== 'Hello\n') fail(`hello printed ${JSON.stringify(second.text)} on the second load`);
   if (second.fetched !== 0 || second.requests !== 0)
     fail(`The second load fetched ${second.fetched} libraries (${second.requests} requests).`);
+
+  // Every example, to its end, at instant speed.
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  const ids = await page.$$eval('#example option', (o) => o.map((x) => (x as HTMLOptionElement).value));
+  const ready = (): Promise<unknown> =>
+    page.waitForFunction(() => document.getElementById('status')!.textContent === 'paused', null, {
+      timeout: 60_000,
+    });
+  await ready();
+  await page.selectOption('#speed', '0');
+  for (const id of ids) {
+    await page.selectOption('#example', id);
+    await ready();
+    await page.click('#run');
+    await page.waitForFunction(
+      () => /exit code|error/.test(document.getElementById('status')!.textContent ?? ''),
+      null,
+      { timeout: 120_000 },
+    );
+  }
+
+  // A hundred animated steps against the same steps at instant speed.
+  const STEPS = 100;
+  const screen = (): Promise<string[]> =>
+    page.evaluate(() =>
+      ['stack', 'args', 'locals', 'cards', 'stripTitle', 'count'].map(
+        (id) => document.getElementById(id)!.innerHTML,
+      ),
+    );
+  const walk = async (speed: string): Promise<string[]> => {
+    await page.selectOption('#speed', '0');
+    await page.selectOption('#example', 'recursion');
+    await ready();
+    await page.selectOption('#speed', speed);
+    for (let i = 1; i <= STEPS; i++) {
+      await page.click('#into');
+      await page.waitForFunction(
+        (n) =>
+          document.getElementById('count')!.textContent === `step ${n}` &&
+          document.getElementById('overlay')!.childElementCount === 0,
+        i,
+        { timeout: 30_000 },
+      );
+    }
+    return screen();
+  };
+  const animated = await walk('4');
+  const instant = await walk('0');
+  if (JSON.stringify(animated) !== JSON.stringify(instant))
+    fail('The animated screen differs from the instant one.');
+
+  // Run at 4x animates Step over; Pause stops it; the keys step.
+  await page.selectOption('#speed', '0');
+  await page.selectOption('#example', 'recursion');
+  await ready();
+  await page.selectOption('#speed', '4');
+  await page.click('#run');
+  await page.waitForFunction(() => document.getElementById('run')!.textContent === 'Pause');
+  await page.waitForFunction(
+    () => /step [1-9]/.test(document.getElementById('count')!.textContent ?? ''),
+    null,
+    {
+      timeout: 30_000,
+    },
+  );
+  await page.click('#run');
+  await page.waitForFunction(
+    () =>
+      document.getElementById('run')!.textContent === 'Run' &&
+      document.getElementById('status')!.textContent === 'paused',
+    null,
+    { timeout: 30_000 },
+  );
+  const before = await page.textContent('#count');
+  await page.selectOption('#speed', '0');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction((b) => document.getElementById('count')!.textContent !== b, before);
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForFunction((b) => document.getElementById('count')!.textContent === b, before);
+  await page.close();
+
   if (errors.length) fail(`Page errors:\n${errors.join('\n')}`);
   console.log(`e2e ok: first load fetched ${first.fetched} libraries, second ${second.fetched}`);
   await browser.close();

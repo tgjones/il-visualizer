@@ -11,13 +11,23 @@
       <select id="example" aria-label="Example"></select>
       <div class="controls">
         <button id="into" title="Step into (→)">Step into</button>
-        <button id="over" title="Step over">Step over</button>
-        <button id="stepOut" title="Step out">Step out</button>
+        <button id="over" title="Step over (↓)">Step over</button>
+        <button id="stepOut" title="Step out (↑)">Step out</button>
         <button id="back" title="Back (←)">Back</button>
-        <button id="backInto" title="Step back into">Step back into</button>
-        <button id="run" title="Run to the end">Run</button>
+        <button id="backInto" title="Step back into (Shift+←)">Step back into</button>
+        <button id="run" title="Run (Space)">Run</button>
         <button id="reset" title="Reset (R)">Reset</button>
       </div>
+      <label class="muted"
+        >Speed
+        <select id="speed" aria-label="Speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+          <option value="0">instant</option>
+        </select>
+      </label>
       <span id="count" class="muted"></span>
       <span id="status" class="muted">loading</span>
     </header>
@@ -30,6 +40,10 @@
         <div class="panel" id="stackPanel">
           <h2>Evaluation stack</h2>
           <ol id="stack" class="stack"></ol>
+        </div>
+        <div class="panel" id="opPanel">
+          <h2>Operation</h2>
+          <div id="formula" class="formula"></div>
         </div>
         <div class="panel" id="cardsPanel">
           <h2>Objects</h2>
@@ -63,6 +77,7 @@
         </div>
       </section>
     </main>
+    <div id="overlay" aria-hidden="true"></div>
     <script type="module" src="/src/web/main.ts"></script>
   </body>
 </html>

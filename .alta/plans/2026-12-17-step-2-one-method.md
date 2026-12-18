@@ -274,10 +274,27 @@ pane: one Monaco model per method, current line as a decoration), `main.ts` (the
 
 ### S4: choreographer
 
-- [ ] Copy and adapt the choreographer; every effect of the table above; speed menu; Run and pause; keys
+- [x] Copy and adapt the choreographer; every effect of the table above; speed menu; Run and pause; keys
 
 **Check:** the jsdom tests pass; a Playwright run of every example to the end at "instant" and a few hundred animated
 steps at 4× end with a screen that matches the after view.
+
+Done: `Choreographer` (`src/web/choreo.ts`), the operation area in the page (`#formula`, slots `a`, `b`, `r`, `call`),
+speeds 0.5×, 1×, 2×, 4× and instant (700 ms a phase at 1×; reduced motion means instant), keys → Step into, ↓ over,
+↑ out, ← Back, Shift+← Step back into, Space Run, R Reset. Notes:
+
+- `play(trace, after, ms, reconcile)` always ends by calling `reconcile`, also when `cancel()` cut it short; the page
+  draws the after state there. Any command cancels the play in progress first.
+- Run animated is Step over repeated; at "instant" it is one `run` in slices. The Run button is Pause meanwhile;
+  Reset also stops it.
+- Places in a caller's frame (`frame` set) and fields of a struct (`path`) have no element of their own: the panel or
+  the whole row flashes. For a call stepped into, the callee's arguments and locals are drawn (hidden) at the start so
+  the arguments can land; a `ret` flies to a ghost row `↩ n`.
+- `ref` puts the pushed reference on the stack slot and draws an arrow to its target; a failed `isinst` now has a
+  `produce` of the null (the describer did not say it).
+- `test/web.choreo.test.ts` (jsdom) plays 400 steps of twelve programs: every place is found, the stack shows the
+  result before the reconcile, a cancelled play reconciles. `npm run e2e` runs all 30 examples to their end at instant,
+  100 animated steps at 4× against the same at instant, Pause and the keys (about 90 s).
 
 ### S5: examples, links and deploy
 

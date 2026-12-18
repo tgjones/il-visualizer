@@ -919,15 +919,16 @@ class Step {
     for (let c: LoadedType | null = this.d.it.heap.typeOf(entry.addr); c && chain.length < 12; c = c.base)
       chain.push(c.name);
     const ok = this.as[L - 1]?.text !== 'null';
+    const check: Effect = {
+      t: 'check',
+      what: 'type',
+      ok,
+      detail: `${chain.join(' ⊂ ')} ${ok ? 'is' : 'is not'} ${target.name}`,
+    };
+    // A failed `isinst` leaves null where the reference was.
     return [
-      [
-        {
-          t: 'check',
-          what: 'type',
-          ok,
-          detail: `${chain.join(' ⊂ ')} ${ok ? 'is' : 'is not'} ${target.name}`,
-        },
-      ],
+      [check],
+      ...(ok ? [] : [[{ t: 'produce', val: this.as[L - 1], at: stk(L - 1) } satisfies Effect]]),
     ];
   }
 

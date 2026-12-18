@@ -36,6 +36,7 @@ try {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     page.on('pageerror', (e) => console.error(`page error: ${e.message}`));
     await page.goto(url);
+    await page.selectOption('#speed', '0');
     for (const id of examples) {
       await page.selectOption('#example', id);
       await page.waitForFunction(() => document.getElementById('status')!.textContent === 'paused', null, {

@@ -1,6 +1,7 @@
 import type { RunStatus } from '../exec/index.ts';
 import type { StopReason } from './engine.ts';
 import type { FrameView, ListingView } from './view.ts';
+import type { Trace } from '../describe/index.ts';
 
 /** What the page sends to the worker. Each command has an `id`, which the answer carries back. */
 export type Command =
@@ -53,6 +54,8 @@ export type Event =
       output: OutputChunks;
       /** The running frame, or null when the program has ended. */
       frame: FrameView | null;
+      /** What a single forward step (`step` of one instruction, or `stepOver`) did, for the stage; otherwise null. */
+      trace: Trace | null;
       /** The IL of the method of `frame`, when it has not been sent before (since `init`). */
       listings: Record<number, ListingView[]>;
       /** Set when the reason is `error`: what stopped the program (an unsupported feature, a failure). */

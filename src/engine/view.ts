@@ -9,6 +9,8 @@ export interface ValueView {
   text: string;
   /** For a reference to an object: its tag `n`. */
   tag?: number;
+  /** For a reference or a pointer: the address it holds (the describer resolves it to a place). */
+  addr?: number;
   /** For a reference to a string: its text, shortened when long. */
   str?: string;
   /** For a struct: its fields. */
@@ -94,7 +96,7 @@ export class Viewer {
   private ref(addr: number, type: string): ValueView {
     if (addr < 0x1000) return { type, text: 'null' };
     const tag = this.tagOf(addr);
-    const v: ValueView = { type, text: tag > 0 ? `#${tag}` : `@${hex(addr)}` };
+    const v: ValueView = { type, text: tag > 0 ? `#${tag}` : `@${hex(addr)}`, addr };
     if (tag > 0) {
       v.tag = tag;
       if (this.it.heap.typeOf(addr) === this.it.heap.types.string) {
@@ -141,8 +143,10 @@ export class Viewer {
         return { type, text: hex(this.it.readNat(addr)) };
       case K.Obj:
         return this.ref(this.it.heap.readRef(addr), type);
-      case K.Ref:
-        return { type, text: `&${hex(this.it.heap.readRef(addr))}` };
+      case K.Ref: {
+        const a = this.it.heap.readRef(addr);
+        return { type, text: `&${hex(a)}`, addr: a };
+      }
       default: {
         const v: ValueView = { type, text: '' };
         if (depth < MAX_DEPTH) {
@@ -180,7 +184,13 @@ export class Viewer {
       case Tag.Obj:
         return { ...base, stackType: 'O', ...this.ref(it.heap.readRef(addr), 'object') };
       case Tag.Ref:
-        return { ...base, stackType: '&', type: 'ref', text: `&${hex(it.heap.readRef(addr))}` };
+        return {
+          ...base,
+          stackType: '&',
+          type: 'ref',
+          text: `&${hex(it.heap.readRef(addr))}`,
+          addr: it.heap.readRef(addr),
+        };
       default: {
         // A struct: its type is known only when it holds references; otherwise it shows as bytes.
         const id = it.tagType[(addr - STACK_START) >> 3];

@@ -228,11 +228,30 @@ Done: `Stepper` (`src/engine/stepper.ts`), `Viewer` (`src/engine/view.ts`) and `
 
 ### S2: describer, taps and texts
 
-- [ ] Places, the address resolver, allocations, effects for every opcode family
-- [ ] Taps for throw, search, unwind and static constructors
-- [ ] Title, explanation and pseudo-code for every opcode
+- [x] Places, the address resolver, allocations, effects for every opcode family
+- [x] Taps for throw, search, unwind and static constructors
+- [x] Title, explanation and pseudo-code for every opcode
 
 **Check:** the corpus test and the text test pass.
+
+Done: `Describer` (`src/describe/describe.ts`), `textOf` (`texts.ts`), the types (`types.ts`) and `sameValue`; taps in
+`src/exec/tap.ts`, set through `Interpreter.tap` and called only from `beginThrow`, the first-pass search, filters, the
+unwind and `ensureInit`. `stopped` carries `trace` for a `step` of one instruction and for `stepOver`. Notes:
+
+- `Describer.begin()` takes the view before and sets the taps; `end()` builds the `Trace`. A step over that is paused or
+  fails has no trace. A watch keeps at most 500 tap events.
+- `ValueView.addr` holds the address of a reference or pointer. `resolve(addr, access)` needs the access type (a field's
+  type, `'scalar'`) because a struct and its first field share an address; an address inside a value that no field
+  names (an inline array element) is `raw`. A value inside a box is the field `$value`.
+- The effect vocabulary grew by `zero`, `copy`, `produce.at`, `branch.final` (a `leave` that goes through a `finally`),
+  a `frame` on places in a caller's frame, a `path` on stack places, and the checks `divide` and `finite`.
+- A call that changes its argument on the way (a struct boxed to call an interface method) is a move into an `adjust`
+  slot plus a `produce` at the callee's argument.
+- Struct values on the stack have no type unless they hold references: loads and stores of locals and arguments use the
+  declared view; `sameValue` treats the remaining bytes as unknown.
+- The corpus test runs every instruction of the frames of the programs (every 61st in libraries, one in three calls
+  stepped over) and lists the opcodes the corpus never executes (46: the `conv.ovf.*` family, `ckfinite`, `rethrow`,
+  `cpobj`, `unbox`, `initblk`, a few `ldelem`/`ldind`, and the unsupported ones). S5's teaching programs shrink it.
 
 ### S3: static stage
 

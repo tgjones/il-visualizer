@@ -248,6 +248,11 @@ export class Heap {
     return -1;
   }
 
+  /** The address of the object at place `index` in address order (see `objectIndex`). */
+  objectAt(index: number): number {
+    return this.starts[index];
+  }
+
   /** Calls `visit` with the address of every object, in address order. */
   forEachObject(visit: (addr: number) => void): void {
     for (let i = 0; i < this.count; i++) visit(this.starts[i]);

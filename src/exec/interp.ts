@@ -30,6 +30,7 @@ import './sys.ts';
 import './typenames.ts';
 import './unsupported.ts';
 import { Op, OP_NAMES } from './opcodes.ts';
+import type { TapSink } from './tap.ts';
 import { i64ToF32, satI32, satI64, satRange, satU32, satU64, u64ToF64 } from './num.ts';
 
 /** Function pointers and handles are small numbers above the heap and below the type pointers. */
@@ -242,6 +243,9 @@ export class Interpreter {
   private readonly fieldStubs = new Map<number, number>();
 
   readonly host: Host;
+
+  /** Hears about throws, searches, unwinds and static constructors; set by whoever shows a single step. */
+  tap: TapSink | null = null;
 
   /** The state that natives keep for this run, by definition (`defineState`). */
   private readonly stateValues = new Map<StateDef<any>, unknown>(); // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -1068,6 +1072,7 @@ export class Interpreter {
       if (cctor && cctor.rva !== 0) {
         this.pc -= 1;
         this.cctorFor = t;
+        this.tap?.({ t: 'cctor', type: t.name });
         this.begin(cctor);
         this.frame!.retried = true;
         return true;
@@ -2728,14 +2733,15 @@ export class Interpreter {
         if (!inner || r.handlerStart > inner.handlerStart) inner = r;
     const exc = inner ? f.caught.get(inner.handlerStart) : undefined;
     if (exc === undefined) this.raise('System.InvalidOperationException');
-    this.beginThrow(exc);
+    this.beginThrow(exc, true);
   }
 
   /**
    * Starts an exception, from the instruction that is running. The first pass looks for a handler, from the top frame
    * down, without changing anything; the second (`unwind`) runs the `finally` blocks up to the handler.
    */
-  beginThrow(exc: number): void {
+  beginThrow(exc: number, rethrow = false): void {
+    this.tap?.({ t: 'throw', exc, type: this.heap.typeOf(exc).name, rethrow });
     const pcs = this.frames.map((f, i) => f.pc - (this.frames[i + 1]?.retried ? 0 : 1));
     pcs[pcs.length - 1] = this.pc - 1;
     this.search({ exc, pcs, fi: this.frames.length - 1, ri: 0, hf: -1, hr: -1, next: 0 });
@@ -2758,13 +2764,36 @@ export class Interpreter {
         if (r.kind === 'catch') {
           const ct = this.ts.fromToken(f.method.asm, r.catchToken, f.mc.env);
           const ot = this.heap.typeOf(t.exc);
-          if (ot === ct || this.ts.isAssignable(ot, ct)) {
+          const match = ot === ct || this.ts.isAssignable(ot, ct);
+          this.tap?.({
+            t: 'search',
+            method: f.method.toString(),
+            region: 'catch',
+            catchType: ct.name,
+            result: match ? 'match' : 'no match',
+          });
+          if (match) {
             t.hf = t.fi;
             t.hr = t.ri;
             return this.unwind(t);
           }
         } else if (r.kind === 'filter') {
+          this.tap?.({
+            t: 'search',
+            method: f.method.toString(),
+            region: 'filter',
+            catchType: '',
+            result: 'filter',
+          });
           return this.runFilter(f, r, t);
+        } else {
+          this.tap?.({
+            t: 'search',
+            method: f.method.toString(),
+            region: r.kind,
+            catchType: '',
+            result: 'no match',
+          });
         }
       }
       // An exception that leaves a static constructor is wrapped, and the type is unusable from then on.
@@ -2806,6 +2835,7 @@ export class Interpreter {
     const ff = this.frames.pop()!;
     this.sp = ff.base;
     this.resumeCaller();
+    this.tap?.({ t: 'filter', method: ff.method.toString(), accepted });
     if (accepted) {
       t.hf = t.fi;
       t.hr = t.ri;
@@ -2831,6 +2861,7 @@ export class Interpreter {
         const r = regions[t.next];
         if ((r.kind !== 'finally' && r.kind !== 'fault') || at < r.tryStart || at >= r.tryEnd) continue;
         t.next++;
+        this.tap?.({ t: 'unwind', method: f.method.toString(), region: r.kind });
         f.pending.push({ target: -1, handlers: [], unwind: t, block: r.handlerStart });
         this.setRegisters(f);
         this.sp = f.evalBase;
@@ -2838,10 +2869,12 @@ export class Interpreter {
         return;
       }
       if (top === t.hf) break;
+      this.tap?.({ t: 'discard', method: f.method.toString() });
       this.frames.pop();
       t.next = 0;
       if (this.frames.length === this.stopDepth) {
         if (this.hosted) throw new Thrown(t.exc);
+        this.tap?.({ t: 'unhandled', type: this.heap.typeOf(t.exc).name });
         return this.terminate(`Unhandled exception. ${this.exceptionText(t.exc)}\n`);
       }
     }
@@ -2853,6 +2886,11 @@ export class Interpreter {
       if (r.tryStart <= b && b < r.tryEnd) f.pending.splice(i, 1);
     }
     f.caught.set(r.handlerStart, t.exc);
+    this.tap?.({
+      t: 'handler',
+      method: f.method.toString(),
+      region: r.kind === 'filter' ? 'filter' : 'catch',
+    });
     this.setRegisters(f);
     this.sp = f.evalBase;
     this.pushObj(t.exc);

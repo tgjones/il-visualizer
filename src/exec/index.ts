@@ -6,3 +6,4 @@ export * from './natives.ts';
 export * from './opcodes.ts';
 export * from './host.ts';
 export * from './listing.ts';
+export * from './tap.ts';

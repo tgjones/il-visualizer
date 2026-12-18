@@ -5,6 +5,7 @@ import { Engine, type StopReason } from './engine.ts';
 import { Stepper, type Until } from './stepper.ts';
 import { Viewer, type ListingView } from './view.ts';
 import type { Command, Event, OutputChunks } from './protocol.ts';
+import { Describer, type Trace } from '../describe/index.ts';
 
 /** How many instructions run before the server looks for a `pause`. */
 const SLICE = 50_000;
@@ -21,6 +22,7 @@ export class EngineServer {
   private engine: Engine | null = null;
   private stepper: Stepper | null = null;
   private viewer: Viewer | null = null;
+  private describer: Describer | null = null;
   /** The methods whose IL the page has been sent. */
   private listed = new Set<number>();
   private host: MemoryHost | null = null;
@@ -43,10 +45,21 @@ export class EngineServer {
       switch (cmd.type) {
         case 'init':
           return this.init(cmd);
-        case 'step':
-          return this.report(cmd.id, this.need().step(cmd.count ?? 1));
+        case 'step': {
+          const engine = this.need();
+          if ((cmd.count ?? 1) !== 1) return this.report(cmd.id, engine.step(cmd.count));
+          const watch = this.describer!.begin();
+          let reason: StopReason;
+          try {
+            reason = engine.step(1);
+          } catch (e) {
+            watch.cancel();
+            throw e;
+          }
+          return this.report(cmd.id, reason, undefined, watch.end());
+        }
         case 'stepOver':
-          return await this.run(cmd.id, Infinity, this.stepping().overUntil());
+          return await this.run(cmd.id, Infinity, this.stepping().overUntil(), true);
         case 'stepOut':
           return await this.run(cmd.id, Infinity, this.stepping().outUntil());
         case 'back':
@@ -89,14 +102,16 @@ export class EngineServer {
     this.engine = new Engine(it, { interval: cmd.interval });
     this.stepper = new Stepper(this.engine);
     this.viewer = new Viewer(it);
+    this.describer = new Describer(it, this.viewer);
     this.listed.clear();
     this.sent = [0, 0, 0];
     this.engine.start(app, cmd.args ?? []);
     this.report(cmd.id, 'limit');
   }
 
-  private async run(id: number, limit: number, until?: Until): Promise<void> {
+  private async run(id: number, limit: number, until?: Until, describe = false): Promise<void> {
     const engine = this.need();
+    const watch = describe ? this.describer!.begin() : null;
     this.running = true;
     this.pauseRequested = false;
     let reason: StopReason | 'error' = 'limit';
@@ -120,10 +135,16 @@ export class EngineServer {
     } finally {
       this.running = false;
     }
-    this.report(id, reason, error);
+    // A step over that was paused or failed is not one step that the stage can show.
+    let trace: Trace | null = null;
+    if (watch) {
+      if (reason === 'paused' || reason === 'error') watch.cancel();
+      else trace = watch.end();
+    }
+    this.report(id, reason, error, trace);
   }
 
-  private report(id: number, reason: StopReason | 'error', error?: string): void {
+  private report(id: number, reason: StopReason | 'error', error?: string, trace: Trace | null = null): void {
     const engine = this.need();
     this.post({
       type: 'stopped',
@@ -134,6 +155,7 @@ export class EngineServer {
       exitCode: engine.it.exitCode,
       output: this.newOutput(),
       frame: this.viewer!.frame(),
+      trace,
       listings: this.newListings(),
       error,
     });

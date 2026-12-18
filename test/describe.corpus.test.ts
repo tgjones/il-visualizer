@@ -7,6 +7,8 @@ import { loadProgram, programNames } from './helpers.ts';
 /** How far into a program the test looks, and how often it describes an instruction of a library. */
 const CAP = 400_000;
 const LIBRARY_EVERY = 61;
+/** Deeper than this many frames a call is stepped over: describing every instruction of a deep recursion takes too long. */
+const DEEP = 64;
 
 const isFrameBound = (p: Place): p is Extract<Place, { k: 'stack' | 'arg' | 'local' }> =>
   p.k === 'stack' || p.k === 'arg' || p.k === 'local';
@@ -33,8 +35,13 @@ for (const [raw, info] of OPCODES)
 
 const PROGRAMS = programNames().filter((n) => n !== 'stackoverflow');
 
-describe.each(PROGRAMS)('describer: %s', (name) => {
-  it('describes every instruction with moves that agree with the real states', () => {
+/**
+ * Runs a program and describes what it executes, checking every move against the real states. In a program's own
+ * methods every call is stepped into (down to `DEEP` frames), so adding an instruction to a program never hides another one. With `mixed`, a
+ * call is sometimes stepped over instead (see `MIXED`): that is how the `over` traces are produced.
+ */
+const check = (name: string, mixed: boolean): void => {
+  {
     const p = loadProgram(name, 'Debug');
     const engine = new Engine(p.it, { interval: 1_000_000 });
     engine.start(p.app);
@@ -101,7 +108,8 @@ describe.each(PROGRAMS)('describer: %s', (name) => {
       }
       const dec = f.mc.dec;
       const op = !f.native && it.pc < dec.count ? dec.op[it.pc] : -1;
-      const over = (op === Op.Call || op === Op.Callvirt || op === Op.Newobj) && engine.steps % 3 === 0;
+      const isCall = op === Op.Call || op === Op.Callvirt || op === Op.Newobj;
+      const over = isCall && (mixed ? engine.steps % 3 === 0 : it.frames.length > DEEP);
       const before = viewer.frame();
       const tr = describer.trace(() => (over ? stepper.stepOver() : stepper.stepInto()));
       verify(tr, before, viewer.frame());
@@ -110,7 +118,25 @@ describe.each(PROGRAMS)('describer: %s', (name) => {
     }
     expect(problems.slice(0, 20)).toEqual([]);
     expect(described).toBeGreaterThan(0);
-  }, 120_000);
+  }
+};
+
+describe.each(PROGRAMS)('describer: %s', (name) => {
+  it(
+    'describes every instruction with moves that agree with the real states',
+    () => check(name, false),
+    120_000,
+  );
+});
+
+/** Programs that, with a call stepped over now and then, produce every kind of trace and every event of a throw. */
+const MIXED = ['exceptions', 'objects'];
+describe.each(MIXED)('describer, calls stepped over now and then: %s', (name) => {
+  it(
+    'describes every instruction with moves that agree with the real states',
+    () => check(name, true),
+    120_000,
+  );
 });
 
 describe('describer: coverage of the corpus', () => {
@@ -123,6 +149,6 @@ describe('describer: coverage of the corpus', () => {
 
 afterAll(() => {
   const missing = [...ops].filter(([op]) => !executed.has(op)).map(([, n]) => n);
-  // The opcodes the corpus never executes. Teaching programs (step 2, S5) shrink this list.
+  // The opcodes the corpus never executes. What is left is not emitted by the C# compiler; `programs/opcodes` covers the rest.
   console.log(`opcodes not executed by the corpus (${missing.length}): ${missing.join(' ')}`);
 });

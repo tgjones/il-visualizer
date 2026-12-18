@@ -312,7 +312,12 @@ steps give. The `deploy` job is in `ci.yml` (`needs: unit`, `main` pushes only);
 Pages must be enabled once with the source "GitHub Actions". Notes:
 
 - `e2e` now runs the nine examples to their end, not all 30 programs.
-- The corpus test still lists the opcodes it never executes; the new programs were not used to shrink it.
+- The corpus test takes every folder of `programs/`, so the new programs were already in it. The test steps into every call
+  of a program's own methods (over only when more than 64 frames deep), and `mixed` runs of `exceptions` and `objects` step over some
+  calls to produce the `over` traces. With `opcodes` the list of opcodes it
+  never executes went from 46 to 12: `break`, `arglist`, `jmp`, `cpobj`, `unbox`, `initblk`, `ckfinite`, `refanytype`,
+  `refanyval`, `mkrefany`, `conv.ovf.i8` and `conv.ovf.u8.un`, which the C# compiler does not emit. They need IL
+  written by hand.
 
 ## Risks
 

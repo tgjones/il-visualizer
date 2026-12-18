@@ -1,0 +1,6 @@
+{
+  "stdout": "inner\nouter inner\n9166\n",
+  "stderr": "",
+  "exitCode": 206,
+  "unhandledException": null
+}

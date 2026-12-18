@@ -339,7 +339,8 @@ Pages must be enabled once with the source "GitHub Actions". Notes:
 
 ## Open questions
 
-- [ ] Breakpoints in the IL gutter, and "run to here"? Cheap with `until`; not planned.
-- [ ] Should tags count only objects shown on screen (`#1` for the first object a learner sees) instead of all
-      allocations? Decide with step 3's heap pane.
-- [ ] Interactive standard input (pause on `ReadLine`) instead of a text box given before running.
+- [x] Breakpoints in the IL gutter, and "run to here"? Yes, later: [step 2c](2026-12-18-step-2c-breakpoints-and-input.md).
+- [x] Should tags count only objects shown on screen (`#1` for the first object a learner sees) instead of all
+      allocations? Decided in step 3, with the heap pane.
+- [x] Interactive standard input (pause on `ReadLine`) instead of a text box given before running? Yes, later:
+      [step 2c](2026-12-18-step-2c-breakpoints-and-input.md).
